@@ -1,0 +1,33 @@
+// 工具箱資料：新增或修改工具只改這個檔案。介紹文字取自各專案自己的說明。
+const G='https://github.com/whocare-lab/',P='https://whocare-lab.github.io/';
+export const CATS=[
+{id:'play',tab:'娛樂',name:'娛樂',bg:'#ffd58a',ink:'#3a1608',hot:'#c23a14',line:'拆東西、看引擎、搭電車看夕陽',tools:[
+ {t:'拆給你看',one:'任何東西，都能一層一層拆成 3D 給人看，還能存成影片。',how:['選珍珠奶茶、漢堡、手機或晶片','拉動滑桿拆開，或按「從頭組裝」','到「自己做」換成你想拆的東西'],url:'../../works/take-apart/',img:'take-apart',src:G+'animation-lab/tree/main/works/take-apart'},
+ {t:'江之電・夕陽海岸線',one:'坐上小電車，沿著湘南海岸看夕陽。',how:['打開後先看它自己開','點一下畫面換鏡頭','右下角可以打開聲音'],url:P+'enoden-sunset-coast/',img:'enoden',src:G+'enoden-sunset-coast'},
+ {t:'開車遊淡水',one:'夕陽下沿著河岸開車，經過漁人碼頭與情人橋，再開上淡江大橋。',how:['用手機直拿觀看','看路邊的指標認景點','想看做法就點原始碼'],url:P+'tamsui-drive/',img:'tamsui',src:G+'tamsui-drive'},
+ {t:'機械蜻蜓',one:'會拍翅膀的機械昆蟲，可以整隻炸開來看。',how:['拖曳旋轉，雙指放大','按「打開胸部」看傳動','按「炸裂展開」看零件'],url:'../../works/mechanical-dragonfly/',img:'dragonfly',src:G+'mechanical-dragonfly'},
+ {t:'V8 引擎',one:'看八個活塞怎麼輪流上下，帶動一根曲軸。',how:['拖曳旋轉，雙指放大','按「切開缸體」看裡面','按「慢動作」看清楚順序'],url:'../../works/mechanical-v8/',img:'v8',src:G+'mechanical-v8'}]},
+{id:'film',tab:'影片',name:'做影片',bg:'#dcc4f6',ink:'#2e0f4d',hot:'#6b2fa0',line:'不開剪輯軟體，也能做出一支影片',tools:[
+ {t:'用程式碼拍動畫',one:'畫面、字幕、配音都由程式產生，附可以直接複製的提示詞。',how:['先看示範影片','照七個步驟複製提示詞','貼給你的 AI 開始做'],url:P+'code-to-video/',img:'code-to-video',src:''},
+ {t:'AI 短片實驗室',one:'把一個點子變成 60 秒短片，過程和失敗都公開。',how:['複製首頁那一句話','貼給你的 AI，寫上想拍的故事','從三個方向裡選一個'],url:P+'ai-short-film-lab/',words:['點子','分鏡','成片'],src:G+'ai-short-film-lab'},
+ {t:'孩子的畫變影片',one:'一張孩子的畫，加上一個晚上，做出屬於你們的故事影片。',how:['挑一張孩子的畫','照八個步驟一起編故事','看範例《拾光》怎麼完成'],url:P+'stone_story_skill/',words:['一張畫','一個晚上','一支影片'],src:G+'stone_story_skill'}]},
+{id:'trip',tab:'旅行',name:'旅行與生活',bg:'#a8e2f1',ink:'#06384d',hot:'#0a6a90',line:'出門前、路上、回家後都用得到',tools:[
+ {t:'旅行點檢表',one:'帶長輩出遊，把連結傳給家人，每個人在自己手機上勾。',how:['打開後逐項勾選','用「待準備」篩出還缺什麼','紀錄只留在自己的手機'],url:P+'travel-checklist/',img:'checklist',src:''},
+ {t:'歐元換台幣',one:'逛街時輸入歐元，馬上看到大約多少台幣。',how:['先設定你的換匯匯率','輸入標價','沒網路也能用'],url:P+'travel-checklist/euro-converter/',img:'euro',src:''},
+ {t:'藍牙尋物雷達',one:'跟著訊號走，把掉在沙發縫的手機或耳機找回來。',how:['Android 或電腦用 Chrome 打開','選擇要找的裝置','數字越大就越接近'],note:'iPhone 的 Safari 不支援，需改用 Bluefy 瀏覽器。',url:P+'ble-rssi-radar/',img:'radar',src:G+'ble-rssi-radar'},
+ {t:'一日遊手札',one:'貼照片、拖貼紙、寫幾句話，做成一本小手札。',how:['放上當天的照片','拖曳貼紙裝飾','匯出保存'],url:'https://lamigo-travel.vercel.app/',words:['照片','貼紙','手札'],src:''},
+ {t:'希臘風旅遊手冊',one:'放上景點照片，做出一本可以傳給團員的手冊。',how:['上傳照片','雙指縮放、調整位置','整本匯出成圖片'],url:'https://aegean-guide.vercel.app/',words:['封面','景點','資訊'],src:''}]},
+{id:'paper',tab:'論文',name:'論文與研究',bg:'#f8cbbd',ink:'#4a0815',hot:'#9c1c32',line:'讀得懂、整得起來、寫得出來',tools:[
+ {t:'英文論文精讀',one:'一次讀一篇，每句引文都能對回原文。',how:['在 Claude 安裝這個技能','上傳英文論文 PDF','說「精讀這篇」'],url:G+'close-reading',words:['精讀卡','標註 PDF','中英對照'],src:''},
+ {t:'文獻綜整',one:'把多篇讀過的論文，整理成有論證脈絡的文獻探討。',how:['先用精讀技能讀完幾篇','把精讀卡交給它','說「整合這些文獻」'],url:G+'overview-reading',words:['概念矩陣','論證大綱','研究缺口'],src:''},
+ {t:'論文寫作十步驟',one:'從逐字稿、田野筆記，走到一篇完整論文。',how:['從第一步的檔案整理開始','每一步複製對應的提示詞','寫完再回頭對照原始資料'],url:G+'ai-thesis-10-steps',words:['一手資料','文獻對話','完整論文'],src:''},
+ {t:'質性論文模板',one:'個案研究的論文架構，每一章該寫什麼都列好了。',how:['複製整個模板','從第一章骨架開始填','用總檢查表自己審一次'],url:G+'dba-thesis-template',words:['章節骨架','寫作筆記','總檢查'],src:''},
+ {t:'學術搜尋系統教學',one:'自己架一套文獻搜尋與引文追蹤，指令都能複製。',how:['先讀第 1 集的雙引擎','照指令架設','再加上滾雪球引文圖譜'],note:'需要一台可以跑 Docker 的主機。',url:G+'hermes-tutorials',words:['雙引擎','五站搜尋','引文圖譜'],src:''}]},
+{id:'work',tab:'職場',name:'職場與數據',bg:'#bfe8d2',ink:'#0a3326',hot:'#17604a',line:'撐不住的時候讀一張，做決定的時候算一次',tools:[
+ {t:'擴容：48 張卡片',one:'把職場裡撐不住的時刻，慢慢變成承接的力量。',how:['選一個你正在經歷的狀況','翻一張卡片','想讀更多就點進文章'],url:P+'growth-mind/',img:'kuorong',src:G+'growth-mind'},
+ {t:'職涯六站地圖',one:'27 年品管路上，六個付過學費的選擇。',how:['找到你現在的那一站','讀對應的文章','對照自己的處境'],url:P+'half_book_true_story/half_book_true_story.html',img:'halfbook',src:G+'half_book_true_story'},
+ {t:'來料品質迴歸分析',one:'把品質異常交給 AI 拆解，提示詞複製就能用。',how:['複製第一組提示詞','貼給 AI，附上你的批次數據','用後兩組解讀與做決策'],url:P+'quality-regression-index.html/',img:'regression',src:G+'quality-regression-index.html'},
+ {t:'台積電財務圖解',one:'營收怎麼一路變成淨利，一張圖看懂。',how:['選年度','切換獲利、現金、資產三種圖','可下載圖檔與數據'],note:'資料為 2023 到 2025 年，不是投資建議。',url:P+'tsmc-finance/',img:'tsmc',src:G+'tsmc-finance'},
+ {t:'Claude Duet 進階用法',one:'12 個技巧模組，每條功能說明都附來源。',how:['先看查證過的功能事實','挑一個模組','複製示範提示詞'],note:'個人整理，不是 Anthropic 官方文件。',url:P+'claude-duet-advanced-framework/',words:['12 個模組','示範提示詞','來源'],src:''},
+ {t:'AI 雷達',one:'每週自動整理 GitHub 上實用的 AI 專案。',how:['看五個分類','從長青熱門開始挑','每週一更新'],url:G+'ai-radar',words:['影片音樂','AI 代理','論文工具'],src:''}]}];
+export const COUNT=CATS.reduce((n,c)=>n+c.tools.length,0);
