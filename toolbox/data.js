@@ -14,8 +14,8 @@ export const CATS=[
  {t:'V8 引擎',one:'看八個活塞怎麼輪流上下，帶動一根曲軸。',how:['拖曳旋轉，雙指放大','按「切開缸體」看裡面','按「慢動作」看清楚順序'],url:'../../works/mechanical-v8/',img:'v8',vid:1,src:G+'mechanical-v8'}]},
 {id:'film',tab:'影片',name:'做影片',bg:'#0b0a10',ink:'#f0edf8',hot:'#a58bf0',line:'不開剪輯軟體，也能做出一支影片',tools:[
  {t:'用程式碼拍動畫',one:'畫面、字幕、配音都由程式產生，附可以直接複製的提示詞。',how:['先看示範影片','照七個步驟複製提示詞','貼給你的 AI 開始做'],url:P+'code-to-video/',img:'code-to-video',vid:1,src:''},
- {t:'Gemini 專業形象照',one:'選服裝、構圖和光線，組合成英文肖像提示詞。',how:['以中文設定拍攝風格','複製英文提示詞','在 Gemini 附上自己的照片和提示詞'],url:P+'animation-lab/toolbox/portrait/',words:['專業肖像','品牌形象','婚紗攝影'],src:''},
- {t:'真人 Q 版公仔',one:'設計一款跟自己穿搭相同的公仔，讓真人和公仔在櫥窗前相遇。',how:['挑選場景和服裝','複製英文提示詞','在 Gemini 附上自己的照片和提示詞'],url:P+'animation-lab/toolbox/figurine/',words:['真人同框','櫥窗倒影','收藏公仔'],src:''},
+ {t:'Gemini 專業形象照',one:'選服裝、構圖和光線，組合成英文肖像提示詞。',how:['以中文設定拍攝風格','複製英文提示詞','在 Gemini 附上自己的照片和提示詞'],url:P+'animation-lab/toolbox/portrait/',img:'portrait',vid:1,src:''},
+ {t:'真人 Q 版公仔',one:'設計一款跟自己穿搭相同的公仔，讓真人和公仔在櫥窗前相遇。',how:['挑選場景和服裝','複製英文提示詞','在 Gemini 附上自己的照片和提示詞'],url:P+'animation-lab/toolbox/figurine/',img:'figurine',vid:1,src:''},
  {t:'AI 短片實驗室',one:'把一個點子變成 60 秒短片，過程和失敗都公開。',how:['複製首頁那一句話','貼給你的 AI，寫上想拍的故事','從三個方向裡選一個'],url:P+'ai-short-film-lab/',img:'shortfilm',vid:1,src:G+'ai-short-film-lab'},
  {t:'孩子的畫變影片',one:'一張孩子的畫，加上一個晚上，做出屬於你們的故事影片。',how:['挑一張孩子的畫','照八個步驟一起編故事','看範例《拾光》怎麼完成'],url:P+'stone_story_skill/',img:'story',vid:1,src:G+'stone_story_skill'}]},
 {id:'trip',tab:'旅行',name:'旅行與生活',bg:'#0a0c0d',ink:'#eef4f5',hot:'#5fc0cf',line:'出門前、路上、回家後都用得到',tools:[
@@ -27,9 +27,9 @@ export const CATS=[
 {id:'paper',tab:'論文',name:'論文與研究',bg:'#0e0b0a',ink:'#f7efea',hot:'#e08f74',line:'讀得懂、整得起來、寫得出來',tools:[
  {t:'英文論文精讀',one:'一次讀一篇，每句引文都能對回原文。',how:['下載技能 ZIP，裝進 Claude', '上傳一篇英文論文 PDF', '輸入「精讀這篇」'],url:P+'close-reading/',img:'read',src:G+'close-reading'},
  {t:'文獻綜整',one:'把多篇讀過的論文，整理成有論證脈絡的文獻探討。',how:['先用精讀技能讀完幾篇', '下載並安裝這個技能，交出精讀卡', '輸入「整合這些文獻」'],url:P+'overview-reading/',img:'synth',src:G+'overview-reading'},
- {t:'論文寫作十步驟',one:'從逐字稿、田野筆記，走到一篇完整論文。',how:['選你現在進行到哪一步', '展開後複製提示詞', '填入自己的材料，逐項核對'],url:P+'ai-thesis-10-steps/',img:'steps',src:G+'ai-thesis-10-steps'},
- {t:'質性論文模板',one:'個案研究的論文架構，每一章該寫什麼都列好了。',how:['複製整個模板','從第一章骨架開始填','用總檢查表自己審一次'],url:G+'dba-thesis-template',words:['章節骨架','寫作筆記','總檢查'],src:''},
- {t:'學術搜尋系統教學',one:'自己架一套文獻搜尋與引文追蹤，指令都能複製。',how:['先讀第 1 集的雙引擎','照指令架設','再加上滾雪球引文圖譜'],note:'需要一台可以跑 Docker 的主機。',url:G+'hermes-tutorials',words:['雙引擎','五站搜尋','引文圖譜'],src:''}]},
+ {t:'論文寫作十步驟',one:'從逐字稿、田野筆記，走到一篇完整論文。',how:['選你現在進行到哪一步', '展開後複製提示詞', '填入自己的材料，逐項核對'],url:'',lock:'eqz5wpHqo/oBdDoS.aHpzNKWagR9XdcqymdA2ZV0jMOF6OaOkYlJQ9kukvZvOu7OGUk94yw32VHjp7Al2cUp1M8fcuAshG8/4tUjaEIA=',img:'steps',src:''},
+ {t:'質性論文模板',one:'個案研究的論文架構，每一章該寫什麼都列好了。',how:['複製整個模板','從第一章骨架開始填','用總檢查表自己審一次'],url:'',lock:'qNtIa44JebMRt8R0.WOsTShDeCYSNgyxbOSlRqCFSFWDbR/myPzYL4cAJToyDucB+aqaQYjPn3KL0gdXw52ANSoZ5cOVv95LQcFvYHkKY',img:'tmpl',src:''},
+ {t:'學術搜尋系統教學',one:'自己架一套文獻搜尋與引文追蹤，指令都能複製。',how:['先讀第 1 集的雙引擎','照指令架設','再加上滾雪球引文圖譜'],note:'需要一台可以跑 Docker 的主機。',url:'',lock:'XewlpjpMLdSR/yyv.mhlqoohNXRCazIO5xc9/i0TKqU5hKaqsRHy9r+ntmJi6NW6LFAjtCXYf8V225u3ua0dCcGmgrgBCzywl6Kk2',img:'search',src:''}]},
 {id:'work',tab:'職場',name:'職場與數據',bg:'#090d0d',ink:'#eaf5f2',hot:'#3fc4ac',line:'撐不住的時候讀一張，做決定的時候算一次',tools:[
  {t:'擴容：48 張卡片',one:'把職場裡撐不住的時刻，慢慢變成承接的力量。',how:['先選「我現在遇到什麼狀況」', '左右滑動，挑一篇故事', '想讀更多就點進文章'],url:P+'growth-mind/',img:'kuorong',src:G+'growth-mind'},
  {t:'職涯六站地圖',one:'27 年品管路上的轉折，整理成六站職涯文章。',how:['選一個你現在的情境', '展開文章，先看一句摘要', '點標題讀原文'],url:P+'half_book_true_story/',img:'halfbook',src:G+'half_book_true_story'},
@@ -38,3 +38,6 @@ export const CATS=[
  {t:'Claude Duet 進階用法',one:'12 個技巧模組，每條功能說明都附來源。',how:['搜尋你想交辦的事，例如「會議」', '展開模組看範例', '複製示範提示詞'],note:'個人整理，不是 Anthropic 官方文件。',url:P+'claude-duet-advanced-framework/',img:'duet',src:G+'claude-duet-advanced-framework'},
  {t:'AI 雷達',one:'每週自動整理 GitHub 上實用的 AI 專案。',how:['看五個分類','從長青熱門開始挑','每週一更新'],url:P+'ai-radar/',img:'airadar',src:G+'ai-radar'}]}];
 export const COUNT=CATS.reduce((n,c)=>n+c.tools.length,0);
+
+// 學號核對用的鹽；網址以學號加密，檔案裡沒有學號
+export const SALT='OCWNss6C+o9Lt/ROebnWYA==';

@@ -5,4 +5,4 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.al
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(/\.mp4$/.test(u.pathname)||e.request.method!=='GET'||u.origin!==location.origin)return;
  const save=r=>{if(r.ok){const c=r.clone();e.waitUntil(caches.open(V).then(x=>x.put(e.request,c)))}return r};
  if(/\.webp$/.test(u.pathname))e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(save)));
- else e.respondWith(fetch(e.request).then(save).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||Response.error())))});
+ else e.respondWith(fetch(e.request.url,{cache:'no-cache',credentials:'same-origin'}).then(save).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||Response.error())))});

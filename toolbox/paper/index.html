@@ -11,5 +11,6 @@
 <ul id="tools" role="tabpanel"></ul>
 <div class="w"><div class="find"><label for="q">直接找工具</label><input id="q" type="search" placeholder="例如：求籤、取名、論文、手機不見" autocomplete="off"><ul id="hits" aria-live="polite"></ul></div>
 <div class="app" id="app"><button id="inst">裝到手機主畫面</button><p id="tip" hidden></p></div></div></main>
+<dialog id="gate" aria-labelledby="gt"><form id="gf" novalidate><h2 id="gt">請輸入元智學號</h2><label for="sid">學號<input id="sid" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="12"></label><p id="gm" role="status"></p><div><button id="gk">確認</button><button type="button" id="gx">取消</button></div></form></dialog>
 <footer class="w"><b>石頭哥</b>　27 年半導體品管主管，元智大學 DBA 博士生<br><a href="https://vocus.cc/user/@iiStone">方格子文章</a><a href="https://www.threads.net/@iistone_1">Threads</a><a href="https://github.com/whocare-lab">GitHub</a></footer>
-<script type="module" src="../app.js"></script><script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(()=>{}))</script></body></html>
+<script type="module" src="../app.js"></script><script>if("serviceWorker"in navigator){const N=navigator.serviceWorker;if(N.controller)N.addEventListener("controllerchange",()=>location.reload(),{once:true});addEventListener("load",()=>N.register("../sw.js",{scope:"../"}).catch(()=>{}))}</script></body></html>
