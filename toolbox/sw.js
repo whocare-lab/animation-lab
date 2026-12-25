@@ -1,0 +1,8 @@
+// 工具箱離線快取：頁面與資料先抓網路最新版，抓不到才用快取；3D 圖片與封面先用快取
+const V='box-20261225b',CORE=['./','box.css','cat.css','cat.js','data.js','scene.js','icon-192.png',...['play','film','trip','paper','work'].flatMap(c=>[c+'/',`scene/${c}_12.webp`])];
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('box-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
+ const save=r=>{if(r.ok){const c=r.clone();e.waitUntil(caches.open(V).then(x=>x.put(e.request,c)))}return r};
+ if(/\.webp$/.test(u.pathname))e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(save)));
+ else e.respondWith(fetch(e.request).then(save).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||Response.error())))});
