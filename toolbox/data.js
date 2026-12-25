@@ -29,11 +29,11 @@ export const CATS=[
  {t:'一日遊手札',one:'貼照片、拖貼紙、寫幾句話，做成一本小手札。',how:['放上當天的照片','拖曳貼紙裝飾','匯出保存'],url:'../../works/day-journal/',img:'journal',vid:1,src:''},
  {t:'希臘風旅遊手冊',one:'放上景點照片，做出一本可以傳給團員的手冊。',how:['上傳照片','雙指縮放、調整位置','整本匯出成圖片'],url:'../../works/aegean-guide/',img:'aegean',vid:1,src:''}]},
 {id:'paper',tab:'論文',name:'論文與研究',bg:'#0e0b0a',ink:'#f7efea',hot:'#e08f74',line:'讀得懂、整得起來、寫得出來',tools:[
- {t:'英文論文精讀',one:'一次讀一篇，每句引文都能對回原文。',how:['下載技能 ZIP，裝進 Claude', '上傳一篇英文論文 PDF', '輸入「精讀這篇」'],url:P+'close-reading/',img:'read',src:G+'close-reading'},
- {t:'文獻綜整',one:'把多篇讀過的論文，整理成有論證脈絡的文獻探討。',how:['先用精讀技能讀完幾篇', '下載並安裝這個技能，交出精讀卡', '輸入「整合這些文獻」'],url:P+'overview-reading/',img:'synth',src:G+'overview-reading'},
- {t:'論文寫作十步驟',one:'從逐字稿、田野筆記，走到一篇完整論文。',how:['選你現在進行到哪一步', '展開後複製提示詞', '填入自己的材料，逐項核對'],url:'',lock:'eqz5wpHqo/oBdDoS.aHpzNKWagR9XdcqymdA2ZV0jMOF6OaOkYlJQ9kukvZvOu7OGUk94yw32VHjp7Al2cUp1M8fcuAshG8/4tUjaEIA=',img:'steps',src:''},
- {t:'質性論文模板',one:'個案研究的論文架構，每一章該寫什麼都列好了。',how:['複製整個模板','從第一章骨架開始填','用總檢查表自己審一次'],url:'',lock:'qNtIa44JebMRt8R0.WOsTShDeCYSNgyxbOSlRqCFSFWDbR/myPzYL4cAJToyDucB+aqaQYjPn3KL0gdXw52ANSoZ5cOVv95LQcFvYHkKY',img:'tmpl',src:''},
- {t:'學術搜尋系統教學',one:'自己架一套文獻搜尋與引文追蹤，指令都能複製。',how:['先讀第 1 集的雙引擎','照指令架設','再加上滾雪球引文圖譜'],note:'需要一台可以跑 Docker 的主機。',url:'',lock:'XewlpjpMLdSR/yyv.mhlqoohNXRCazIO5xc9/i0TKqU5hKaqsRHy9r+ntmJi6NW6LFAjtCXYf8V225u3ua0dCcGmgrgBCzywl6Kk2',img:'search',src:''}]},
+ {t:'英文論文精讀',one:'一次讀一篇，每句引文都能對回原文。',how:['下載技能 ZIP，裝進 Claude', '上傳一篇英文論文 PDF', '輸入「精讀這篇」'],url:P+'close-reading/',img:'read',vid:1,src:G+'close-reading'},
+ {t:'文獻綜整',one:'把多篇讀過的論文，整理成有論證脈絡的文獻探討。',how:['先用精讀技能讀完幾篇', '下載並安裝這個技能，交出精讀卡', '輸入「整合這些文獻」'],url:P+'overview-reading/',img:'synth',vid:1,src:G+'overview-reading'},
+ {t:'論文寫作十步驟',one:'從逐字稿、田野筆記，走到一篇完整論文。',how:['選你現在進行到哪一步', '展開後複製提示詞', '填入自己的材料，逐項核對'],url:'',lock:'eqz5wpHqo/oBdDoS.aHpzNKWagR9XdcqymdA2ZV0jMOF6OaOkYlJQ9kukvZvOu7OGUk94yw32VHjp7Al2cUp1M8fcuAshG8/4tUjaEIA=',img:'steps',vid:1,src:''},
+ {t:'質性論文模板',one:'個案研究的論文架構，每一章該寫什麼都列好了。',how:['複製整個模板','從第一章骨架開始填','用總檢查表自己審一次'],url:'',lock:'qNtIa44JebMRt8R0.WOsTShDeCYSNgyxbOSlRqCFSFWDbR/myPzYL4cAJToyDucB+aqaQYjPn3KL0gdXw52ANSoZ5cOVv95LQcFvYHkKY',img:'tmpl',vid:1,src:''},
+ {t:'學術搜尋系統教學',one:'自己架一套文獻搜尋與引文追蹤，指令都能複製。',how:['先讀第 1 集的雙引擎','照指令架設','再加上滾雪球引文圖譜'],note:'需要一台可以跑 Docker 的主機。',url:'',lock:'XewlpjpMLdSR/yyv.mhlqoohNXRCazIO5xc9/i0TKqU5hKaqsRHy9r+ntmJi6NW6LFAjtCXYf8V225u3ua0dCcGmgrgBCzywl6Kk2',img:'search',vid:1,src:''}]},
 {id:'work',tab:'職場',name:'職場與數據',bg:'#090d0d',ink:'#eaf5f2',hot:'#3fc4ac',line:'撐不住的時候讀一張，做決定的時候算一次',tools:[
  {t:'擴容：48 張卡片',one:'把職場裡撐不住的時刻，慢慢變成承接的力量。',how:['先選「我現在遇到什麼狀況」', '左右滑動，挑一篇故事', '想讀更多就點進文章'],url:P+'growth-mind/',img:'kuorong',src:G+'growth-mind'},
  {t:'職涯六站地圖',one:'27 年品管路上的轉折，整理成六站職涯文章。',how:['選一個你現在的情境', '展開文章，先看一句摘要', '點標題讀原文'],url:P+'half_book_true_story/',img:'halfbook',src:G+'half_book_true_story'},

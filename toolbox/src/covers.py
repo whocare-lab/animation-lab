@@ -1,4 +1,8 @@
 # 工具卡封面（論文、職場、形象照、公仔）。用法：python covers.py 名稱(逗號或 all) 寬 取樣 張數 輸出夾；沿用 studio.py 的燈光與材質
+# 論文與研究：Python 3.11 + bpy 4.3，使用新的目錄以免沿用舊影格。
+# python covers.py read,synth,steps,tmpl,search 504 3 84 frames
+# 於 src 執行，將 name 換成對應的封面名稱。只更新 MP4，保留原有靜態圖。
+# ffmpeg -framerate 14 -i frames/name_%03d.png -vf 'hqdn3d=3:2:3:2,unsharp=5:5:0.35,scale=720:480:flags=lanczos,format=yuv420p' -an -c:v libx264 -preset slow -crf 22 -maxrate 580k -bufsize 700k -movflags +faststart ../img/name.mp4
 import sys,os,random
 here=os.path.dirname(os.path.abspath(__file__));SP=[p for p in(here+'/studio.py','/home/claude/animation-lab/toolbox/src/studio.py') if os.path.exists(p)][0]
 names,WD,SMP,NF,OUT=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),sys.argv[5]
@@ -50,12 +54,19 @@ def read():
                 if hl:box(x,y,z(uu)+.004,.78*Wd/n+.012,.10,.004,M('#f0a63c',.5),0,(0,-math.degrees(math.atan(dz)),0))
                 box(x,y,z(uu)+.009,.78*Wd/n+.004,.036 if not(s<0 and r==1) else .085,.004,INK(),0,(0,-math.degrees(math.atan(dz)),0))
     b=lambda:(tube(.60,.70,.10,GO(),-.05,.03),cyl(0,0,0,.60,.045,GL(),.02,v=96),cyl(0,-1.02,0,.055,.62,GO(),.02,(90,0,0)),cyl(0,-1.62,0,.085,.75,M('#2a1512',.3),.04,(90,0,0)))
-    mv(new(b),(.98,.18,.78),(8,-6,38));box(.25,-1.55,.2,.12,.6,.012,M('#c0392b',.5),.002)
-    return .42,8.0,42,-12
+    lens=mv(new(b),(.98,.18,.78),(8,-6,38));box(.25,-1.55,.2,.12,.6,.012,M('#c0392b',.5),.002)
+    def scan(u):
+        phase=TAU*u
+        lens.location=(.05+.90*math.cos(phase),.18-.44*math.sin(phase),.79+.05*math.sin(phase)**2)
+        lens.rotation_euler=(R(8),R(-6*math.cos(phase)),R(28+10*math.cos(phase)))
+        return 4*math.sin(phase)
+    ANI['f']=scan
+    return .42,8.35,42,-12
 def synth():
     setup((1,.94,.86),CO,BL,(0,0,1))
     tube(.0,1.0,.10,M('#1b1c20',.35,.6),0,.02) if 0 else cyl(0,0,.06,1.0,.12,M('#1b1c20',.35,.6),.03,v=128);tor(0,0,.13,.96,.018,GO())
     cyl(0,0,.45,.045,.7,GO(),.01);tube(.18,.26,.06,GO(),.80,.02);sph(0,0,1.22,.42,M('#ffb37a',.03,0,1));sph(0,0,1.22,.15,M('#ffb070',.5,0,0,9))
+    signals=[]
     for k in range(7):
         a=R(200+k*(-220/6)+0);a=R(-20+k*220/6);x,y=2.05*math.cos(a),1.35*math.sin(a);h=.95+.35*math.sin(a)
         def f():
@@ -65,22 +76,46 @@ def synth():
             for r in range(9):L=.66*(q.uniform(.5,1) if r%4==3 else 1);box(-.33+L/2,-.021,.28-r*.085,L,.006,.022,M('#e07a4e',.5) if r==k%7+1 else INK(),0)
         th=math.degrees(math.atan2(y+4,x))-90;mv(new(f),(x,y,h),(0,0,th*.55));p=Vector((x*.80,y*.72-.03,h));c=Vector((0,0,1.22));d=(p-c).normalized();rod(c+d*.43,p,.011,GO());sph(*p,.035,GO())
         cyl(x,y,(h-.57)/2,.014,max(.02,h-.57),GO(),0)
-    return 1.05,8.2,14,0
+        dot=sph(*p,.052,M('#ffb856',.22,.3,0,4))
+        signals.append((dot,p,c+d*.43))
+    def collect(u):
+        for i,(dot,source,target) in enumerate(signals):
+            t=(u*2-i/7)%1
+            dot.location=source.lerp(target,t)
+            dot.scale=(math.sin(t*math.pi)**.5,)*3
+        return 14*math.sin(TAU*u)
+    ANI['f']=collect
+    return 1.05,8.6,14,0
 def steps():
     setup((1,.94,.86),CO,BL,(0,0,.9))
     cyl(0,0,.05,1.75,.10,M('#17181b',.3,.5),.03,v=128)
+    stairs=[]
     for k in range(10):
         a=262-k*31;h=.18+k*.165;q=R(a);last=k==9
         def f():
             box(.98,0,h/2+.1,1.0,.46,h,M('#d9cfbd' if not last else '#e8b45a',.38 if not last else .25,0 if not last else 1),.018);box(.98,0,h+.112,1.02,.48,.022,GO(),.006)
-        mv(new(f),rot=(0,0,a))
+        stairs.append(mv(new(f),rot=(0,0,a)))
     cyl(0,0,1.0,.16,2.0,M('#22242a',.3,.8),.02)
     a=R(262-9*31);x,y=.98*math.cos(a),.98*math.sin(a);B=M('#0c0d11',.12,.1);z=1.80
     e=mv(new(lambda:(cyl(0,0,.75,.085,1.0,B,.02),cyl(0,0,.24,.09,.04,GO(),.006),cyl(0,0,1.27,.088,.05,GO(),.006),cone(0,0,.12,.03,.075,.22,B),cone(0,0,-.06,.004,.045,.24,GO()))),(x,y,z+.17),(10,16,0))
-    return 1.42,10.2,26,-6
+    def climb(u):
+        # Keep each column seated on the plinth as it extends.
+        progress=(u+.49)%1
+        for i,step in enumerate(stairs):
+            phase=(progress-.051*i)%1
+            t=min(1,phase/.15,(1-phase)/.16)
+            height=.09+.91*t*t*(3-2*t)
+            step.scale.z=height
+            step.location.z=.1*(1-height)
+        e.location.z=.1+1.69*stairs[-1].scale.z+.25+.09*(1-math.cos(TAU*u*2))
+        e.rotation_euler.y=R(16+6*math.sin(TAU*u))
+        return 16*math.sin(TAU*u)
+    ANI['f']=climb
+    return 1.42,10.6,26,-6
 def tmpl():
     setup((1,.94,.86),CO,BL,(0,0,.9))
     box(0,0,.09,3.5,1.5,.18,M('#1a1b1f',.3,.6),.03);[box(0,y,.185,3.3,.03,.02,GO(),.004) for y in(-.62,.62)]
+    chapters=[]
     for k in range(5):
         x=-1.32+k*.66
         def f():
@@ -95,8 +130,16 @@ def tmpl():
                 r0=-.10
             else:r0=.36
             for r in range(int((r0+.66)/.13)):L=1.18*(q.uniform(.45,.8) if r%4==3 else 1);box(-.6+L/2,-.024,r0-r*.13,L,.006,.028,m,0)
-        mv(new(f),(x,.0,1.08),(0,0,62))
-    return .95,8.0,15,-16
+        chapters.append(mv(new(f),(x,.0,1.08),(0,0,62)))
+    def unfold(u):
+        for i,page in enumerate(chapters):
+            # Turn all leaves together to maintain separation as the focus travels.
+            focus=(.5+.5*math.cos(TAU*(u-i/5)))**5
+            page.location.z=1.08+.42*focus
+            page.rotation_euler.z=R(55+18*math.sin(TAU*u))
+        return 7*math.sin(TAU*u)
+    ANI['f']=unfold
+    return 1.2,8.5,15,-16
 def search():
     setup((1,.94,.86),CO,BL,(0,0,1))
     for x in(-1.25,1.25):
@@ -113,7 +156,20 @@ def search():
     for x in(-1.25,1.25):
         for j in sorted(range(len(P)),key=lambda j:(P[j]-Vector((x,0,.8))).length)[:2]:rod((x,0,.74),P[j],.012,GO())
     for i,p in enumerate(P):sph(*p,.23 if i==0 else q.choice((.07,.09,.12)),M('#ffa968',.4,0,0,4) if i==0 else (GL() if i%5==0 else (M('#e07a4e',.25,.6) if i%4==0 else ST())))
-    return 1.2,8.3,14,6
+    # Follow successive links out from the central reference.
+    routes=[]
+    for a,b in sorted(done):
+        if (P[a]-P[0]).length_squared > (P[b]-P[0]).length_squared:
+            a,b=b,a
+        routes.append((sph(*P[a],.044,M('#ffc978',.25,0,0,5)),P[a],P[b]))
+    def trace(u):
+        for dot,start,end in routes:
+            t=(2*u-(start-P[0]).length*.48)%1
+            dot.location=start.lerp(end,t)
+            dot.scale=(max(0,math.sin(math.pi*t)),)*3
+        return 29*math.sin(TAU*u)
+    ANI['f']=trace
+    return 1.2,8.55,14,6
 def kuorong():
     setup((.95,.98,1),TE,AM,(0,0,.8));C=rrect(1.12,1.62,.10)
     cs=['#123f38','#17544a','#1d6a5c','#d9cdb4','#b9562f','#24463f']
@@ -269,6 +325,9 @@ ALL=['read','synth','steps','tmpl','search','kuorong','halfbook','regression','t
 os.makedirs(OUT,exist_ok=True)
 for nm in ALL if names=='all' else names.split(','):
     T=time.time();ANI.clear();rnd.seed(4);tz,d,el,az=globals()[nm]();cam=co.data;cam.shift_x=0;sc.world.node_tree.nodes['Background'].inputs[0].default_value=(.004,.005,.007,1);cam.lens=58;cam.dof.aperture_fstop=4;f=ANI.get('f')
+    if f and nm in ('read','synth','steps','tmpl','search'):
+        sc.render.threads=min(4,os.cpu_count() or 1)
+        sc.cycles.denoising_prefilter='FAST'
     for k in range(NF if f else 1):
         da=f(k/NF+(.08 if NF==1 else 0)) if f else 0;a=R(-90+az+da);e=R(el);t=Vector((0,0,tz));co.location=t+d*Vector((math.cos(a)*math.cos(e),math.sin(a)*math.cos(e),math.sin(e)));co.rotation_euler=(t-co.location).to_track_quat('-Z','Y').to_euler();cam.dof.focus_distance=d-.6
         p=f'{OUT}/{nm}_{k:03d}.png'
