@@ -16,7 +16,8 @@ export const CATS=[
  {t:'用程式碼拍動畫',one:'畫面、字幕、配音都由程式產生，附可以直接複製的提示詞。',how:['先看示範影片','照七個步驟複製提示詞','貼給你的 AI 開始做'],url:P+'code-to-video/',img:'code-to-video',vid:1,src:''},
  {t:'Gemini 專業形象照',one:'選服裝、構圖和光線，組合成英文肖像提示詞。',how:['以中文設定拍攝風格','複製英文提示詞','在 Gemini 附上自己的照片和提示詞'],url:P+'animation-lab/toolbox/portrait/',img:'portrait',vid:1,src:''},
  {t:'真人 Q 版公仔',one:'設計一款跟自己穿搭相同的公仔，讓真人和公仔在櫥窗前相遇。',how:['挑選場景和服裝','複製英文提示詞','在 Gemini 附上自己的照片和提示詞'],url:P+'animation-lab/toolbox/figurine/',img:'figurine',vid:1,src:''},
- {t:'AI 短片實驗室',one:'把一個點子變成 60 秒短片，過程和失敗都公開。',how:['複製首頁那一句話','貼給你的 AI，寫上想拍的故事','從三個方向裡選一個'],url:P+'ai-short-film-lab/',img:'shortfilm',vid:1,src:G+'ai-short-film-lab'},
+{t:'城市立體模型',one:'選一座城市，複製兩段提示詞，做出會動的微縮城市。',how:['選城市，或填自己的城市','第 1 段貼到生圖工具做圖片','第 2 段加上圖片，變成影片'],url:P+'animation-lab/toolbox/city/',img:'city',vid:1,src:''},
+  {t:'AI 短片實驗室',one:'把一個點子變成 60 秒短片，過程和失敗都公開。',how:['複製首頁那一句話','貼給你的 AI，寫上想拍的故事','從三個方向裡選一個'],url:P+'ai-short-film-lab/',img:'shortfilm',vid:1,src:G+'ai-short-film-lab'},
  {t:'孩子的畫變影片',one:'一張孩子的畫，加上一個晚上，做出屬於你們的故事影片。',how:['挑一張孩子的畫','照八個步驟一起編故事','看範例《拾光》怎麼完成'],url:P+'stone_story_skill/',img:'story',vid:1,src:G+'stone_story_skill'}]},
 {id:'trip',tab:'旅行',name:'旅行與生活',bg:'#0a0c0d',ink:'#eef4f5',hot:'#5fc0cf',line:'出門前、路上、回家後都用得到',tools:[
  {t:'旅行點檢表',one:'帶長輩出遊，把連結傳給家人，每個人在自己手機上勾。',how:['打開後逐項勾選','用「待準備」篩出還缺什麼','紀錄只留在自己的手機'],url:P+'travel-checklist/',img:'checklist',vid:1,src:''},

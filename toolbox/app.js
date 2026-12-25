@@ -20,7 +20,7 @@ $('cats').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preve
 rail.addEventListener('scroll',()=>requestAnimationFrame(pos),{passive:true});addEventListener('resize',pos);
 rail.onclick=e=>{const b=e.target.closest('.nxt button');if(b){show(b.dataset.id,1);scrollTo({top:0,behavior:still?'auto':'smooth'});$('c-'+cur.id).focus({preventScroll:true})}};
 $('pv').onclick=()=>to(now()-1);$('nx').onclick=()=>to(now()+1);
-const KW={'藍牙尋物雷達':'手機不見 找耳機 airpods 遺失','旅行點檢表':'行李 打包 長輩','歐元換台幣':'匯率 換算 購物','拆給你看':'3d 分解圖 爆炸圖 珍珠奶茶 漢堡','英文論文精讀':'文獻 翻譯 pdf','文獻綜整':'文獻探討 研究缺口','擴容：48 張卡片':'情緒 委屈 壓力 職場','職涯六站地圖':'履歷 面試 轉職','AI 雷達':'github 新工具','Claude Duet 進階用法':'提示詞 早報 會議','來料品質迴歸分析':'品管 統計','廟宇求籤':'抽籤 籤詩 靈籤 拜拜 過年','易經卜卦':'占卜 算命 六十四卦 過年','寶寶命名':'嬰兒 取名 筆畫 姓名','八字五行':'算命 生辰 命盤'};
+const KW={'城市立體模型':'微縮 等距 grok 竹北 台北 東京 巴黎 提示詞','藍牙尋物雷達':'手機不見 找耳機 airpods 遺失','旅行點檢表':'行李 打包 長輩','歐元換台幣':'匯率 換算 購物','拆給你看':'3d 分解圖 爆炸圖 珍珠奶茶 漢堡','英文論文精讀':'文獻 翻譯 pdf','文獻綜整':'文獻探討 研究缺口','擴容：48 張卡片':'情緒 委屈 壓力 職場','職涯六站地圖':'履歷 面試 轉職','AI 雷達':'github 新工具','Claude Duet 進階用法':'提示詞 早報 會議','來料品質迴歸分析':'品管 統計','廟宇求籤':'抽籤 籤詩 靈籤 拜拜 過年','易經卜卦':'占卜 算命 六十四卦 過年','寶寶命名':'嬰兒 取名 筆畫 姓名','八字五行':'算命 生辰 命盤'};
 const esc=x=>x.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 $('q').oninput=e=>{const w=e.target.value.trim().toLowerCase().split(/\s+/).filter(Boolean);if(!w.length){$('hits').innerHTML='';return}
  const r=CATS.flatMap(c=>c.tools.map(t=>({c,t}))).filter(({c,t})=>{const x=[c.name,c.tab,t.t,t.one,...t.how,KW[t.t]||''].join(' ').toLowerCase();return w.every(k=>x.includes(k))}).slice(0,8);
