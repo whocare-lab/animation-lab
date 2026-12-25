@@ -1,264 +1,109 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>V8 引擎</title>
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>V8 引擎剖面</title><meta name="description" content="拖曳轉動一具會運轉的 V8 引擎，切開看活塞、曲軸、凸輪與氣門怎麼配合。">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{width:100%;height:100%;overflow:hidden;background:#0e1218;font-family:system-ui,-apple-system,sans-serif}
-#c{display:block;width:100%;height:100%;touch-action:none}
-#ui{position:absolute;left:0;right:0;bottom:0;padding:12px 12px 24px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#e8eef8;pointer-events:none;z-index:10}
-#ui .row{display:flex;gap:7px;flex-wrap:wrap;pointer-events:auto;margin-bottom:7px}
-button{background:#ff9a1a;color:#111;border:none;border-radius:999px;padding:0 16px;min-height:44px;font-weight:700;font-size:15px;cursor:pointer}
-button.secondary{background:rgba(255,255,255,.13);color:#e8eef8}
-#title{font-size:20px;font-weight:900;margin-bottom:8px}
-#info{font-size:14px;opacity:.8}
-#rpm{position:absolute;top:12px;left:12px;color:#ffb040;font-size:13px;font-weight:600;z-index:10}
-#err{position:absolute;top:40px;left:12px;right:12px;color:#ff8a8a;font-size:12px;z-index:20;display:none}
-</style>
-</head>
-<body>
+:root{--u:clamp(16px,.5vw + 13.4px,23px)}*{box-sizing:border-box;margin:0}
+html{font-size:var(--u)}body{height:100dvh;overflow:hidden;background:#0c0d0f;color:#ece8e1;font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header{position:fixed;left:max(1.4rem,4vw);top:max(1.2rem,3.4vh);pointer-events:none}h1{font-size:clamp(2rem,3.2vw,3.6rem);line-height:1.1;font-weight:700}
+header p{margin-top:.5rem;font-size:1rem;color:#b9b3a8;max-width:19em;line-height:1.6}
+.back{position:fixed;right:max(1rem,4vw);top:max(1rem,3.2vh);color:#ece8e1;font-size:1rem;padding:.6rem 0;text-underline-offset:.3em}
+footer{position:fixed;left:max(1.4rem,4vw);right:max(1.4rem,4vw);bottom:max(1.2rem,3.4vh);display:flex;gap:1rem 2rem;justify-content:space-between;align-items:end;flex-wrap:wrap;pointer-events:none}
+.bt{display:flex;gap:.6rem;flex-wrap:wrap;pointer-events:auto}button{font:inherit;font-weight:600;min-height:2.9rem;padding:0 1.15rem;border-radius:.5rem;border:1px solid #57524a;background:#17181bdd;color:#ece8e1;cursor:pointer}
+button[aria-pressed=true]{background:#d8b272;border-color:#d8b272;color:#17130b}button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+ul{list-style:none;padding:0;display:flex;gap:.4rem 1.3rem;font-size:1rem;flex-wrap:wrap}li{display:flex;align-items:center;gap:.5rem}i{width:.8rem;height:.8rem;border-radius:50%}
+@media(max-width:700px){header p{font-size:.95rem}.bt{display:grid;grid-template-columns:1fr 1fr;width:100%}ul{gap:.3rem 1rem}}
+#err{position:fixed;inset:40% 1rem auto;text-align:center}
+</style></head><body>
+<canvas id="c" aria-label="可拖曳轉動的 V8 引擎立體模型"></canvas>
+<header><h1>V8 引擎</h1><p>八個活塞輪流推動同一根曲軸</p></header>
+<a class="back" href="../../toolbox/play/">回娛樂工具</a>
+<footer><ul><li><i style="background:#5fa8e0"></i>進氣</li><li><i style="background:#d9c48f"></i>壓縮</li><li><i style="background:#ff6a21"></i>燃燒</li><li><i style="background:#8b8580"></i>排氣</li></ul>
+<div class="bt"><button id="cut" aria-pressed="true">剖面</button><button id="slow" aria-pressed="true">慢動作</button><button id="run" aria-pressed="false">暫停</button><button id="home">視角歸位</button></div></footer>
 <div id="err"></div>
-<a href="../../toolbox/play/" style="position:absolute;top:12px;right:12px;z-index:11;color:#fff;font-size:15px;padding:10px">回娛樂工具</a>
-<div id="rpm">700 rpm</div>
-<canvas id="c"></canvas>
-<div id="ui">
-  <div id="title">V8 引擎</div>
-  <div class="row">
-    <button id="btnRun">運轉中</button>
-    <button id="btnCut" class="secondary">切開缸體</button>
-    <button id="btnSlow" class="secondary">慢動作</button>
-    <button id="btnReset" class="secondary">重置視角</button>
-  </div>
-  <div id="info">拖曳旋轉 · 雙指/滾輪縮放 · 可看活塞與曲軸運動</div>
-</div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
-(function(){
-  var errEl=document.getElementById('err');
-  function showErr(m){errEl.style.display='block';errEl.textContent=m;console.error(m);}
-  try{
-    if(typeof THREE==='undefined'){showErr('Three.js 載入失敗');return;}
-
-    var canvas=document.getElementById('c');
-    var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-    renderer.setSize(innerWidth,innerHeight);
-    if(renderer.outputColorSpace!==undefined) renderer.outputColorSpace=THREE.SRGBColorSpace;
-    renderer.toneMapping=THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure=1.15;
-
-    var scene=new THREE.Scene();
-    scene.background=new THREE.Color(0x1b2430);
-
-    var camera=new THREE.PerspectiveCamera(36,innerWidth/innerHeight,1,800);
-    var target=new THREE.Vector3(0,20,0);
-    var spherical={radius:280, theta:0.85, phi:1.15};
-    function fitK(){return Math.max(1,1.02/camera.aspect);}
-    function updateCam(){
-      var rr=spherical.radius*fitK();
-      camera.position.set(
-        target.x+rr*Math.sin(spherical.phi)*Math.sin(spherical.theta),
-        target.y+rr*Math.cos(spherical.phi),
-        target.z+rr*Math.sin(spherical.phi)*Math.cos(spherical.theta)
-      );
-      camera.lookAt(target);
-    }
-    updateCam();
-
-    var dragging=false,lastX=0,lastY=0,pointers={};
-    canvas.addEventListener('pointerdown',function(e){
-      pointers[e.pointerId]=[e.clientX,e.clientY];
-      if(Object.keys(pointers).length===1){dragging=true;lastX=e.clientX;lastY=e.clientY;}
-      canvas.setPointerCapture(e.pointerId);
-    });
-    canvas.addEventListener('pointermove',function(e){
-      if(!pointers[e.pointerId])return;
-      var ids=Object.keys(pointers);
-      if(ids.length===1&&dragging){
-        var dx=e.clientX-lastX,dy=e.clientY-lastY;
-        lastX=e.clientX;lastY=e.clientY;
-        spherical.theta-=dx*0.005;
-        spherical.phi=Math.max(0.2,Math.min(Math.PI-0.2,spherical.phi+dy*0.005));
-        updateCam();
-      }else if(ids.length===2){
-        var p0=pointers[ids[0]],p1=pointers[ids[1]];
-        var prev=Math.hypot(p0[0]-p1[0],p0[1]-p1[1]);
-        pointers[e.pointerId]=[e.clientX,e.clientY];
-        p0=pointers[ids[0]];p1=pointers[ids[1]];
-        var dist=Math.hypot(p0[0]-p1[0],p0[1]-p1[1]);
-        if(prev>0){spherical.radius=Math.max(120,Math.min(480,spherical.radius*(prev/dist)));updateCam();}
-      }
-    });
-    function up(e){delete pointers[e.pointerId];if(!Object.keys(pointers).length)dragging=false;}
-    canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
-    canvas.addEventListener('wheel',function(e){
-      e.preventDefault();
-      spherical.radius=Math.max(120,Math.min(480,spherical.radius*(e.deltaY>0?1.08:0.92)));
-      updateCam();
-    },{passive:false});
-
-    scene.add(new THREE.AmbientLight(0x3a4558,0.55));
-    scene.add(new THREE.HemisphereLight(0xd0e0ff,0x1a2030,0.45));
-    var key=new THREE.DirectionalLight(0xfff5e8,2.4);key.position.set(80,120,60);scene.add(key);
-    var fill=new THREE.DirectionalLight(0x88aaff,0.85);fill.position.set(-70,40,-50);scene.add(fill);
-    var rim=new THREE.DirectionalLight(0xffa040,0.9);rim.position.set(20,40,-100);scene.add(rim);
-
-    var blockMat=new THREE.MeshStandardMaterial({color:0x3d5a80,roughness:0.4,metalness:0.35});
-    var glassMat=new THREE.MeshStandardMaterial({color:0xa8d0f0,roughness:0.15,metalness:0.1,transparent:true,opacity:0.22,side:THREE.DoubleSide});
-    var pistonMat=new THREE.MeshStandardMaterial({color:0xe8ecf4,roughness:0.3,metalness:0.4});
-    var rodMat=new THREE.MeshStandardMaterial({color:0x8d99ae,roughness:0.35,metalness:0.5});
-    var crankMat=new THREE.MeshStandardMaterial({color:0xc8d0dc,roughness:0.25,metalness:0.75});
-    var accentMat=new THREE.MeshStandardMaterial({color:0xff9a1a,roughness:0.3,metalness:0.4,emissive:0xff9a1a,emissiveIntensity:0.2});
-    var headMat=new THREE.MeshStandardMaterial({color:0xc8452b,roughness:0.4,metalness:0.3});
-
-    var R=22, L=70;
-    var bankAngle=Math.PI/4;
-    var pinZ=[-54,-18,18,54];
-    var pinPhase=[0, Math.PI/2, 3*Math.PI/2, Math.PI];
-
-    (function(){var r=new THREE.Scene();r.background=new THREE.Color(0x3a4252);function P(c,i,x,y,z,w,h){var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);r.add(m);}
-      P(0xffffff,8,0,9,3,10,6);P(0xcfe4ff,5,-9,2,3,4,9);P(0xffd9a8,5,9,2,-2,4,9);scene.environment=new THREE.PMREMGenerator(renderer).fromScene(r,0.03).texture;})();
-    var root=new THREE.Group();scene.add(root);
-
-    for(var i=0;i<5;i++){
-      var wall=new THREE.Mesh(new THREE.BoxGeometry(90,70,6),blockMat);
-      wall.position.set(0,5, -72+i*36);
-      root.add(wall);
-    }
-    var floor=new THREE.Mesh(new THREE.BoxGeometry(90,6,150),blockMat);
-    floor.position.y=-32;root.add(floor);
-
-    var cyls=[];
-    function addCylinder(bank, throwIdx){
-      var g=new THREE.Group();
-      var ang=bank<0?-bankAngle:bankAngle;
-      g.rotation.z=ang;
-      g.position.z=pinZ[throwIdx];
-
-      var liner=new THREE.Mesh(new THREE.CylinderGeometry(16,16,55,20,1,true),glassMat);
-      liner.position.y=28;g.add(liner);
-
-      var head=new THREE.Mesh(new THREE.CylinderGeometry(17,17,10,16),headMat);
-      head.position.y=58;g.add(head);
-
-      var piston=new THREE.Mesh(new THREE.CylinderGeometry(14.5,14.5,12,16),pistonMat);
-      g.add(piston);
-
-      var rod=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.2,L*0.92,8),rodMat);
-      g.add(rod);
-
-      var pin=new THREE.Mesh(new THREE.SphereGeometry(3,10,8),accentMat);
-      g.add(pin);
-
-      root.add(g);
-      cyls.push({g:g,bank:bank,throwIdx:throwIdx,piston:piston,rod:rod,pin:pin,liner:liner,ang:ang});
-    }
-    for(var t=0;t<4;t++){addCylinder(-1,t);addCylinder(1,t);}
-
-    var crankGroup=new THREE.Group();root.add(crankGroup);
-    var main=new THREE.Mesh(new THREE.CylinderGeometry(6,6,160,14),crankMat);
-    main.rotation.x=Math.PI/2;crankGroup.add(main);
-    var throws=[];
-    for(var t=0;t<4;t++){
-      var th=new THREE.Group();
-      th.position.z=pinZ[t];
-      var cw=new THREE.Mesh(new THREE.BoxGeometry(14,28,10),crankMat);
-      cw.position.y=-6;th.add(cw);
-      var journal=new THREE.Mesh(new THREE.CylinderGeometry(5,5,12,12),accentMat);
-      journal.rotation.x=Math.PI/2;th.add(journal);
-      var pinOff=new THREE.Mesh(new THREE.CylinderGeometry(4,4,14,10),crankMat);
-      pinOff.rotation.x=Math.PI/2;
-      pinOff.position.set(R,0,0);
-      th.add(pinOff);
-      crankGroup.add(th);
-      throws.push({g:th, phase:pinPhase[t]});
-    }
-    var fly=new THREE.Mesh(new THREE.CylinderGeometry(36,36,8,32),blockMat);
-    fly.rotation.x=Math.PI/2;fly.position.z=-90;crankGroup.add(fly);
-    var flyRing=new THREE.Mesh(new THREE.TorusGeometry(36,2.5,8,32),accentMat);
-    flyRing.position.z=-90;crankGroup.add(flyRing);
-    var pulley=new THREE.Mesh(new THREE.CylinderGeometry(18,18,10,20),crankMat);
-    pulley.rotation.x=Math.PI/2;pulley.position.z=90;crankGroup.add(pulley);
-
-    var running=true, cutaway=0, targetCut=0, slow=false, time=0;
-    var rpmEl=document.getElementById('rpm');
-
-    function solvePiston(th, phase){
-      var a=th+phase;
-      var cx=R*Math.cos(a);
-      var cy=R*Math.sin(a);
-      var s=cy+Math.sqrt(Math.max(0,L*L-cx*cx));
-      return {cx:cx,cy:cy,s:s,a:a};
-    }
-
-    function update(th){
-      throws.forEach(function(t){ t.g.rotation.z=th+t.phase; });
-
-      cyls.forEach(function(c){
-        var sol=solvePiston(th, pinPhase[c.throwIdx]);
-        var py=sol.s*0.85+8;
-        c.piston.position.y=py;
-        c.pin.position.set(0,py,0);
-        var pinLocalY=sol.cy;
-        var pinLocalX=sol.cx;
-        var midY=(py+pinLocalY)*0.5;
-        var midX=pinLocalX*0.5;
-        c.rod.position.set(midX,midY,0);
-        var dy=py-pinLocalY, dx=-pinLocalX;
-        var len=Math.hypot(dx,dy)||1;
-        c.rod.scale.y=len/(L*0.92);
-        c.rod.rotation.z=Math.atan2(dx,dy);
-      });
-
-      cutaway+=(targetCut-cutaway)*0.08;
-      root.children.forEach(function(ch){
-        if(ch.geometry&&ch.geometry.type==='BoxGeometry'&&ch.material===blockMat){
-          ch.material.transparent=cutaway>0.05;
-          ch.material.opacity=1-cutaway*0.85;
-          ch.material.depthWrite=cutaway<0.5;
-        }
-      });
-      floor.material.transparent=cutaway>0.05;
-      floor.material.opacity=1-cutaway*0.7;
-      glassMat.opacity=0.18+cutaway*0.25;
-    }
-
-    document.getElementById('btnRun').onclick=function(){
-      running=!running;this.textContent=running?'運轉中':'已暫停';this.className=running?'':'secondary';
-    };
-    document.getElementById('btnCut').onclick=function(){
-      targetCut=targetCut>0.5?0:1;
-      this.textContent=targetCut>0.5?'關閉缸體':'切開缸體';
-      this.className=targetCut>0.5?'':'secondary';
-    };
-    document.getElementById('btnSlow').onclick=function(){
-      slow=!slow;this.textContent=slow?'正常速度':'慢動作';this.className=slow?'':'secondary';
-    };
-    document.getElementById('btnReset').onclick=function(){
-      spherical.radius=280;spherical.theta=0.85;spherical.phi=1.15;updateCam();
-    };
-    addEventListener('resize',function(){
-      camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();updateCam();
-      renderer.setSize(innerWidth,innerHeight);
-    });
-
-    var last=performance.now();
-    function animate(now){
-      requestAnimationFrame(animate);
-      var dt=Math.min(0.05,(now-last)/1000);last=now;
-      if(running) time+=dt*(slow?0.25:1);
-      var rpm=slow?180:700;
-      var radPerSec=(rpm/60)*Math.PI*2 * 0.15;
-      var th=time*radPerSec;
-      update(th);
-      rpmEl.textContent=(slow?180:700)+' rpm'+(slow?' · 慢動作':'');
-      renderer.render(scene,camera);
-    }
-    requestAnimationFrame(animate);
-  }catch(e){showErr(String(e&&e.message?e.message:e));}
-})();
-</script>
-</body>
-</html>
+(()=>{const T=window.THREE;if(!T){err.textContent='立體元件沒有載入，請重新整理。';return}
+const PI=Math.PI,cv=document.getElementById('c'),rd=new T.WebGLRenderer({canvas:cv,antialias:true});
+rd.setPixelRatio(Math.min(devicePixelRatio||1,2));rd.toneMapping=T.ACESFilmicToneMapping;rd.toneMappingExposure=1.25;rd.shadowMap.enabled=true;rd.shadowMap.type=T.PCFSoftShadowMap;
+const sc=new T.Scene();sc.background=new T.Color(0x0c0d0f);sc.fog=new T.Fog(0x0c0d0f,420,900);
+// 攝影棚環境：暗室加三片柔光箱
+{const r=new T.Scene();r.background=new T.Color(0x07080a);const P=(c,k,x,y,z,w,h)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);r.add(m)};
+P(0xfff3e2,9,3,9,3,7,3);P(0xdfe9ff,5,-9,3,1,1.6,9);P(0xffe0b8,4,9,1,-3,1.4,8);P(0xffffff,2.2,2,1,10,9,1);P(0xb8c0cc,1.1,0,-9,0,12,12);P(0xfff1df,1.6,7,-1,8,5,8);sc.environment=new T.PMREMGenerator(rd).fromScene(r,.02).texture}
+const key=new T.DirectionalLight(0xfff0dc,2.6);key.position.set(120,220,130);key.castShadow=true;key.shadow.mapSize.set(2048,2048);const S=key.shadow.camera;S.left=S.bottom=-170;S.right=S.top=170;S.far=600;key.shadow.bias=-.0006;key.shadow.normalBias=.6;sc.add(key);
+const rim=new T.DirectionalLight(0xc9d6ee,1.2);rim.position.set(-160,90,-140);sc.add(rim);
+// 鑄造面細紋
+const noise=(n,a)=>{const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),d=x.createImageData(n,n);let s=7;for(let i=0;i<n*n;i++){s=s*16807%2147483647;const v=128+(s/2147483647-.5)*a;d.data.set([v,v,v,255],i*4)}x.putImageData(d,0,0);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(.03,.03);return t};
+const nz=noise(256,150),M=(c,r,m,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:r,metalness:m},o));
+const cast=M(0x4a4d52,.62,.75,{bumpMap:nz,bumpScale:.5}),alu=M(0xb9bcc0,.42,.95,{bumpMap:nz,bumpScale:.22}),steel=M(0xdadde2,.16,1),dark=M(0x54585e,.34,1),bore=M(0xc9ccd0,.2,1,{side:2}),cutm=M(0x9c2a1e,.55,.05,{side:2}),cover=M(0x15161a,.3,.4),brass=M(0xc79a4b,.24,1),black=M(0x0f1012,.6,.3);
+const R=15,L=54,B=17,PZ=[-63,-21,21,63],PH=[0,PI/2,3*PI/2,PI],Y0=36,Y1=86,HZ=88;
+const root=new T.Group();sc.add(root);const add=(p,g,m,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const ex=(s,d,b=1)=>new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:b>0,bevelSize:b,bevelThickness:b,bevelSegments:3,curveSegments:40});
+const rr=(x0,y0,x1,y1,r)=>{const s=new T.Shape();s.moveTo(x0+r,y0);s.lineTo(x1-r,y0);s.quadraticCurveTo(x1,y0,x1,y0+r);s.lineTo(x1,y1-r);s.quadraticCurveTo(x1,y1,x1-r,y1);s.lineTo(x0+r,y1);s.quadraticCurveTo(x0,y1,x0,y1-r);s.lineTo(x0,y0+r);s.quadraticCurveTo(x0,y0,x0+r,y0);return s};
+const lathe=(p,n=64)=>{if(p[0][1]>p.at(-1)[1])p=[...p].reverse();return new T.LatheGeometry(p.map(a=>new T.Vector2(a[0],a[1])),n)};
+const full=new T.Group(),half=new T.Group();root.add(full,half);
+const cyl=[],cams=[];
+for(const side of[-1,1]){ // -1 為靠鏡頭右側
+ const ang=side*PI/4,dz=side*4.5,bk=()=>{const g=new T.Group();g.rotation.z=ang;return g},F=bk(),H=bk(),C=bk();full.add(F);half.add(H);root.add(C);
+ const up=(s,d,b)=>{const g=ex(s,d,b);g.rotateX(-PI/2);return g}; // 形狀的 y 對應 -z
+ const bores=PZ.map(z=>-(z+dz));
+ {const s=rr(-24,-HZ-6,24,HZ+6,5);bores.forEach(z=>{const h=new T.Path();h.absarc(0,z,B,0,PI*2,true);s.holes.push(h)});add(F,up(s,Y1-Y0-2,1),cast,0,Y0+1,0)}
+ {const s=new T.Shape(),b=[...bores].sort((a,b)=>a-b);s.moveTo(-24,-HZ-6);s.lineTo(0,-HZ-6);b.forEach(z=>{s.lineTo(0,z-B);s.absarc(0,z,B,-PI/2,PI/2,true)});s.lineTo(0,HZ+6);s.lineTo(-24,HZ+6);s.closePath();add(H,up(s,Y1-Y0,0),cast,0,Y0,0);
+  let e=-HZ-6;for(const z of[...b,null]){const t=z===null?HZ+6:z-B,g=new T.PlaneGeometry(t-e-.2,Y1-Y0-.4);g.rotateY(PI/2);add(H,g,cutm,.12,(Y0+Y1)/2,-(e+t)/2);if(z!==null)e=z+B}
+  b.forEach(z=>{const g=new T.CylinderGeometry(B-.15,B-.15,Y1-Y0,48,1,true,PI,PI);add(H,g,bore,0,(Y0+Y1)/2,-z)})}
+ // 缸頭與閥蓋
+ const hd=(x1)=>rr(-23,-HZ-4,x1,HZ+4,x1?4:.01);add(F,up(hd(23),22,1),alu,0,Y1+1.5,0);add(H,up(hd(-9),22,.6),alu,0,Y1+1,0);
+ for(const z of bores){add(H,new T.BoxGeometry(9,4.5,30),cutm,-5,Y1+14,-z)}
+ {const g=up(rr(-19,-HZ,19,HZ,8),12,3);add(F,g,cover,0,Y1+28,0);for(let i=-3;i<=3;i++)add(F,new T.BoxGeometry(26,1.6,2.2),alu,0,Y1+43.2,i*22);for(const x of[-20,20])for(const z of[-80,-27,27,80]){add(F,new T.CylinderGeometry(2.6,2.6,4,6),steel,x,Y1+27,z)}}
+ add(H,up(rr(-19,-HZ,-14,HZ,1),14,1),cover,0,Y1+26,0);
+ const cam=new T.Group();cam.position.set(0,Y1+31,0);C.add(cam);{const g=new T.CylinderGeometry(3,3,HZ*2+14,32);g.rotateX(PI/2);add(cam,g,steel)}cams.push(cam);
+ PZ.forEach((pz,i)=>{const z=pz+dz,g=new T.Group();g.position.z=z;C.add(g);
+  const P=add(g,lathe([[0,12],[14.6,12],[16.2,11.2],[16.2,9.4],[15,9.2],[15,7.9],[16.2,7.7],[16.2,6.3],[15,6.1],[15,4.8],[16.2,4.6],[16.2,3.2],[15,3],[15,1.7],[16.2,1.5],[16.1,-9],[13.4,-9],[13.2,1],[0,1]]),alu);
+  const wp=new T.CylinderGeometry(3.4,3.4,29,28);wp.rotateX(PI/2);const pin=add(g,wp,steel);
+  const rod=new T.Group();g.add(rod);{const ring=(y,ro,ri,d)=>{const s=new T.Shape();s.absarc(0,y,ro,0,PI*2);const h=new T.Path();h.absarc(0,y,ri,0,PI*2,true);s.holes.push(h);return add(rod,ex(s,d,.5),steel,0,0,-d/2)};ring(0,9.6,6.6,6.4);ring(L,5.6,3.4,7);
+   const w=new T.Shape();w.moveTo(-5.6,7);w.lineTo(5.6,7);w.lineTo(3.4,L-4);w.lineTo(-3.4,L-4);w.closePath();add(rod,ex(w,1.6,.3),dark,0,0,-.8);
+   for(const s of[-1,1]){const f=new T.Shape();f.moveTo(s*6.4,6);f.lineTo(s*4.4,6);f.lineTo(s*2.5,L-4);f.lineTo(s*4.1,L-4);f.closePath();add(rod,ex(f,5.4,.4),steel,0,0,-2.7);const b=new T.CylinderGeometry(1.5,1.5,14,16);add(rod,b,dark,s*8.6,0,0)}}
+  const gas=new T.Mesh(new T.CylinderGeometry(B-.5,B-.5,1,40),new T.MeshBasicMaterial({transparent:true,opacity:.3,depthWrite:false}));g.add(gas);
+  const val=[-1,1].map(k=>{const v=new T.Group();v.position.z=k*7.6;g.add(v);add(v,lathe([[0,0],[6,0],[6.2,.8],[2,3.6],[1.1,6],[1.1,25],[0,25]],36),k<0?steel:dark);add(v,new T.CylinderGeometry(4.6,4.6,2.2,28),dark,0,24.6,0);
+   const pts=[];for(let j=0;j<=140;j++){const a=j/140*PI*2*5;pts.push(new T.Vector3(3.6*Math.cos(a),j/140,3.6*Math.sin(a)))}const sp=add(g,new T.TubeGeometry(new T.CatmullRomCurve3(pts),180,.55,6),brass,0,Y1+9,k*7.6);
+   const s=new T.Shape();for(let j=0;j<=72;j++){const a=j/72*PI*2,r=4.6+lift(wrap(a-PI/2)),x=r*Math.cos(a),y=r*Math.sin(a);j?s.lineTo(x,y):s.moveTo(x,y)}const lobe=add(cam,ex(s,3.6,.3),steel,0,0,z+k*7.6-1.8);return{v,sp,lobe,k}});
+  const tdc=((PI/2+ang-PH[i])%(PI*2)+PI*2)%(PI*2);cyl.push({ang,i,P,pin,rod,gas,val,tdc,extra:0})})}
+function wrap(a){a%=PI*2;return a>PI?a-PI*2:a<-PI?a+PI*2:a}function lift(a){const w=PI/3;return Math.abs(a)<w?5*Math.cos(a/w*PI/2)**2:0}
+// 同時到上死點的兩缸錯開一圈，讓八缸每 90 度燃燒一次
+{const seen={};cyl.forEach(c=>{const k=((Math.round(c.tdc/(PI/2)*2)/2)%4+4)%4;c.extra=seen[k]?PI*2:0;seen[k]=1})}
+// 曲軸
+const crank=new T.Group();root.add(crank);const zc=(r,h,m,z,x=0,y=0,p=crank)=>{const g=new T.CylinderGeometry(r,r,h,48);g.rotateX(PI/2);return add(p,g,m,x,y,z)};
+for(let i=0;i<5;i++)zc(8.4,16,steel,-84+i*42);
+PZ.forEach((z,i)=>{const t=new T.Group();t.rotation.z=PH[i];crank.add(t);zc(6.5,20,steel,z,R,0,t);for(const s of[-1,1]){const w=new T.Shape();w.absarc(R,0,9.6,-PI/2.4,PI/2.4);w.lineTo(2,11);w.lineTo(-3,24);w.absarc(0,0,25,PI*.58,PI*1.42);w.lineTo(2,-11);w.closePath();add(t,ex(w,4.6,.7),dark,0,0,z+s*12.3-2.3)}});
+{const s=new T.Shape(),N=96;for(let j=0;j<N;j++)for(const[u,r]of[[0,40],[.3,43],[.6,43],[.9,40]]){const a=(j+u)/N*PI*2;j||u?s.lineTo(r*Math.cos(a),r*Math.sin(a)):s.moveTo(r,0)}for(let j=0;j<8;j++){const h=new T.Path(),a=j/8*PI*2;h.absarc(27*Math.cos(a),27*Math.sin(a),5,0,PI*2,true);s.holes.push(h)}add(crank,ex(s,7,.4),dark,0,0,-112);zc(16,4,steel,-103);zc(13,3,steel,-101)}
+{const p=lathe([[0,-9],[20,-9],[22,-8],[22,-6],[18,-4],[22,-2],[22,0],[18,2],[22,4],[22,6],[20,8],[12,8],[11,4],[0,4]]);p.rotateX(PI/2);add(crank,p,black,0,0,104);zc(5.5,4,steel,110);const h=new T.CylinderGeometry(4.4,4.4,4,6);h.rotateX(PI/2);add(crank,h,brass,0,0,113)}
+// 曲軸箱
+const web=c=>{const s=new T.Shape();if(c){s.moveTo(0,-10);s.lineTo(0,46);s.lineTo(-14,46);s.lineTo(-46,14);s.lineTo(-46,-30);s.lineTo(0,-30);s.lineTo(0,-10);s.absarc(0,0,10,-PI/2,PI/2,false)}else{s.moveTo(-46,-30);s.lineTo(46,-30);s.lineTo(46,14);s.lineTo(14,46);s.lineTo(-14,46);s.lineTo(-46,14);const h=new T.Path();h.absarc(0,0,8.8,0,PI*2,true);s.holes.push(h)}s.closePath();return s};
+{const s=new T.Shape();s.moveTo(-46,-30);s.lineTo(-46,14);s.lineTo(-20,42);s.lineTo(-10,30);s.lineTo(-36,8);s.lineTo(-36,-30);s.closePath();
+ for(const m of[1,-1]){const g=ex(s,HZ*2+8,1);if(m<0){g.scale(-1,1,1);const q=g.attributes.position;for(let i=0;i<q.count;i+=3)for(const k of['position','normal','uv']){const a=g.attributes[k],n=a.itemSize;for(let j=0;j<n;j++){const v=a.array[(i+1)*n+j];a.array[(i+1)*n+j]=a.array[(i+2)*n+j];a.array[(i+2)*n+j]=v}}g.computeVertexNormals()}add(m<0?full:root,g,cast,0,0,-HZ-4)}
+ for(const z of[-91,86])add(full,ex(web(0),5,.6),cast,0,0,z);
+ for(let i=0;i<5;i++){const z=-84+i*42;const h=ex(web(1),5,0);add(half,h,cast,0,0,z-2.5);const g=new T.PlaneGeometry(4.8,19.6);g.rotateY(PI/2);add(half,g,cutm,.1,-20,z)}
+ const pan=c=>{const s=new T.Shape();s.moveTo(c?0:46,-31);s.lineTo(-46,-31);s.lineTo(-40,-60);s.quadraticCurveTo(-39,-64,-34,-64);if(c){s.lineTo(0,-64);s.lineTo(0,-60.5);s.lineTo(-33,-60.5);s.lineTo(-41,-34);s.lineTo(0,-34)}else{s.lineTo(34,-64);s.quadraticCurveTo(39,-64,40,-60)}s.closePath();return s};
+ add(full,ex(pan(0),HZ*2+4,1.2),black,0,0,-HZ-2);const p=new T.Shape();p.moveTo(-46,-31);p.lineTo(-40,-60);p.quadraticCurveTo(-39,-64,-34,-64);p.lineTo(0,-64);p.lineTo(0,-61);p.lineTo(-33,-61);p.lineTo(-42.5,-31);p.closePath();add(half,ex(p,HZ*2+4,.3),black,0,0,-HZ-2);const e=ex(pan(0),2,.2);add(half,e,black,0,0,-HZ-4)}
+// 進氣歧管（完整外觀才顯示）
+{const g=ex(rr(-15,0,15,18,7),HZ*1.7,2);add(full,g,alu,0,122,-HZ*.85);for(const s of[-1,1])PZ.forEach(z=>{const d=new T.Vector3(-s*Math.SQRT1_2,Math.SQRT1_2,0),a=new T.Vector3(s*Math.SQRT1_2,Math.SQRT1_2,0),p=d.clone().multiplyScalar(97).addScaledVector(a,22);p.z=z-s*4.5;const c=new T.CatmullRomCurve3([p,p.clone().addScaledVector(a,9),new T.Vector3(-s*20,120,z),new T.Vector3(-s*10,128,z)]);add(full,new T.TubeGeometry(c,30,7,20),alu)});const h=new T.CylinderGeometry(13,13,18,40);h.rotateX(PI/2);add(full,h,black,0,131,82)}
+// 展示台
+{add(sc,lathe([[0,0],[176,0],[180,-3],[180,-12],[0,-12]],128),M(0x24221f,.55,.1),0,-78,0);const g=new T.TorusGeometry(180,.7,8,160);g.rotateX(PI/2);add(sc,g,brass,0,-81,0);for(const z of[-60,60])for(const x of[-22,22])add(x<0?root:full,new T.CylinderGeometry(4,6,15,28),dark,x,-71,z);
+ const f=new T.Mesh(new T.CircleGeometry(900,64),M(0x0c0d0f,.9,0));f.rotation.x=-PI/2;f.position.y=-90;f.receiveShadow=true;sc.add(f)}
+const col=['#5fa8e0','#d9c48f','#ff6a21','#8b8580'].map(c=>new T.Color(c)),glow=new T.PointLight(0xff7a2a,0,90,1.6);root.add(glow);
+function pose(th){crank.rotation.z=th;let hot=0,hp=null;cyl.forEach(c=>{const f=th+PH[c.i]-c.ang-PI/2,x=-R*Math.sin(f),y0=R*Math.cos(f),y=y0+Math.sqrt(L*L-x*x);c.P.position.y=y;c.pin.position.y=y;c.rod.position.set(x,y0,0);c.rod.rotation.z=Math.atan2(x,y-y0);
+  let q=(th-c.tdc+c.extra)%(PI*4);if(q<0)q+=PI*4;/* 0=燃燒上死點 */const st=q<PI?2:q<PI*2?3:q<PI*3?0:1,top=y+12.2,h=Math.max(.4,Y1-top);c.gas.scale.y=h;c.gas.position.y=top+h/2;c.gas.material.color.copy(col[st]);const k=st===2?1-q/PI:0;c.gas.material.opacity=st===2?.25+.6*k:.26;
+  if(k>hot){hot=k;hp=c}
+  c.val.forEach(v=>{const pk=v.k<0?PI*2.5:PI*1.5,a=wrap2((q-pk)/2),l=lift(a);v.v.position.y=Y1+.6-l;v.sp.scale.y=13.8-l;v.lobe.rotation.z=a+PI})});
+  if(hp){glow.intensity=hot*1800;glow.position.set(-Math.sin(hp.ang)*82,Math.cos(hp.ang)*82,PZ[hp.i]+Math.sign(hp.ang)*4.5)}}
+const wrap2=a=>{a%=PI*2;return a>PI?a-PI*2:a<-PI?a+PI*2:a};
+// 視角
+const cam=new T.PerspectiveCamera(30,1,5,1600),tg=new T.Vector3(0,30,0),H0={r:520,t:.92,p:1.2};let v={...H0},mv=0;
+function view(){const w=innerWidth,h=innerHeight;rd.setSize(w,h,false);cam.aspect=w/h;const m=cam.aspect<1,k=v.r*(m?Math.min(2.3,1/cam.aspect):1);cam.setViewOffset(w,h,m?0:-w*.07,m?h*.02:0,w,h);cam.position.set(tg.x+k*Math.sin(v.p)*Math.sin(v.t),tg.y+k*Math.cos(v.p),tg.z+k*Math.sin(v.p)*Math.cos(v.t));cam.lookAt(tg);sc.fog.near=k*.95;sc.fog.far=k*2;cam.updateProjectionMatrix()}
+const pt=new Map();cv.onpointerdown=e=>{pt.set(e.pointerId,[e.clientX,e.clientY]);cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{const o=pt.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];if(pt.size===1){v.t-=(n[0]-o[0])*.006;v.p=Math.min(1.5,Math.max(.35,v.p-(n[1]-o[1])*.005))}else{const q=[...pt].find(a=>a[0]!==e.pointerId)[1],d=a=>Math.hypot(a[0]-q[0],a[1]-q[1]);v.r=Math.min(760,Math.max(250,v.r*d(o)/Math.max(1,d(n))))}pt.set(e.pointerId,n);view()};cv.onpointerup=cv.onpointercancel=e=>pt.delete(e.pointerId);
+cv.addEventListener('wheel',e=>{e.preventDefault();v.r=Math.min(760,Math.max(250,v.r*Math.exp(e.deltaY*.001)));view()},{passive:false});
+let cut=true,slow=true,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,th=.55;const $=i=>document.getElementById(i),ui=()=>{full.visible=!cut;half.visible=cut;$('cut').setAttribute('aria-pressed',cut);$('slow').setAttribute('aria-pressed',slow);$('run').setAttribute('aria-pressed',!run);$('run').textContent=run?'暫停':'繼續'};
+$('cut').onclick=()=>{cut=!cut;ui()};$('slow').onclick=()=>{slow=!slow;ui()};$('run').onclick=()=>{run=!run;ui()};$('home').onclick=()=>{v={...H0};view()};addEventListener('resize',view);ui();view();
+let last=performance.now();const draw=()=>{pose(th);rd.render(sc,cam)};window.__v8={draw,set:(o)=>{if('th'in o)th=o.th;if('cut'in o){cut=o.cut;ui()}if(o.v)v={...v,...o.v};view();draw()},cyl,R,L};
+if(!window.__still)(function loop(n){requestAnimationFrame(loop);const d=Math.min(.05,(n-last)/1000);last=n;if(run)th+=d*(slow?1.6:9);draw()})(last)})();
+</script></body></html>

@@ -1,0 +1,16 @@
+import core from '../core.mjs';import assert from 'node:assert/strict';
+let n=0;const t=(name,f)=>{f();n++;console.log('通過',name)},P=o=>Object.values(core.bazi(o).pillars).join(' ');
+const at=(y,m,d,h,mi=0,o={})=>({year:y,month:m,day:d,hour:h,minute:mi,...o});
+t('獨立日柱公式（儒略日）比對 1900–2100 每一天',()=>{const G='甲乙丙丁戊己庚辛壬癸',Z='子丑寅卯辰巳午未申酉戌亥';let c=0;for(let x=Date.UTC(1900,0,1);x<=Date.UTC(2100,11,31);x+=864e5){const D=new Date(x),jd=Math.round(x/864e5)+2440588,i=(jd+49)%60,e=G[i%10]+Z[i%12];const a=core.bazi(at(D.getUTCFullYear(),D.getUTCMonth()+1,D.getUTCDate(),12)).pillars.日;assert.equal(a,e,D.toISOString());c++}console.log('   共',c,'天')});
+t('1949-10-01 為甲子日',()=>assert.equal(core.bazi(at(1949,10,1,15)).pillars.日,'甲子'));
+t('立春前後換年（2024-02-04 16:27）',()=>{assert.equal(core.bazi(at(2024,2,4,16,20)).pillars.年,'癸卯');assert.equal(core.bazi(at(2024,2,4,16,35)).pillars.年,'甲辰')});
+t('五虎遁：月干由年干推得',()=>{const G='甲乙丙丁戊己庚辛壬癸',Z='寅卯辰巳午未申酉戌亥子丑';for(let y=1950;y<2050;y++)for(let m=1;m<=12;m++){const p=core.bazi(at(y,m,20,12)).pillars,k=Z.indexOf(p.月[1]),g=G[(G.indexOf(p.年[0])%5*2+2+k)%10];assert.equal(p.月[0],g,`${y}-${m}`)}});
+t('五鼠遁：時干由日干推得',()=>{const G='甲乙丙丁戊己庚辛壬癸',Z='子丑寅卯辰巳午未申酉戌亥';for(let d=1;d<=28;d++)for(let h=0;h<23;h++){const p=core.bazi(at(2026,5,d,h,30)).pillars,z=Math.floor((h+1)/2)%12;assert.equal(p.時,G[(G.indexOf(p.日[0])%5*2+z)%10]+Z[z])}});
+t('子時換日兩種規則',()=>{const a=core.bazi(at(2026,5,10,23,30)).pillars,b=core.bazi(at(2026,5,10,23,30,{dayRule:'midnight'})).pillars,c=core.bazi(at(2026,5,11,12)).pillars,d=core.bazi(at(2026,5,10,12)).pillars;assert.equal(a.日,c.日);assert.equal(b.日,d.日)});
+t('比例總和 100 且重複 20 次相同',()=>{const s=JSON.stringify(core.bazi(at(1990,6,15,14,30)));for(let i=0;i<20;i++)assert.equal(JSON.stringify(core.bazi(at(1990,6,15,14,30))),s);for(let i=0;i<500;i++){const r=core.bazi(at(1950+i%100,1+i%12,1+i%28,i%24));assert.equal(Object.values(r.percent).reduce((a,b)=>a+b),100)}});
+t('時辰未知只排三柱',()=>assert.equal(core.bazi({year:1990,month:6,day:15}).pillars.時,null));
+t('不存在的日期會報錯',()=>assert.throws(()=>core.bazi(at(2025,2,29,1))));
+t('康熙筆畫：部首還原',()=>{for(const[c,v]of Object.entries({王:4,李:7,陳:16,林:8,黃:12,張:11,江:7,洪:10,草:12,花:10,明:8,玲:10,道:16,郭:15,阮:12,志:7,怡:9,打:6,脈:12,五:5,八:8,漢:15}))assert.equal(core.strokes(c),v,c)});
+t('五格：王小明',()=>assert.deepEqual(core.naming('王','小明').grids,{天格:5,人格:7,地格:11,外格:9,總格:15}));
+t('五格恆等式',()=>{for(const[s,g]of[['陳','大文'],['林','青'],['歐陽','文山'],['司馬','光']]){const r=core.naming(s,g).grids,k=(s.length===1?1:0)+(g.length===1?1:0);assert.equal(r.人格+r.外格,r.總格+k,s+g);assert.equal(r.天格+r.地格,r.總格+k,s+g)}});
+console.log(`\n${n} 組測試全部通過`);

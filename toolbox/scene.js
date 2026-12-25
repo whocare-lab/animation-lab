@@ -3,11 +3,12 @@
 export const FR={play:41,film:41,trip:41,paper:41,work:41},still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 export const thumb=(root,id)=>`${root}scene/pro_${id}_T.webp`;
 export function scene(box,root,onTap){
- const cv=box.querySelector('canvas'),g=cv.getContext('2d'),cache={};let id='',N=1,f=0,drag=null,t=0,last=0,shown='',hold=0;cv.width=1200;cv.height=750;
+ const cv=box.querySelector('canvas'),g=cv.getContext('2d'),cache={};let id='',N=1,f=0,drag=null,t=0,last=0,shown='',hold=0;cv.width=1200;cv.height=750;let vd=null;// 新年祈福：循環影片（籤筒與香煙），減少動態時只顯示靜態圖
+ const film=k=>{const y=k==='luck';if(y&&!vd){vd=document.createElement('video');Object.assign(vd,{muted:true,loop:true,playsInline:true,poster:root+'scene/luck.webp',src:still?'':root+'scene/luck.mp4'});vd.setAttribute('muted','');vd.setAttribute('playsinline','');box.append(vd)}if(vd){vd.hidden=!y;y&&!still?vd.play().catch(()=>{}):vd.pause()}cv.style.visibility=y?'hidden':''};
  const cnt=k=>FR[k]||1;
  const load=k=>{const n=cnt(k),c=n>1?n>>1:0,a=cache[k]||=Array(n);const get=i=>a[i]||(a[i]=Object.assign(new Image(),{src:`${root}scene/pro_${k}_${String(n>1?i:10).padStart(2,'0')}.webp`}));get(c).decode?.().catch(()=>{}).then(()=>{if(still)return;for(const s of[4,2,1])for(let i=0;i<n;i+=s)get(i)});return a};
  const near=(a,i)=>{for(let d=0;d<N;d++)for(const j of[i-d,i+d])if(a[j]?.complete&&a[j].naturalWidth)return j;return-1};
- const tick=n=>{requestAnimationFrame(tick);const dt=Math.min(.05,(n-last)/1000||0);last=n;if(!id)return;if(!drag&&!still&&N>1){if(hold>0)hold-=dt;else{t+=dt*.42;const h=(N-1)/2;f+=(h+h*.96*Math.sin(t)-f)*Math.min(1,dt*2.5)}}
+ const tick=n=>{requestAnimationFrame(tick);const dt=Math.min(.05,(n-last)/1000||0);last=n;if(!id||document.hidden)return;if(!drag&&!still&&N>1){if(hold>0)hold-=dt;else{t+=dt*.42;const h=(N-1)/2;f+=(h+h*.96*Math.sin(t)-f)*Math.min(1,dt*2.5)}}
   // 相鄰兩格依小數位置疊化，轉動不頓
   const a=cache[id],ok=j=>a[j]?.complete&&a[j].naturalWidth,p=Math.max(0,Math.min(N-1,f)),lo=Math.floor(p),q=p-lo;let i=lo,m=0;
   if(ok(lo)&&(q<.04||!ok(lo+1)))i=lo;else if(ok(lo))m=q;else i=near(a,Math.round(p));
@@ -15,5 +16,5 @@ export function scene(box,root,onTap){
  box.addEventListener('pointerdown',e=>{drag={x:e.clientX,f,m:0};box.setPointerCapture(e.pointerId)});
  box.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-drag.x;drag.m=Math.max(drag.m,Math.abs(d));f=Math.max(0,Math.min(N-1,drag.f-d/box.clientWidth*N*1.4))});
  const up=e=>{if(!drag)return;const tap=drag.m<8&&e.type==='pointerup';drag=null;hold=1.5;t=N>1?Math.asin(Math.max(-1,Math.min(1,(f/(N-1)*2-1)/.96))):0;if(tap)onTap?.()};box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
- return{show(k){N=cnt(k);load(k);id=k;t=0;f=(N-1)/2}}}
+ return{show(k){film(k);if(k==='luck'){id='';return}N=cnt(k);load(k);id=k;t=0;f=(N-1)/2}}}
 export const paint=c=>{const s=document.documentElement.style;s.setProperty('--bg',c.bg);s.setProperty('--ink',c.ink);s.setProperty('--hot',c.hot);document.querySelector('meta[name=theme-color]').content=c.bg};

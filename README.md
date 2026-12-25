@@ -11,7 +11,7 @@
 | 作品 | 類型 | 觀看 | 原始碼 |
 |---|---|---|---|
 | 江之電・夕陽海岸線 | Three.js 3D 場景 | [**開啟場景**](https://whocare-lab.github.io/enoden-sunset-coast/) | [enoden-sunset-coast](https://github.com/whocare-lab/enoden-sunset-coast) |
-| 石頭哥工具箱 | 五類工具入口（3D 渲染） | [**打開**](https://whocare-lab.github.io/animation-lab/toolbox/) | [toolbox](toolbox/) |
+| 石頭哥工具箱 | 六類工具入口（3D 渲染） | [**打開**](https://whocare-lab.github.io/animation-lab/toolbox/) | [toolbox](toolbox/) |
 | 拆給你看 | 3D 分解圖與短影片工具 | [**打開**](https://whocare-lab.github.io/animation-lab/works/take-apart/) | [works/take-apart](works/take-apart/) |
 | 機械蜻蜓 | Three.js 互動模型 | [**打開**](https://whocare-lab.github.io/animation-lab/works/mechanical-dragonfly/) | [works/mechanical-dragonfly](works/mechanical-dragonfly/) |
 | V8 引擎 | Three.js 互動模型 | [**打開**](https://whocare-lab.github.io/animation-lab/works/mechanical-v8/) | [works/mechanical-v8](works/mechanical-v8/) |
@@ -40,7 +40,7 @@ animation-lab/
 ├─ index.html            作品集首頁
 ├─ README.md             本說明
 ├─ PROMPT-TEMPLATE.md    新作品提示詞範本
-├─ toolbox/              工具箱入口與五個分類頁（新增工具只改 data.js）
+├─ toolbox/              工具箱入口與六個分類頁（新增工具只改 data.js）
 ├─ assets/               作品縮圖
 └─ works/                之後的新作品，一件一個資料夾
 ```

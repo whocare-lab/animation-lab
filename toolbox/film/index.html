@@ -1,16 +1,15 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-cat="film">
+<html lang="zh-Hant" data-root="../" data-cat="film" style="--bg:#0b0a10;--ink:#f0edf8;--hot:#a58bf0">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>做影片｜石頭哥工具箱</title>
-<meta name="theme-color" content="#0b0c0e">
-<meta name="description" content="不開剪輯軟體，也能做出一支影片。免費工具，打開就能用。">
-<meta property="og:title" content="做影片｜石頭哥工具箱"><meta property="og:description" content="不開剪輯軟體，也能做出一支影片"><meta property="og:image" content="https://whocare-lab.github.io/animation-lab/toolbox/film/cover.jpg">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="做影片">
-<link rel="stylesheet" href="../box.css"><link rel="stylesheet" href="../cat.css"></head>
-<body><script type="module" src="../cat.js"></script>
-<div class="stage"><div class="dio" id="dio"><canvas role="img" aria-label="做影片的 3D 場景，左右拖曳可以轉動"></canvas></div><header class="w top"><a href="../">石頭哥工具箱</a></header>
-<div class="w hd"><div><h1>做影片</h1><p>不開剪輯軟體，也能做出一支影片</p></div></div></div>
-<main id="list"><p class="w">正在載入工具…</p></main>
-<nav class="w cats" id="cats" aria-label="其他分類"></nav>
+<title>做影片｜石頭哥工具箱</title><meta name="theme-color" content="#0b0a10"><meta name="description" content="不開剪輯軟體，也能做出一支影片。免費工具，打開就能用。">
+<meta property="og:title" content="做影片｜石頭哥工具箱"><meta property="og:description" content="不開剪輯軟體，也能做出一支影片。免費工具，打開就能用。"><meta property="og:image" content="https://whocare-lab.github.io/animation-lab/toolbox/film/cover.jpg">
+<link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="做影片"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="../box.css"></head>
+<body><div class="st"><div class="dio" id="dio"><canvas role="img" aria-label="3D 場景，左右拖曳可以轉動"></canvas></div>
+<header class="w top"><b>石頭哥工具箱</b><span id="n"></span></header>
+<div class="w txt" aria-live="polite"><h1 id="t">做影片</h1><p id="l">不開剪輯軟體，也能做出一支影片</p></div></div>
+<main><div class="w bar"><div id="cats" role="tablist" aria-label="分類"></div><div class="ar"><span id="at"></span><button id="pv" aria-label="上一個工具">‹</button><button id="nx" aria-label="下一個工具">›</button></div></div>
+<ul id="tools" role="tabpanel"></ul>
+<div class="w"><div class="find"><label for="q">直接找工具</label><input id="q" type="search" placeholder="例如：求籤、取名、論文、手機不見" autocomplete="off"><ul id="hits" aria-live="polite"></ul></div>
+<div class="app" id="app"><button id="inst">裝到手機主畫面</button><p id="tip" hidden></p></div></div></main>
 <footer class="w"><b>石頭哥</b>　27 年半導體品管主管，元智大學 DBA 博士生<br><a href="https://vocus.cc/user/@iiStone">方格子文章</a><a href="https://www.threads.net/@iistone_1">Threads</a><a href="https://github.com/whocare-lab">GitHub</a></footer>
-<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(()=>{}))</script></body></html>
+<script type="module" src="../app.js"></script><script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(()=>{}))</script></body></html>

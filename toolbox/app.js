@@ -1,0 +1,31 @@
+// 工具箱畫面：選分類就直接看到工具，左右滑看下一個。入口頁與各分類頁共用。
+import{CATS,COUNT}from'./data.js';import{scene,thumb,paint,still}from'./scene.js';
+const D=document.documentElement,root=D.dataset.root||'./',own=D.dataset.cat,$=i=>document.getElementById(i);let cur=null;
+const href=u=>u.replace(/^\.\.\/\.\.\//,root+'../');
+const s=scene($('dio'),root);$('n').textContent=COUNT+' 個免費工具';
+$('cats').innerHTML=CATS.map(c=>`<button role="tab" id="c-${c.id}" aria-controls="tools" data-id="${c.id}"><i>${c.name}</i><b>${c.tab}</b></button>`).join('');
+const pic=t=>t.vid&&!still?`<video data-v="${root}img/${t.img}.mp4" poster="${root}img/${t.img}.webp" muted loop playsinline preload="none"></video>`:t.img?`<img src="${root}img/${t.img}.webp" alt="" draggable="false">`:`<ul>${t.words.map(w=>`<li>${w}</li>`).join('')}</ul>`;
+const io=new IntersectionObserver(es=>{for(const{target:v,isIntersecting:y}of es){if(y){if(!v.src)v.src=v.dataset.v;v.play().catch(()=>{})}else v.pause()}},{threshold:.35});
+const rail=$('tools'),cards=()=>[...rail.children];
+const now=()=>{const x=rail.scrollLeft,o=rail.firstElementChild.offsetLeft;return cards().reduce((b,c,i)=>Math.abs(c.offsetLeft-o-x)<Math.abs(cards()[b].offsetLeft-o-x)?i:b,0)};
+const to=i=>{const a=cards(),c=a[Math.max(0,Math.min(a.length-1,i))];rail.scrollTo({left:c.offsetLeft-rail.firstElementChild.offsetLeft,behavior:still?'auto':'smooth'})};
+const pos=()=>{const n=cur.tools.length,end=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-4,i=now();$('at').textContent=`${Math.min(n,i+1)} / ${n}`;$('pv').disabled=rail.scrollLeft<8;$('nx').disabled=end};
+export function show(id,user){cur=CATS.find(c=>c.id===id)||CATS[0];paint(cur);s.show(cur.id);io.disconnect();$('t').textContent=cur.name;$('l').textContent=cur.line;const nx=CATS[(CATS.indexOf(cur)+1)%CATS.length];
+ rail.innerHTML=cur.tools.map(t=>`<li><a class="cv" href="${href(t.url)}" tabindex="-1" aria-hidden="true">${pic(t)}</a><h2><a href="${href(t.url)}">${t.t}</a></h2><p>${t.one}</p>${t.note?`<p class="nt">${t.note}</p>`:''}<div class="ac"><a class="go" href="${href(t.url)}">${t.url.includes('github.com')?'看說明與下載':'打開來用'}</a><details><summary>怎麼用</summary><ol>${t.how.map(h=>`<li>${h}</li>`).join('')}</ol>${t.src?`<a href="${t.src}">原始碼</a>`:''}</details></div></li>`).join('')+`<li class="nxt"><button data-id="${nx.id}"><img src="${thumb(root,nx.id)}" alt="" loading="lazy"><span>接著看<b>${nx.name}</b></span></button></li>`;
+ rail.scrollLeft=0;for(const v of rail.querySelectorAll('video'))io.observe(v);
+ for(const b of $('cats').children){const y=b.dataset.id===cur.id;b.setAttribute('aria-selected',y);b.tabIndex=y?0:-1;if(y&&user)b.scrollIntoView({block:'nearest',inline:'center'})}
+ rail.setAttribute('aria-labelledby','c-'+cur.id);pos();document.title=(own||user?cur.name+'｜':'')+'石頭哥工具箱';try{sessionStorage.setItem('box',cur.id)}catch{}if(user)history.replaceState(null,'','#'+cur.id)}
+$('cats').onclick=e=>{const b=e.target.closest('button');b&&show(b.dataset.id,1)};
+$('cats').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();show(CATS[(CATS.indexOf(cur)+d+CATS.length)%CATS.length].id,1);$('c-'+cur.id).focus()}};
+rail.addEventListener('scroll',()=>requestAnimationFrame(pos),{passive:true});addEventListener('resize',pos);
+rail.onclick=e=>{const b=e.target.closest('.nxt button');if(b){show(b.dataset.id,1);scrollTo({top:0,behavior:still?'auto':'smooth'});$('c-'+cur.id).focus({preventScroll:true})}};
+$('pv').onclick=()=>to(now()-1);$('nx').onclick=()=>to(now()+1);
+const KW={'藍牙尋物雷達':'手機不見 找耳機 airpods 遺失','旅行點檢表':'行李 打包 長輩','歐元換台幣':'匯率 換算 購物','拆給你看':'3d 分解圖 爆炸圖 珍珠奶茶 漢堡','英文論文精讀':'文獻 翻譯 pdf','文獻綜整':'文獻探討 研究缺口','擴容：48 張卡片':'情緒 委屈 壓力 職場','職涯六站地圖':'履歷 面試 轉職','AI 雷達':'github 新工具','Claude Duet 進階用法':'提示詞 早報 會議','來料品質迴歸分析':'品管 統計','廟宇求籤':'抽籤 籤詩 靈籤 拜拜 過年','易經卜卦':'占卜 算命 六十四卦 過年','寶寶命名':'嬰兒 取名 筆畫 姓名','八字五行':'算命 生辰 命盤'};
+const esc=x=>x.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+$('q').oninput=e=>{const w=e.target.value.trim().toLowerCase().split(/\s+/).filter(Boolean);if(!w.length){$('hits').innerHTML='';return}
+ const r=CATS.flatMap(c=>c.tools.map(t=>({c,t}))).filter(({c,t})=>{const x=[c.name,c.tab,t.t,t.one,...t.how,KW[t.t]||''].join(' ').toLowerCase();return w.every(k=>x.includes(k))}).slice(0,8);
+ $('hits').innerHTML=r.length?r.map(({c,t})=>`<li><a href="${esc(href(t.url))}"><b>${esc(t.t)}</b><small>${esc(c.name)}：${esc(t.one)}</small></a></li>`).join(''):'<li><p>找不到，換個說法試試，或點上面的分類慢慢看。</p></li>'};
+let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
+if(matchMedia('(display-mode:standalone)').matches||navigator.standalone)$('app').hidden=true;addEventListener('appinstalled',()=>$('app').hidden=true);
+$('inst').onclick=()=>{if(ask){ask.prompt();ask=null;return}const i=/iphone|ipad/i.test(navigator.userAgent);$('tip').textContent=i?'用 Safari 打開這一頁，點「分享」，再點「加入主畫面」。':'打開瀏覽器選單，選「安裝應用程式」或「加到主畫面」。';$('tip').hidden=false};
+let k='';try{k=sessionStorage.getItem('box')}catch{}const h=location.hash.slice(1);show(CATS.some(c=>c.id===h)?h:own||k);

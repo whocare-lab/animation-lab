@@ -1,22 +1,27 @@
 // 工具箱資料：新增或修改工具只改這個檔案。介紹文字取自各專案自己的說明。
 const G='https://github.com/whocare-lab/',P='https://whocare-lab.github.io/';
 export const CATS=[
+{id:'luck',tab:'祈福',name:'新年祈福',bg:'#0c0a09',ink:'#f5ead6',hot:'#e0b872',line:'求一支籤，問一件事，取個好名字',tools:[
+ {t:'廟宇求籤',one:'點香、搖籤筒，抽一支籤，看詩裡怎麼說。',how:['先靜下心，想一件事','搖動籤筒，等一支籤落下','讀籤詩，想想自己的處境'],url:'https://temple-oracle-app.vercel.app/',img:'oracle',vid:1,src:G+'temple-oracle-app'},
+ {t:'易經卜卦',one:'寫下一個數字，看本卦與之卦怎麼說。',how:['心裡只想一件事','寫下第一個浮現的數字','看現在的樣子，和接下來的變化'],url:'../../works/iching/',img:'iching',vid:1,src:G+'animation-lab/tree/main/works/iching'},
+ {t:'寶寶命名',one:'筆畫、五格先算好，再用七個問題替孩子把關。',how:['填姓氏和想到的名字','核對筆畫與五格','逐項回答七個問題'],note:'姓名只在你的手機計算，不上傳。',url:'../../works/wuxing-mirror/#name',img:'naming',vid:1,src:G+'animation-lab/tree/main/works/wuxing-mirror'},
+ {t:'八字五行',one:'輸入生辰，看五行在水中停成你的比例。',how:['選出生日期與時間','看五種顏色慢慢停下來','點開「怎麼算出來的」核對'],note:'生日只在你的手機計算，不上傳。',url:'../../works/wuxing-mirror/',img:'wuxing',vid:1,src:G+'animation-lab/tree/main/works/wuxing-mirror'}]},
 {id:'play',tab:'娛樂',name:'娛樂',bg:'#0d0b09',ink:'#f6efe4',hot:'#e0a24a',line:'拆解結構、觀察機械，搭電車看夕陽',tools:[
  {t:'拆給你看',one:'任何東西，都能一層一層拆成 3D 給人看，還能存成影片。',how:['選珍珠奶茶、漢堡、手機或晶片','拉動滑桿拆開，或按「從頭組裝」','到「自己做」換成你想拆的東西'],url:'../../works/take-apart/',img:'take-apart',vid:1,src:G+'animation-lab/tree/main/works/take-apart'},
- {t:'江之電・夕陽海岸線',one:'坐上小電車，沿著湘南海岸看夕陽。',how:['打開後先看它自己開','點一下畫面換鏡頭','右下角可以打開聲音'],url:P+'enoden-sunset-coast/',img:'enoden',src:G+'enoden-sunset-coast'},
- {t:'開車遊淡水',one:'夕陽下沿著河岸開車，經過漁人碼頭與情人橋，再開上淡江大橋。',how:['用手機直拿觀看','看路邊的指標認景點','想看做法就點原始碼'],url:P+'tamsui-drive/',img:'tamsui',src:G+'tamsui-drive'},
- {t:'機械蜻蜓',one:'會拍翅膀的機械昆蟲，可以整隻炸開來看。',how:['拖曳旋轉，雙指放大','按「打開胸部」看傳動','按「炸裂展開」看零件'],url:'../../works/mechanical-dragonfly/',img:'dragonfly',src:G+'mechanical-dragonfly'},
- {t:'V8 引擎',one:'看八個活塞怎麼輪流上下，帶動一根曲軸。',how:['拖曳旋轉，雙指放大','按「切開缸體」看裡面','按「慢動作」看清楚順序'],url:'../../works/mechanical-v8/',img:'v8',src:G+'mechanical-v8'}]},
+ {t:'江之電・夕陽海岸線',one:'坐上小電車，沿著湘南海岸看夕陽。',how:['打開後先看它自己開','點一下畫面換鏡頭','右下角可以打開聲音'],url:P+'enoden-sunset-coast/',img:'enoden',vid:1,src:G+'enoden-sunset-coast'},
+ {t:'開車遊淡水',one:'夕陽下沿著河岸開車，經過漁人碼頭與情人橋，再開上淡江大橋。',how:['用手機直拿觀看','看路邊的指標認景點','想看做法就點原始碼'],url:P+'tamsui-drive/',img:'tamsui',vid:1,src:G+'tamsui-drive'},
+ {t:'機械蜻蜓',one:'會拍翅膀的機械昆蟲，可以整隻展開來看。',how:['拖曳旋轉，雙指放大','按「打開胸腔」看傳動','按「展開零件」看結構'],url:'../../works/mechanical-dragonfly/',img:'dragonfly',vid:1,src:G+'mechanical-dragonfly'},
+ {t:'V8 引擎',one:'看八個活塞怎麼輪流上下，帶動一根曲軸。',how:['拖曳旋轉，雙指放大','按「切開缸體」看裡面','按「慢動作」看清楚順序'],url:'../../works/mechanical-v8/',img:'v8',vid:1,src:G+'mechanical-v8'}]},
 {id:'film',tab:'影片',name:'做影片',bg:'#0b0a10',ink:'#f0edf8',hot:'#a58bf0',line:'不開剪輯軟體，也能做出一支影片',tools:[
- {t:'用程式碼拍動畫',one:'畫面、字幕、配音都由程式產生，附可以直接複製的提示詞。',how:['先看示範影片','照七個步驟複製提示詞','貼給你的 AI 開始做'],url:P+'code-to-video/',img:'code-to-video',src:''},
- {t:'AI 短片實驗室',one:'把一個點子變成 60 秒短片，過程和失敗都公開。',how:['複製首頁那一句話','貼給你的 AI，寫上想拍的故事','從三個方向裡選一個'],url:P+'ai-short-film-lab/',words:['點子','分鏡','成片'],src:G+'ai-short-film-lab'},
- {t:'孩子的畫變影片',one:'一張孩子的畫，加上一個晚上，做出屬於你們的故事影片。',how:['挑一張孩子的畫','照八個步驟一起編故事','看範例《拾光》怎麼完成'],url:P+'stone_story_skill/',img:'story',src:G+'stone_story_skill'}]},
+ {t:'用程式碼拍動畫',one:'畫面、字幕、配音都由程式產生，附可以直接複製的提示詞。',how:['先看示範影片','照七個步驟複製提示詞','貼給你的 AI 開始做'],url:P+'code-to-video/',img:'code-to-video',vid:1,src:''},
+ {t:'AI 短片實驗室',one:'把一個點子變成 60 秒短片，過程和失敗都公開。',how:['複製首頁那一句話','貼給你的 AI，寫上想拍的故事','從三個方向裡選一個'],url:P+'ai-short-film-lab/',img:'shortfilm',vid:1,src:G+'ai-short-film-lab'},
+ {t:'孩子的畫變影片',one:'一張孩子的畫，加上一個晚上，做出屬於你們的故事影片。',how:['挑一張孩子的畫','照八個步驟一起編故事','看範例《拾光》怎麼完成'],url:P+'stone_story_skill/',img:'story',vid:1,src:G+'stone_story_skill'}]},
 {id:'trip',tab:'旅行',name:'旅行與生活',bg:'#0a0c0d',ink:'#eef4f5',hot:'#5fc0cf',line:'出門前、路上、回家後都用得到',tools:[
- {t:'旅行點檢表',one:'帶長輩出遊，把連結傳給家人，每個人在自己手機上勾。',how:['打開後逐項勾選','用「待準備」篩出還缺什麼','紀錄只留在自己的手機'],url:P+'travel-checklist/',img:'checklist',src:''},
- {t:'歐元換台幣',one:'逛街時輸入歐元，馬上看到大約多少台幣。',how:['先設定你的換匯匯率','輸入標價','沒網路也能用'],url:P+'travel-checklist/euro-converter/',img:'euro',src:''},
- {t:'藍牙尋物雷達',one:'跟著訊號走，把掉在沙發縫的手機或耳機找回來。',how:['Android 或電腦用 Chrome 打開','選擇要找的裝置','數字越大就越接近'],note:'iPhone 的 Safari 不支援，需改用 Bluefy 瀏覽器。',url:P+'ble-rssi-radar/',img:'radar',src:G+'ble-rssi-radar'},
- {t:'一日遊手札',one:'貼照片、拖貼紙、寫幾句話，做成一本小手札。',how:['放上當天的照片','拖曳貼紙裝飾','匯出保存'],url:'https://lamigo-travel.vercel.app/',words:['照片','貼紙','手札'],src:''},
- {t:'希臘風旅遊手冊',one:'放上景點照片，做出一本可以傳給團員的手冊。',how:['上傳照片','雙指縮放、調整位置','整本匯出成圖片'],url:'https://aegean-guide.vercel.app/',words:['封面','景點','資訊'],src:''}]},
+ {t:'旅行點檢表',one:'帶長輩出遊，把連結傳給家人，每個人在自己手機上勾。',how:['打開後逐項勾選','用「待準備」篩出還缺什麼','紀錄只留在自己的手機'],url:P+'travel-checklist/',img:'checklist',vid:1,src:''},
+ {t:'歐元換台幣',one:'逛街時輸入歐元，馬上看到大約多少台幣。',how:['先設定你的換匯匯率','輸入標價','沒網路也能用'],url:P+'travel-checklist/euro-converter/',img:'euro',vid:1,src:''},
+ {t:'藍牙尋物雷達',one:'跟著訊號走，把掉在沙發縫的手機或耳機找回來。',how:['Android 或電腦用 Chrome 打開','選擇要找的裝置','數字越大就越接近'],note:'iPhone 的 Safari 不支援，需改用 Bluefy 瀏覽器。',url:P+'ble-rssi-radar/',img:'radar',vid:1,src:G+'ble-rssi-radar'},
+ {t:'一日遊手札',one:'貼照片、拖貼紙、寫幾句話，做成一本小手札。',how:['放上當天的照片','拖曳貼紙裝飾','匯出保存'],url:'../../works/day-journal/',img:'journal',vid:1,src:''},
+ {t:'希臘風旅遊手冊',one:'放上景點照片，做出一本可以傳給團員的手冊。',how:['上傳照片','雙指縮放、調整位置','整本匯出成圖片'],url:'../../works/aegean-guide/',img:'aegean',vid:1,src:''}]},
 {id:'paper',tab:'論文',name:'論文與研究',bg:'#0e0b0a',ink:'#f7efea',hot:'#e08f74',line:'讀得懂、整得起來、寫得出來',tools:[
  {t:'英文論文精讀',one:'一次讀一篇，每句引文都能對回原文。',how:['下載技能 ZIP，裝進 Claude', '上傳一篇英文論文 PDF', '輸入「精讀這篇」'],url:P+'close-reading/',img:'read',src:G+'close-reading'},
  {t:'文獻綜整',one:'把多篇讀過的論文，整理成有論證脈絡的文獻探討。',how:['先用精讀技能讀完幾篇', '下載並安裝這個技能，交出精讀卡', '輸入「整合這些文獻」'],url:P+'overview-reading/',img:'synth',src:G+'overview-reading'},

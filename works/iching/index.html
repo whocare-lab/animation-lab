@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>易經卜卦｜石頭哥</title>
+<meta name="description" content="心裡想著一件事，寫下一個數字，看本卦與之卦怎麼說。"><meta property="og:title" content="易經卜卦｜石頭哥"><meta property="og:description" content="寫下一個數字，看本卦與之卦怎麼說。"><meta property="og:image" content="https://whocare-lab.github.io/animation-lab/toolbox/img/iching.webp"><meta name="theme-color" content="#0c0a09">
+<link rel="icon" href="../../toolbox/icon.png"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="../luck.css">
+<style>
+.st{position:relative;min-height:min(100svh,58rem);display:flex;flex-direction:column}#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.in{position:relative;z-index:1;flex:1;display:flex;align-items:center;pointer-events:none}.in>div{pointer-events:auto;width:min(31rem,100%)}.in p{margin:1.1rem 0 1.6rem;font-size:1.2rem}
+form{display:grid;grid-template-columns:1.6fr 1fr;gap:.9rem}form button{grid-column:1/-1;min-height:3.5rem;font-size:1.15rem}form input{font-size:1.4rem;background:#17130fd9}form .mut{grid-column:1/-1;font-size:1rem;margin:0}#er{grid-column:1/-1;color:#ffb39b;margin:0;font-size:1rem}
+.res{padding:3.5rem 0 1rem;border-top:1px solid var(--line)}.two{display:grid;gap:2.6rem;margin-top:2rem}.g{display:grid;grid-template-columns:7.5rem 1fr;gap:1.6rem;align-items:start}.g svg{width:100%;height:auto}.g h3{font-size:clamp(2rem,3vw,3.2rem);font-weight:900;margin:.1rem 0 .7rem}
+.v{font-family:"Noto Serif TC",serif;font-weight:700;font-size:clamp(1.28rem,1.65vw,1.75rem);line-height:1.75}.v span{display:block}.o{margin-top:1.1rem;color:var(--mut)}.o b{color:var(--ink)}
+.ask{margin:2.6rem 0 1.8rem;padding:1.5rem 0;border-block:1px solid var(--line);font-size:1.3rem;font-weight:700}
+details{margin-top:2rem;color:var(--mut)}summary{cursor:pointer;color:var(--ink);font-weight:700;min-height:2.8rem;display:flex;align-items:center}
+@media(min-width:900px){.two{grid-template-columns:1fr 1fr;gap:4vw}}
+@media(max-width:759px){.st{min-height:0}#c{position:relative;height:45svh;margin-top:-1rem}.in{margin-top:-1.4rem;padding-bottom:1.6rem}.in p{margin:.4rem 0 .9rem;font-size:1.05rem}.g{grid-template-columns:4.6rem 1fr;gap:1.1rem}.res{padding-top:2rem}}
+</style></head><body>
+<section class="st"><header class="w top" style="width:100%"><a href="../../toolbox/luck/">‹ 新年祈福</a></header><canvas id="c" role="img" aria-label="青銅八卦盤，中央是黑白玉石太極"></canvas>
+<div class="w in" style="width:100%"><div><h1>易經卜卦</h1><p>心裡只想一件事，寫下第一個浮現的數字。</p>
+<form id="f" novalidate><label>數字<input id="n" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="例如 27"></label><label>現在幾點<select id="h"></select></label><div id="er" role="alert" hidden></div><button class="pri" id="go">開始卜卦</button></form></div></div></section>
+<main class="w"><section class="res" id="res" hidden tabindex="-1" aria-live="polite"><h2 id="ti"></h2><div class="two" id="two"></div><p class="ask" id="ask"></p><div class="row"><button class="pri" id="sv">存成圖片</button><button id="ag">再問一次</button></div>
+<details><summary>怎麼算出來的</summary><p id="how"></p></details></section></main>
+<footer class="w"><p>傳統文化與自我提問的工具，不作為醫療、投資、法律或人生重大決定的依據。</p><p>白話詩句與算法：石頭哥，學習自王思迅老師《易經白話講座》（如果出版）。卦辭：《周易》原典。</p><p>作者：<a href="https://vocus.cc/user/@iiStone">石頭哥｜方格子</a></p></footer>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script type="module">
+import{cast,GUA}from'./data.js';
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('h').innerHTML=Array.from({length:24},(_,i)=>`<option value="${i}">${i} 點</option>`).join('');$('h').value=new Date().getHours();
+// ── 青銅八卦盤：烏木底、青銅爻、黑曜石與白玉太極。卜卦時銅爻升起，排成本卦與之卦 ──
+let V=null;const cv=$('c');
+const TRI=[['111','乾'],['110','兌'],['101','離'],['100','震'],['000','坤'],['001','艮'],['010','坎'],['011','巽']];// 先天八卦，由正上方逆時針
+try{const T=THREE,rn=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});rn.toneMapping=T.ACESFilmicToneMapping;rn.toneMappingExposure=1.12;rn.shadowMap.enabled=true;rn.shadowMap.type=T.PCFSoftShadowMap;
+ const sc=new T.Scene,cam=new T.PerspectiveCamera(28,1,.1,80);let sd=11;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ {// 攝影棚環境光：長條柔光箱，讓金屬有清楚的反射邊
+  const e=new T.Scene,bx=(w,h,c,i,x,y,z)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};e.background=new T.Color(0x0b0908);
+  bx(9,2.2,0xffe2b8,9,-5,8,-5);bx(2,9,0xffc98a,6,9,5,1);bx(1.4,8,0xbfd4ff,3.2,-10,3,3);bx(6,1,0xfff1dc,5,2,9,6);bx(12,3,0x8a4a1c,.9,0,-2,10);bx(3.2,2.6,0xffdcae,3.4,-3.2,3.6,9);bx(1.2,5,0xffb877,3,5.5,2,8);const p=new T.PMREMGenerator(rn);sc.environment=p.fromScene(e,.03).texture}
+ const tex=(w,h,f,srgb)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);if(srgb)t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t};
+ const wood=(x,w,h)=>{x.fillStyle='#23150d';x.fillRect(0,0,w,h);for(let i=0;i<1500;i++){const y=R()*h,a=R();x.strokeStyle=`rgba(${a>.5?'96,56,30':'8,4,2'},${.05+R()*.16})`;x.lineWidth=.5+R()*2;x.beginPath();x.moveTo(0,y);const k=R()*14-7;x.bezierCurveTo(w*.3,y+k,w*.6,y-k,w,y+k*.4);x.stroke()}};
+ const grain=(x,w,h)=>{x.fillStyle='#808080';x.fillRect(0,0,w,h);for(let i=0;i<9000;i++){const v=R()*255|0;x.fillStyle=`rgba(${v},${v},${v},.10)`;const r=1+R()*7;x.beginPath();x.arc(R()*w,R()*h,r,0,7);x.fill()}};
+ const gt=tex(512,512,grain);gt.wrapS=gt.wrapT=T.RepeatWrapping;const wt=tex(1024,1024,wood,1);wt.wrapS=wt.wrapT=T.RepeatWrapping;wt.repeat.set(.13,.13);wt.offset.set(.5,.5);
+ const bronze=new T.MeshStandardMaterial({color:0xb9833f,metalness:1,roughness:.38,roughnessMap:gt,bumpMap:gt,bumpScale:.6,envMapIntensity:1.25}),dark=new T.MeshStandardMaterial({color:0x5c3d1e,metalness:1,roughness:.5,roughnessMap:gt,bumpMap:gt,bumpScale:.9}),ebony=new T.MeshPhysicalMaterial({map:wt,roughness:.46,clearcoat:.55,clearcoatRoughness:.28,envMapIntensity:.8}),jade=new T.MeshPhysicalMaterial({color:0xe9e3cf,roughness:.24,clearcoat:1,clearcoatRoughness:.08,sheen:.4,envMapIntensity:.75}),obs=new T.MeshPhysicalMaterial({color:0x07080a,roughness:.12,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:1.3});
+ const hot=new T.MeshStandardMaterial({color:0xd9552a,metalness:.85,roughness:.36,roughnessMap:gt,bumpMap:gt,bumpScale:.6,emissive:0xff3a10,emissiveIntensity:0});
+ const G=new T.Group;sc.add(G);const add=(g,m,p=G)=>{const o=new T.Mesh(g,m);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+ const ext=(sh,d,b)=>{const g=new T.ExtrudeGeometry(sh,{depth:d,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:4,curveSegments:48});g.rotateX(-Math.PI/2);return g};
+ const oct=r=>{const s=new T.Shape;for(let i=0;i<8;i++){const a=Math.PI/8+i*Math.PI/4;s[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}s.closePath();return s};
+ const disc=add(ext(oct(3.72),.22,.07),ebony);disc.position.y=-.36;const rim=oct(3.9);rim.holes.push(oct(3.68));add(ext(rim,.3,.045),bronze).position.y=-.38;
+ const ring=(r,t,y,m=bronze)=>{const o=add(new T.TorusGeometry(r,t,14,160),m);o.rotation.x=Math.PI/2;o.position.y=y;return o};ring(3.02,.035,-.05);ring(1.5,.06,-.03);ring(1.62,.022,-.05);
+ // 外圈卦名：貼金刻字
+ const nm=tex(2048,2048,(x,w)=>{x.translate(w/2,w/2);x.font='900 86px "Noto Serif TC","Songti TC",serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';TRI.forEach(([,n],i)=>{x.save();x.rotate(-i*Math.PI/4);x.fillText(n,0,-w*.4225);x.restore()})});
+ const np=new T.Mesh(new T.PlaneGeometry(7.6,7.6),new T.MeshStandardMaterial({color:0xe0a85a,metalness:1,roughness:.3,alphaMap:nm,transparent:true,alphaTest:.25,envMapIntensity:1.5}));np.rotation.x=-Math.PI/2;np.position.y=-.066;np.receiveShadow=true;G.add(np);
+ document.fonts?.load('900 86px "Noto Serif TC"','乾兌離震坤艮坎巽').then(()=>{const c=nm.image,x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,2048,2048);x.translate(1024,1024);x.font='900 86px "Noto Serif TC",serif';TRI.forEach(([,n],i)=>{x.save();x.rotate(-i*Math.PI/4);x.fillText(n,0,-865);x.restore()});nm.needsUpdate=true;draw()}).catch(()=>{});
+ // 銅爻
+ const rr=(w,h)=>{const s=new T.Shape,a=w/2,b=h/2,r=.035;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.quadraticCurveTo(a,-b,a,-b+r);s.lineTo(a,b-r);s.quadraticCurveTo(a,b,a-r,b);s.lineTo(-a+r,b);s.quadraticCurveTo(-a,b,-a,b-r);s.lineTo(-a,-b+r);s.quadraticCurveTo(-a,-b,-a+r,-b);return s};
+ const long=ext(rr(1.06,.2),.13,.022),short=ext(rr(.45,.2),.13,.022),yao=(p,yang,m)=>{const g=new T.Group;if(yang)add(long,m,g);else for(const s of[-1,1])add(short,m,g).position.x=s*.305;p.add(g);return g};
+ TRI.forEach(([b],q)=>{const s=new T.Group;s.rotation.y=q*Math.PI/4;G.add(s);[...b].forEach((c,l)=>yao(s,c==='1',bronze).position.set(0,-.1,-(1.88+l*.4)));const ln=add(new T.BoxGeometry(.018,.02,1.34),dark,s);ln.rotation.y=0;const h=new T.Group;h.rotation.y=Math.PI/8;s.add(h);h.add(ln);ln.position.set(0,-.06,-2.32)});
+ // 太極：兩塊玉石嵌合
+ const tj=new T.Group;G.add(tj);const R0=1.42,half=()=>{const s=new T.Shape;s.absarc(0,0,R0,-Math.PI/2,Math.PI/2,false);s.absarc(0,R0/2,R0/2,Math.PI/2,Math.PI*1.5,false);s.absarc(0,-R0/2,R0/2,Math.PI/2,-Math.PI/2,true);return s};
+ const ty=add(ext(half(),.1,.035),jade,tj);ty.position.y=-.1;const tn=add(ext(half(),.1,.035),obs,tj);tn.rotation.y=Math.PI;tn.position.y=-.1;for(const[z,m]of[[-R0/2,obs],[R0/2,jade]]){const e=add(new T.SphereGeometry(.2,40,20),m,tj);e.scale.y=.42;e.position.set(0,.05,z)}
+ // 桌面
+ const fl=new T.Mesh(new T.CircleGeometry(16,64),new T.MeshStandardMaterial({color:0x120d0a,roughness:.55,metalness:.1,envMapIntensity:.25,transparent:true,alphaMap:tex(256,256,(x,w)=>{const g=x.createRadialGradient(w/2,w/2,w*.12,w/2,w/2,w*.47);g.addColorStop(0,'#fff');g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,w,w)})}));fl.rotation.x=-Math.PI/2;fl.position.y=-.44;fl.receiveShadow=true;sc.add(fl);
+ const k=new T.SpotLight(0xffd9a6,260,40,.5,.7,2);k.position.set(-5.5,10,3.2);k.target=G;k.castShadow=true;k.shadow.mapSize.set(2048,2048);k.shadow.radius=5;k.shadow.bias=-.0004;k.shadow.normalBias=.02;k.shadow.camera.near=4;k.shadow.camera.far=22;sc.add(k);const fr=new T.PointLight(0xffd2a0,0,30,2);fr.position.set(.5,4.4,8.2);sc.add(fr);const rl=new T.DirectionalLight(0x9db9ff,.8);rl.position.set(6,3,-7);sc.add(rl);
+ // 金色浮塵
+ const dn=260,dp=new Float32Array(dn*3).map((_,i)=>i%3===1?R()*5:(R()-.5)*11),dg=new T.BufferGeometry;dg.setAttribute('position',new T.BufferAttribute(dp,3));const du=new T.Points(dg,new T.PointsMaterial({size:.035,color:0xffc070,transparent:true,opacity:.5,depthWrite:false,blending:T.AdditiveBlending,map:tex(32,32,(x)=>{const g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'#fff');g.addColorStop(1,'#0000');x.fillStyle=g;x.fillRect(0,0,32,32)})}));sc.add(du);
+ const H=new T.Group;sc.add(H);let fly=[],m=0,to=0,tl=0,spin=0,last=0,on=true,ox=0,oy=0,dr=null;const qa=new T.Quaternion,ea=new T.Euler,v0=new T.Vector3,wide=()=>cv.clientWidth>759,E=x=>x<0?0:x>1?1:x*x*(3-2*x);
+ const upright=new T.Quaternion;
+ const build=q=>{H.clear();fly=[];const at=n=>TRI.findIndex(t=>t[1]===n);[q.main,q.next].forEach((g,s)=>[...g.bits].forEach((b,l)=>{const ch=l===q.line-1,o=yao(H,b==='1',ch?hot:bronze),tr=at(l<3?g.lower:g.upper),a=tr*Math.PI/4;o.userData={a,r:1.88+(l%3)*.4,l,s};fly.push(o)}))};
+ const pose=()=>{const w=wide(),x=E(m*1.25),cx=w?0:0;G.rotation.y=spin+Math.sin(tl*.22)*.16*(1-x)+ox;tj.rotation.y=-tl*.12-spin*1.6;
+  cam.position.set(Math.sin(ox*.3)*1.2,7.6-oy*2-3.1*x,9.6+1.6*x+(w?1.6:3.6));cam.lookAt(cx,-.1+1.55*x,0);cam.updateMatrixWorld();
+  H.visible=m>.01;for(const o of fly){const u=o.userData,e=E((m-.16-u.l*.07)*2.3),A=u.a+G.rotation.y;o.visible=e>.015;const p0=v0.set(-Math.sin(A)*u.r,-.02+G.position.y,-Math.cos(A)*u.r).clone(),px=(u.s?.86:-.86)*1,p1=new T.Vector3(px*(w?1.1:1.28),1.0+u.l*(w?.44:.5),.6);p0.y+=.02;o.position.lerpVectors(p0,p1,e);o.position.y+=Math.sin(e*Math.PI)*.9;ea.set(Math.PI/2-.3,Math.sin(tl*.5)*.05,0);upright.setFromEuler(ea);qa.setFromEuler(new T.Euler(0,A,0));o.quaternion.slerpQuaternions(qa,upright,e);o.scale.setScalar(.999+(w?.36:.6)*e)}
+  hot.emissiveIntensity=E((m-.72)*4)*(.42+.12*Math.sin(tl*2));k.intensity=260;fr.intensity=80*x;du.rotation.y=tl*.03;du.position.y=Math.sin(tl*.2)*.3;scene_dim(x)};
+ const scene_dim=x=>{ebony.envMapIntensity=.8-.45*x};
+ const draw=()=>{pose();rn.render(sc,cam)};
+ const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;rn.setPixelRatio(Math.min(devicePixelRatio,w>759?1.75:2));rn.setSize(w,h,false);cam.aspect=w/h;if(w>759){cam.fov=30*Math.max(1,1.9/cam.aspect);cam.setViewOffset(w,h,-w*.24,-h*.01,w,h)}else{cam.clearViewOffset();cam.fov=Math.max(27,2*Math.atan(Math.tan(.36)/cam.aspect)*57.3*.78)}cam.updateProjectionMatrix();draw()};
+ const step=dt=>{tl+=dt;const d=to-m;m+=Math.sign(d)*Math.min(Math.abs(d),dt/2.8);if(to&&m<1)spin+=dt*3.4*Math.sin(Math.PI*Math.min(1,m*1.6))*(m<.625?1:0);if(!dr){ox*=.97;oy*=.97}};
+ const loop=n=>{const dt=Math.min(.05,(n-last)/1e3);last=n;if(on&&!document.hidden){step(dt);draw()}if(!window.__still)requestAnimationFrame(loop)};
+ cv.onpointerdown=e=>{dr=[e.clientX,e.clientY,ox,oy]};addEventListener('pointermove',e=>{if(dr){ox=dr[2]+(e.clientX-dr[0])*.006;oy=Math.max(-1,Math.min(1.4,dr[3]+(e.clientY-dr[1])*.005));calm&&draw()}});for(const e of['pointerup','pointercancel'])addEventListener(e,()=>dr=null);
+ new IntersectionObserver(e=>on=e[0].isIntersecting).observe(cv);addEventListener('resize',size);size();if(!calm)requestAnimationFrame(loop);
+ V={go(q){if(q){m=calm?1:0;build(q)}to=q?1:0;if(calm){m=to;draw()}},set(x,t){to=m=x;tl=t;draw()},step,draw}}catch(e){console.warn(e);cv.style.display='none'}
+// ── 結果 ──
+const svg=(g,l)=>`<svg viewBox="0 0 120 150" role="img" aria-label="${g.full}卦象">${[...g.bits].map((b,i)=>{const y=130-i*24,c=i===l-1?'#ff6a3d':'#e0b872';return b==='1'?`<rect x="4" y="${y}" width="112" height="13" fill="${c}"/>`:`<rect x="4" y="${y}" width="48" height="13" fill="${c}"/><rect x="68" y="${y}" width="48" height="13" fill="${c}"/>`}).join('')}</svg>`;
+const verse=g=>g.verse.replace(/。$/,'').split(/[，；]/);let Q=null;
+const card=(g,l,h)=>`<article class="g">${svg(g,l)}<div><p class="mut">${h}</p><h3>${g.full}</h3><p class="v">${verse(g).map(x=>`<span>${x}</span>`).join('')}</p><p class="o"><b>卦辭</b>　${g.text}</p></div></article>`;
+const show=q=>{Q=q;$('ti').textContent=`你寫下 ${q.n}`;$('two').innerHTML=card(q.main,q.line,'本卦：這件事現在的樣子')+card(q.next,q.line,'之卦：決定做下去，未來三到六個月');$('ask').textContent='想一想：'+q.main.ask;
+ const u=['第一','第二','第三','第四','第五','第六'][q.line-1];$('how').textContent=`數字 ${q.n} 除以 8 的餘數是 ${q.n%8}，得上卦「${q.main.upper}」。${q.h} 點對應 ${q.v}，加上數字後除以 8 的餘數是 ${(q.n+q.v)%8}，得下卦「${q.main.lower}」。合計除以 6，得${u}爻變動（由下往上數，畫面中橘紅色那一條），變動後就是之卦。同一個數字、同一個時段，結果會相同。`;$('res').hidden=false};
+let tm;$('f').onsubmit=e=>{e.preventDefault();const s=$('n').value.trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)),n=+s;if(!/^\d{1,6}$/.test(s)||n<1){$('er').textContent='請寫一個 1 到 999999 的整數。';$('er').hidden=false;$('n').focus();return}$('er').hidden=true;$('n').blur();const q=cast(n,+$('h').value);$('go').disabled=true;$('go').textContent='靜心想著這件事';$('res').hidden=true;V&&V.go(q);if(innerWidth<760)scrollTo({top:0,behavior:calm?'auto':'smooth'});clearTimeout(tm);tm=setTimeout(()=>{show(q);$('go').disabled=false;$('go').textContent='重新卜卦';$('res').scrollIntoView({behavior:calm?'auto':'smooth',block:innerWidth<760?'start':'center'});$('res').focus({preventScroll:true})},calm||!V?200:4300)};
+$('ag').onclick=()=>{V&&V.go(null);$('res').hidden=true;$('n').value='';$('h').value=new Date().getHours();$('go').textContent='開始卜卦';scrollTo({top:0,behavior:calm?'auto':'smooth'});$('n').focus({preventScroll:true})};
+$('sv').onclick=async()=>{await document.fonts.ready;const c=document.createElement('canvas'),x=c.getContext('2d');c.width=1080;c.height=1350;x.fillStyle='#0c0a09';x.fillRect(0,0,1080,1350);const S='"Noto Serif TC","Songti TC",serif',t=(s,X,Y,z,k,w=700,f=S)=>{x.font=`${w} ${z}px ${f}`;x.fillStyle=k;x.fillText(s,X,Y)};
+ t('易經卜卦',80,140,64,'#f5ead6',900);t(`我寫下 ${Q.n}`,80,200,34,'#c6b9a3');
+ [[Q.main,'本卦',300],[Q.next,'之卦　未來三到六個月',780]].forEach(([g,h,y])=>{[...g.bits].forEach((b,i)=>{x.fillStyle=i===Q.line-1?'#ff6a3d':'#e0b872';const Y=y+290-i*50;b==='1'?x.fillRect(80,Y,240,28):(x.fillRect(80,Y,103,28),x.fillRect(217,Y,103,28))});t(h,390,y+20,32,'#c6b9a3');t(g.full,390,y+92,64,'#f5ead6',900);verse(g).forEach((s,i)=>t(s,390,y+160+i*54,40,'#f5ead6'))});
+ t('石頭哥｜方格子　傳統文化體驗，僅供自我提問',80,1285,28,'#c6b9a3',400,'"Noto Sans TC",sans-serif');
+ c.toBlob(async b=>{const f=new File([b],'易經卜卦.png',{type:'image/png'});if(/iphone|ipad|android/i.test(navigator.userAgent)&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)})};
+window.__app={cast,GUA,show,V:()=>V};
+</script></body></html>

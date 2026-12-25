@@ -1,305 +1,95 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>機械蜻蜓</title>
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>機械蜻蜓</title><meta name="description" content="拖曳轉動一隻會拍翅的機械蜻蜓，打開胸腔看曲柄、連桿怎麼帶動四片翅膀。">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{width:100%;height:100%;overflow:hidden;background:#070b12;font-family:system-ui,-apple-system,sans-serif}
-#c{display:block;width:100%;height:100%;touch-action:none}
-#ui{position:absolute;left:0;right:0;bottom:0;padding:12px 12px 24px;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#e8eef8;pointer-events:none;z-index:10}
-#ui .row{display:flex;gap:7px;flex-wrap:wrap;pointer-events:auto;margin-bottom:7px}
-button{background:#ff9a1a;color:#111;border:none;border-radius:999px;padding:0 16px;min-height:44px;font-weight:700;font-size:15px;cursor:pointer}
-button.secondary{background:rgba(255,255,255,.13);color:#e8eef8}
-#title{font-size:20px;font-weight:900;margin-bottom:8px}
-#info{font-size:14px;opacity:.78}
-#err{position:absolute;top:10px;left:10px;right:10px;color:#ff8a8a;font-size:12px;z-index:20;display:none;white-space:pre-wrap}
-</style>
-</head>
-<body>
-<div id="err"></div>
-<a href="../../toolbox/play/" style="position:absolute;top:12px;right:12px;z-index:11;color:#fff;font-size:15px;padding:10px">回娛樂工具</a>
-<canvas id="c"></canvas>
-<div id="ui">
-  <div id="title">機械蜻蜓</div>
-  <div class="row">
-    <button id="btnFlap">拍翅中</button>
-    <button id="btnCut" class="secondary">打開胸部</button>
-    <button id="btnExplode" class="secondary">炸裂展開</button>
-    <button id="btnReset" class="secondary">重置</button>
-  </div>
-  <div id="info">拖曳旋轉 · 雙指/滾輪縮放 · 可切開與炸裂組裝</div>
-</div>
+:root{--u:clamp(16px,.5vw + 13.4px,23px)}*{box-sizing:border-box;margin:0}
+html{font-size:var(--u)}body{height:100dvh;overflow:hidden;background:#0c0d0f;color:#ece8e1;font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header{position:fixed;left:max(1.4rem,4vw);top:max(1.2rem,3.4vh);pointer-events:none}h1{font-size:clamp(2rem,3.2vw,3.6rem);line-height:1.1;font-weight:700}
+header p{margin-top:.5rem;font-size:1rem;color:#b9b3a8;max-width:19em;line-height:1.6}
+.back{position:fixed;right:max(1rem,4vw);top:max(1rem,3.2vh);color:#ece8e1;font-size:1rem;padding:.6rem 0;text-underline-offset:.3em}
+footer{position:fixed;left:max(1.4rem,4vw);right:max(1.4rem,4vw);bottom:max(1.2rem,3.4vh);display:flex;gap:1rem 2rem;justify-content:space-between;align-items:end;flex-wrap:wrap;pointer-events:none}
+.bt{display:flex;gap:.6rem;flex-wrap:wrap;pointer-events:auto}button{font:inherit;font-weight:600;min-height:2.9rem;padding:0 1.15rem;border-radius:.5rem;border:1px solid #57524a;background:#17181bdd;color:#ece8e1;cursor:pointer}
+button[aria-pressed=true]{background:#d8b272;border-color:#d8b272;color:#17130b}button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+ul{list-style:none;padding:0;display:flex;gap:.4rem 1.3rem;font-size:1rem;flex-wrap:wrap}li{display:flex;align-items:center;gap:.5rem}i{width:.8rem;height:.8rem;border-radius:50%}
+@media(max-width:700px){header p{font-size:.95rem}.bt{display:grid;grid-template-columns:1fr 1fr;width:100%}ul{gap:.3rem 1rem}}
+.nt{color:#b9b3a8;font-size:1rem}#lab{opacity:0;position:fixed;inset:0;pointer-events:none;transition:opacity .4s}#lab b{position:absolute;transform:translate(-50%,-50%);font-weight:600;font-size:1rem;background:#17181be6;border:1px solid #57524a;border-radius:.4rem;padding:.15rem .55rem;white-space:nowrap}
+#err{position:fixed;inset:40% 1rem auto;text-align:center}
+</style></head><body>
+<canvas id="c" aria-label="可拖曳轉動的機械蜻蜓立體模型"></canvas>
+<header><h1>機械蜻蜓</h1><p>兩組曲柄帶動四片翅膀，前後翅錯開拍動</p></header>
+<a class="back" href="../../toolbox/play/">回娛樂工具</a>
+<footer><p class="nt">示意機構，供觀察連桿運動</p>
+<div class="bt"><button id="cut" aria-pressed="true">打開胸腔</button><button id="ex" aria-pressed="false">展開零件</button><button id="slow" aria-pressed="true">慢動作</button><button id="run" aria-pressed="false">暫停</button><button id="home">視角歸位</button></div></footer>
+<div id="lab" aria-hidden="true"></div><div id="err"></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
-(function(){
-  var errEl=document.getElementById('err');
-  function showErr(m){errEl.style.display='block';errEl.textContent=m;console.error(m);}
-  try{
-    if(typeof THREE==='undefined'){showErr('Three.js 載入失敗');return;}
-
-    var canvas=document.getElementById('c');
-    var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-    renderer.setSize(innerWidth,innerHeight);
-    if(renderer.outputColorSpace!==undefined) renderer.outputColorSpace=THREE.SRGBColorSpace;
-    renderer.toneMapping=THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure=1.18;
-
-    var scene=new THREE.Scene();
-    scene.background=new THREE.Color(0x14272b);
-
-    var camera=new THREE.PerspectiveCamera(38,innerWidth/innerHeight,0.4,500);
-    var target=new THREE.Vector3(0,4,0);
-    var spherical={radius:150, theta:0.75, phi:1.12};
-    function fitK(){return Math.max(1,1.02/camera.aspect);}
-    function updateCam(){
-      var rr=spherical.radius*fitK();
-      camera.position.set(
-        target.x + rr*Math.sin(spherical.phi)*Math.sin(spherical.theta),
-        target.y + rr*Math.cos(spherical.phi),
-        target.z + rr*Math.sin(spherical.phi)*Math.cos(spherical.theta)
-      );
-      camera.lookAt(target);
-    }
-    updateCam();
-
-    var dragging=false,lastX=0,lastY=0,pointers={};
-    canvas.addEventListener('pointerdown',function(e){
-      pointers[e.pointerId]=[e.clientX,e.clientY];
-      if(Object.keys(pointers).length===1){dragging=true;lastX=e.clientX;lastY=e.clientY;}
-      canvas.setPointerCapture(e.pointerId);
-    });
-    canvas.addEventListener('pointermove',function(e){
-      if(!pointers[e.pointerId]) return;
-      var ids=Object.keys(pointers);
-      if(ids.length===1&&dragging){
-        var dx=e.clientX-lastX,dy=e.clientY-lastY;
-        lastX=e.clientX;lastY=e.clientY;
-        spherical.theta-=dx*0.005;
-        spherical.phi=Math.max(0.18,Math.min(Math.PI-0.18,spherical.phi+dy*0.005));
-        updateCam();
-      }else if(ids.length===2){
-        var p0=pointers[ids[0]],p1=pointers[ids[1]];
-        var prev=Math.hypot(p0[0]-p1[0],p0[1]-p1[1]);
-        pointers[e.pointerId]=[e.clientX,e.clientY];
-        p0=pointers[ids[0]];p1=pointers[ids[1]];
-        var dist=Math.hypot(p0[0]-p1[0],p0[1]-p1[1]);
-        if(prev>0){spherical.radius=Math.max(48,Math.min(280,spherical.radius*(prev/dist)));updateCam();}
-      }
-    });
-    function up(e){delete pointers[e.pointerId];if(!Object.keys(pointers).length)dragging=false;}
-    canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
-    canvas.addEventListener('wheel',function(e){
-      e.preventDefault();
-      spherical.radius=Math.max(48,Math.min(280,spherical.radius*(e.deltaY>0?1.08:0.92)));
-      updateCam();
-    },{passive:false});
-
-    var key=new THREE.DirectionalLight(0xfff6ea,2.5);key.position.set(55,85,45);scene.add(key);
-    var fill=new THREE.DirectionalLight(0x8ab4ff,0.9);fill.position.set(-55,28,-35);scene.add(fill);
-    var rim=new THREE.DirectionalLight(0xffb040,1.05);rim.position.set(-25,35,-75);scene.add(rim);
-    scene.add(new THREE.HemisphereLight(0xc8d8ff,0x152030,0.5));
-    scene.add(new THREE.AmbientLight(0x2a3548,0.45));
-
-    var bodyMat=new THREE.MeshStandardMaterial({color:0x1f6f6b,roughness:0.42,metalness:0.18});
-    var accentMat=new THREE.MeshStandardMaterial({color:0xff9a1a,roughness:0.26,metalness:0.45,emissive:0xff9a1a,emissiveIntensity:0.28});
-    var steelMat=new THREE.MeshStandardMaterial({color:0xc0c8d6,roughness:0.24,metalness:0.72});
-    var wingMat=new THREE.MeshStandardMaterial({color:0xd6e6fa,roughness:0.22,metalness:0.04,transparent:true,opacity:0.72,side:THREE.DoubleSide});
-    var veinMat=new THREE.MeshStandardMaterial({color:0xa8bdd8,roughness:0.35,metalness:0.15,transparent:true,opacity:0.85});
-    var eyeMat=new THREE.MeshStandardMaterial({color:0x0c121c,roughness:0.18,metalness:0.35,emissive:0x1a2840,emissiveIntensity:0.4});
-    var facetMat=new THREE.MeshStandardMaterial({color:0x101820,roughness:0.25,metalness:0.55,emissive:0x203040,emissiveIntensity:0.25});
-
-    (function(){var r=new THREE.Scene();r.background=new THREE.Color(0x3a4252);function P(c,i,x,y,z,w,h){var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);r.add(m);}
-      P(0xffffff,8,0,9,3,10,6);P(0xcfe4ff,5,-9,2,3,4,9);P(0xffd9a8,5,9,2,-2,4,9);scene.environment=new THREE.PMREMGenerator(renderer).fromScene(r,0.03).texture;})();
-    var root=new THREE.Group();scene.add(root);
-    var parts=[];
-    function addPart(mesh, parent, explodeDir){
-      parent.add(mesh);
-      var home=mesh.position.clone();
-      var dir=(explodeDir||new THREE.Vector3(0,1,0)).clone().normalize();
-      parts.push({mesh:mesh, home:home, dir:dir});
-      return mesh;
-    }
-
-    var thorax=new THREE.Mesh(new THREE.BoxGeometry(20,15,44),bodyMat);
-    addPart(thorax,root,new THREE.Vector3(0,1,0));
-
-    var internals=new THREE.Group();root.add(internals);
-    var crankShaft=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,38,14),steelMat);
-    crankShaft.rotation.x=Math.PI/2;internals.add(crankShaft);
-    var disks=[];
-    [-12,12].forEach(function(z){
-      var d=new THREE.Mesh(new THREE.CylinderGeometry(8,8,3.2,28),accentMat);
-      d.rotation.x=Math.PI/2;d.position.z=z;internals.add(d);disks.push(d);
-      var pin=new THREE.Mesh(new THREE.SphereGeometry(2.2,10,8),steelMat);
-      pin.position.set(6,0,z);internals.add(pin);
-    });
-    var rockers=[];
-    [[-1,10],[-1,-10],[1,10],[1,-10]].forEach(function(p){
-      var r=new THREE.Mesh(new THREE.BoxGeometry(2.2,10,2.2),accentMat);
-      r.position.set(p[0]*7,2,p[1]);internals.add(r);rockers.push(r);
-    });
-
-    var head=new THREE.Mesh(new THREE.SphereGeometry(10,22,18),bodyMat);
-    head.position.set(0,2,32);
-    addPart(head,root,new THREE.Vector3(0,0.4,1));
-
-    function makeCompoundEye(side){
-      var g=new THREE.Group();
-      g.position.set(side*7.8,3.5,36);
-      var base=new THREE.Mesh(new THREE.SphereGeometry(5.6,16,12),eyeMat);
-      base.scale.set(1,1.15,0.95);g.add(base);
-      for(var i=0;i<48;i++){
-        var u=Math.random()*Math.PI;
-        var v=Math.random()*Math.PI*0.9+0.15;
-        var r=5.35;
-        var f=new THREE.Mesh(new THREE.SphereGeometry(0.55,6,5),facetMat);
-        f.position.set(
-          side*Math.sin(v)*Math.cos(u)*r*0.55 + Math.sin(v)*Math.sin(u)*r*0.35,
-          Math.cos(v)*r*0.7,
-          Math.sin(v)*Math.cos(u)*r*0.55
-        );
-        g.add(f);
-      }
-      return g;
-    }
-    var eyeL=makeCompoundEye(-1);addPart(eyeL,root,new THREE.Vector3(-1,0.3,0.8));
-    var eyeR=makeCompoundEye(1);addPart(eyeR,root,new THREE.Vector3(1,0.3,0.8));
-
-    var abdomen=[];
-    for(var i=0;i<7;i++){
-      var t=i/6,r=6.2*(1-t*0.7);
-      var seg=new THREE.Mesh(new THREE.CylinderGeometry(r*0.92,r,11,14),bodyMat);
-      seg.rotation.x=Math.PI/2;seg.position.z=-26-i*11.5;
-      addPart(seg,root,new THREE.Vector3(0,-0.15,-1));
-      abdomen.push(seg);
-    }
-
-    [[-1,8,20],[-1,-2,18],[-1,-12,16],[1,8,20],[1,-2,18],[1,-12,16]].forEach(function(item){
-      var sx=item[0],z=item[1],len=item[2];
-      var leg=new THREE.Group();
-      var u=new THREE.Mesh(new THREE.CylinderGeometry(0.65,0.5,len*0.42,7),steelMat);
-      u.position.y=-len*0.18;u.rotation.z=sx*0.55;leg.add(u);
-      var l=new THREE.Mesh(new THREE.CylinderGeometry(0.45,0.32,len*0.38,7),steelMat);
-      l.position.set(sx*5.5,-len*0.48,0);l.rotation.z=sx*0.9;leg.add(l);
-      leg.position.set(sx*9,-7.5,z);
-      addPart(leg,root,new THREE.Vector3(sx*1.2,-1,0));
-    });
-
-    function makeWing(side,isFore){
-      var g=new THREE.Group();
-      var span=isFore?82:74;
-      var shape=new THREE.Shape();
-      shape.moveTo(0,0);
-      shape.quadraticCurveTo(span*0.32,26,span*0.88,6);
-      shape.quadraticCurveTo(span,0,span*0.9,-8);
-      shape.quadraticCurveTo(span*0.48,-18,span*0.14,-6);
-      shape.lineTo(0,0);
-      var mem=new THREE.Mesh(new THREE.ShapeGeometry(shape,8),wingMat);
-      mem.rotation.x=-Math.PI/2;if(side<0) mem.scale.x=-1;g.add(mem);
-      var spar=new THREE.Mesh(new THREE.CylinderGeometry(0.85,0.55,span*0.92,6),steelMat);
-      spar.rotation.z=Math.PI/2;spar.position.set(side*span*0.46,0.7,0);g.add(spar);
-      for(var v=0;v<5;v++){
-        var t=(v+1)/6;
-        var vein=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.12,span*0.7*(1-t*0.3),5),veinMat);
-        vein.rotation.z=Math.PI/2;
-        vein.position.set(side*span*0.38*t,0.3,(v%2===0?1:-1)*3*(1-t));
-        g.add(vein);
-      }
-      var joint=new THREE.Mesh(new THREE.SphereGeometry(2.4,10,8),accentMat);
-      joint.position.set(side*2,0,0);g.add(joint);
-      return g;
-    }
-
-    var wings={}, rods={};
-    [['FL',-1,true,11],['FR',1,true,11],['HL',-1,false,-11],['HR',1,false,-11]].forEach(function(item){
-      var key=item[0],side=item[1],isFore=item[2],z=item[3];
-      var w=makeWing(side,isFore);
-      w.position.set(side*13,9,z);
-      addPart(w,root,new THREE.Vector3(side*1.5,0.8,z>0?0.3:-0.3));
-      wings[key]=w;
-      var rod=new THREE.Mesh(new THREE.CylinderGeometry(0.9,0.9,18,7),accentMat);
-      root.add(rod);rods[key]=rod;
-    });
-
-    var flapping=true, cutaway=0, targetCut=0, explode=0, targetExplode=0, time=0;
-
-    function update(th){
-      var flapF=Math.sin(th)*0.78, flapH=Math.sin(th+Math.PI*0.55)*0.78;
-      crankShaft.rotation.z=th;
-      disks.forEach(function(d){d.rotation.z=th;});
-      rockers.forEach(function(r,i){r.rotation.z=(i%2===0?flapF:flapH)*0.6;});
-
-      [['FL',flapF,-1,11],['FR',flapF,1,11],['HL',flapH,-1,-11],['HR',flapH,1,-11]].forEach(function(item){
-        var key=item[0],flap=item[1],side=item[2],z=item[3];
-        var w=wings[key];
-        w.rotation.z=flap;
-        var baseY=9+Math.sin(Math.abs(flap))*2.2;
-        var ex = side * explode * 26;
-        var ey = explode * 14;
-        w.position.set(side*13 + ex, baseY + ey, z);
-
-        var rod=rods[key];
-        var tipX=side*13+ex, tipY=baseY+ey;
-        rod.position.set(tipX*0.45, tipY*0.45, z);
-        var len=Math.hypot(tipX,tipY)||1;
-        rod.scale.y=len/18;
-        rod.rotation.z=Math.atan2(tipY,tipX)-Math.PI/2;
-      });
-
-      cutaway+=(targetCut-cutaway)*0.09;
-      thorax.material.transparent=cutaway>0.02;
-      thorax.material.opacity=1-cutaway*0.9;
-      thorax.material.depthWrite=cutaway<0.45;
-      internals.visible=cutaway>0.08;
-
-      explode+=(targetExplode-explode)*0.07;
-      var e=explode;
-      parts.forEach(function(p){
-        if(Object.values(wings).indexOf(p.mesh)>=0) return;
-        p.mesh.position.copy(p.home).addScaledVector(p.dir, e*26);
-      });
-    }
-
-    document.getElementById('btnFlap').onclick=function(){
-      flapping=!flapping;this.textContent=flapping?'拍翅中':'已暫停';this.className=flapping?'':'secondary';
-    };
-    document.getElementById('btnCut').onclick=function(){
-      targetCut=targetCut>0.5?0:1;
-      this.textContent=targetCut>0.5?'關閉胸部':'打開胸部';
-      this.className=targetCut>0.5?'':'secondary';
-    };
-    document.getElementById('btnExplode').onclick=function(){
-      targetExplode=targetExplode>0.5?0:1;
-      this.textContent=targetExplode>0.5?'組合起來':'炸裂展開';
-      this.className=targetExplode>0.5?'':'secondary';
-    };
-    document.getElementById('btnReset').onclick=function(){
-      spherical.radius=150;spherical.theta=0.75;spherical.phi=1.12;updateCam();
-      targetCut=0;targetExplode=0;
-      document.getElementById('btnCut').textContent='打開胸部';
-      document.getElementById('btnCut').className='secondary';
-      document.getElementById('btnExplode').textContent='炸裂展開';
-      document.getElementById('btnExplode').className='secondary';
-    };
-    addEventListener('resize',function(){
-      camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();updateCam();
-      renderer.setSize(innerWidth,innerHeight);
-    });
-
-    var last=performance.now();
-    function animate(now){
-      requestAnimationFrame(animate);
-      var dt=Math.min(0.05,(now-last)/1000);last=now;
-      if(flapping) time+=dt;
-      update(time*2.15);
-      renderer.render(scene,camera);
-    }
-    requestAnimationFrame(animate);
-  }catch(e){showErr(String(e&&e.message?e.message:e));}
-})();
-</script>
-</body>
-</html>
+(()=>{const T=window.THREE;if(!T){err.textContent='立體元件沒有載入，請重新整理。';return}
+const PI=Math.PI,cv=document.getElementById('c'),rd=new T.WebGLRenderer({canvas:cv,antialias:true});
+rd.setPixelRatio(Math.min(devicePixelRatio||1,2));rd.toneMapping=T.ACESFilmicToneMapping;rd.toneMappingExposure=1.2;rd.shadowMap.enabled=true;rd.shadowMap.type=T.PCFSoftShadowMap;
+const sc=new T.Scene();sc.background=new T.Color(0x0b0d0f);sc.fog=new T.Fog(0x0b0d0f,420,900);
+{const r=new T.Scene();r.background=new T.Color(0x07090b);const P=(c,k,x,y,z,w,h)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);r.add(m)};
+P(0xfff3e2,9,3,9,3,7,3);P(0xd2ecf2,5,-9,3,1,1.6,9);P(0xffdcae,5,9,1,-3,1.4,8);P(0xffffff,2.4,2,1,10,9,1);P(0xb8c6cc,1,0,-9,0,12,12);P(0xfff1df,1.6,7,-1,8,5,8);sc.environment=new T.PMREMGenerator(rd).fromScene(r,.02).texture}
+const key=new T.DirectionalLight(0xfff0dc,2.7);key.position.set(90,230,120);key.castShadow=true;key.shadow.mapSize.set(2048,2048);const S=key.shadow.camera;S.left=S.bottom=-170;S.right=S.top=170;S.far=600;key.shadow.bias=-.0006;key.shadow.normalBias=.5;sc.add(key);
+const rim=new T.DirectionalLight(0xb9dde4,1.5);rim.position.set(-150,70,-150);sc.add(rim);
+const M=(c,r,m,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:r,metalness:m},o));
+const patina=M(0x1d5f5c,.3,.85),patD=M(0x123f40,.38,.85),brass=M(0xc8994a,.22,1),steel=M(0xd7dbe0,.17,1),dark=M(0x3f454b,.34,1),ruby=M(0x9c1f26,.12,.1),black=M(0x101214,.5,.4),copper=M(0xb5673f,.26,1);
+const root=new T.Group();sc.add(root);root.position.y=20;root.rotation.x=-.06;
+const add=(p,g,m,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const lathe=(p,n=56)=>{if(p[0][1]>p.at(-1)[1])p=[...p].reverse();return new T.LatheGeometry(p.map(a=>new T.Vector2(a[0],a[1])),n)};
+const alongZ=g=>g.rotateX(PI/2),cyl=(r,h,n=32)=>new T.CylinderGeometry(r,r,h,n);
+const ex=(s,d,b=.3)=>new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:b>0,bevelSize:b,bevelThickness:b,bevelSegments:2,curveSegments:28});
+const bar=(p,a,b,r,m,n=12)=>{const d=b.clone().sub(a),o=add(p,cyl(r,d.length(),n),m);o.position.copy(a).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());return o};
+const V3=(x,y,z)=>new T.Vector3(x,y,z);
+const gear=(r,n,d,spokes=5)=>{const s=new T.Shape(),h=r*.13;for(let j=0;j<n;j++)for(const[u,q]of[[0,r-h],[.22,r+h],[.5,r+h],[.72,r-h]]){const a=(j+u)/n*PI*2;j||u?s.lineTo(q*Math.cos(a),q*Math.sin(a)):s.moveTo(q,0)}for(let j=0;j<spokes;j++){const a0=j/spokes*PI*2+.22,a1=(j+1)/spokes*PI*2-.22,p=new T.Path();p.absarc(0,0,r*.74,a0,a1,false);p.absarc(0,0,r*.32,a1,a0,true);p.closePath();s.holes.push(p)}return ex(s,d,.15)};
+// 每組零件：name 顯示名稱，dir 展開方向
+const G=[],grp=(name,dir,dist=30,lx=0,ly=0,lz=0)=>{const g=new T.Group();root.add(g);G.push({g,name,d:V3(...dir).normalize().multiplyScalar(dist),l:V3(lx,ly,lz)});return g};
+// 胸腔骨架
+{const g=grp('胸腔骨架',[0,-1,0],0,0,-12,0);for(const z of[-21,-7,7,21]){const s=new T.Shape();s.absellipse(0,0,11.4,9.6,0,PI*2);const h=new T.Path();h.absellipse(0,0,9.8,8,0,PI*2,true);s.holes.push(h);add(g,ex(s,1.3,.2),brass,0,0,z-.65)}for(const[x,y]of[[-10,-3.6],[10,-3.6],[0,-9]])add(g,alongZ(cyl(.8,46,14)),steel,x,y,0);for(const z of[-22,22]){add(g,alongZ(cyl(3,2.4)),brass,0,-1,z);add(g,alongZ(cyl(1.3,1)),ruby,0,-1,z+Math.sign(z)*1.5)}}
+// 外殼（分左右兩片）
+const shell=[-1,1].map(sd=>{const g=grp(sd>0?'外殼':'',[sd*1.1,.35,0],38,sd*8,4,0),n=28,m=12,P=[],I=[];for(const[k,off]of[[0,0],[1,-.9]])for(let i=0;i<=n;i++)for(let j=0;j<=m;j++){const u=i/n,z=-25+50*u,q=Math.sin(PI*(.12+.76*u))**.45,a=(-.62+1.17*j/m)*PI/1.1,rx=(12.6*q+off),ry=(10.8*q+off);P.push(sd*rx*Math.cos(a),ry*Math.sin(a)-.2,z)}const W=m+1,O=(n+1)*W;for(let k=0;k<2;k++)for(let i=0;i<n;i++)for(let j=0;j<m;j++){const a=k*O+i*W+j,b=a+1,c=a+W,d=c+1;(k===0)===(sd>0)?I.push(a,b,c,b,d,c):I.push(a,c,b,b,c,d)}const ge=new T.BufferGeometry();ge.setAttribute('position',new T.Float32BufferAttribute(P,3));ge.setIndex(I);ge.computeVertexNormals();const o=add(g,ge,patina.clone());o.material.side=2;for(let i=0;i<9;i++)add(g,new T.SphereGeometry(.55,14,10),brass,sd*(12.6*Math.sin(PI*(.12+.76*(i+.5)/9))**.45)*.985,-1.5,-25+50*(i+.5)/9);return g});
+// 曲柄與齒輪
+const RC=2.5,drv=grp('曲柄與齒輪',[0,1,0],46,0,8,0),cranks=[];
+for(const[z,ph]of[[11,0],[-11,PI*.55]]){const c=new T.Group();c.position.set(0,-1,z);drv.add(c);add(c,gear(6.2,30,1.5),brass,0,0,-3.6);add(c,alongZ(cyl(1.5,10)),steel);const w=new T.Shape();w.absarc(RC,0,1.7,-PI/2,PI/2);w.lineTo(-1,3.4);w.absarc(-1,0,3.4,PI/2,PI*1.5);w.closePath();for(const q of[-1.5,1])add(c,ex(w,.7,.15),dark,0,0,q);add(c,alongZ(cyl(.85,5)),steel,RC,0,0);cranks.push({c,ph,z})}
+const idle=new T.Group();idle.position.set(0,-1,0);drv.add(idle);const lay=new T.Group();lay.position.set(6.6,-6.2,7.4);idle.add(lay);add(lay,gear(3.1,15,1.5,0),copper);const lay2=new T.Group();lay2.position.set(6.6,-6.2,-14.6);idle.add(lay2);add(lay2,gear(3.1,15,1.5,0),copper);add(idle,alongZ(cyl(.7,25)),steel,6.6,-6.2,-3);
+// 翅膀：翅脈加薄膜，根部搖臂由連桿推動
+// 搖臂與連桿在中立位置互相垂直，連桿長度固定
+const PX=10.6,PY=6.4,ARM=4.4,BASE=Math.hypot(PX,PY+1),LK=Math.hypot(BASE,ARM),B0=Math.atan2(PX,-(PY+1)),wings=[];
+const wingGeo=(sp,ch,fore)=>{const top=t=>ch*(fore?.34:.3)*Math.sin(PI*Math.min(1,t*.9+.1))**.55*(1-t**7)+.6,bot=t=>-ch*(fore?.5:.78)*Math.sin(PI*(t*.86+.1))**(fore?.8:.62)*(1-t**9);return{top,bot,sp}};
+const veins=(W,fore)=>{const g=new T.Group(),sp=W.sp,pt=(t,v)=>V3(sp*t,0.25*Math.sin(t*9+v*7),-(W.bot(t)+(W.top(t)-W.bot(t))*v)),tube=(f,r,n,m)=>add(g,new T.TubeGeometry(new T.CatmullRomCurve3(Array.from({length:n+1},(_,i)=>f(i/n))),n*2,r,7),m);
+ const P=[],U=[],I=[],n=48,m=8;for(let i=0;i<=n;i++)for(let j=0;j<=m;j++){const p=pt(i/n,j/m);P.push(p.x,p.y,p.z);U.push(i/n,j/m)}for(let i=0;i<n;i++)for(let j=0;j<m;j++){const a=i*(m+1)+j;I.push(a,a+1,a+m+1,a+1,a+m+2,a+m+1)}const ge=new T.BufferGeometry();ge.setAttribute('position',new T.Float32BufferAttribute(P,3));ge.setAttribute('uv',new T.Float32BufferAttribute(U,2));ge.setIndex(I);ge.computeVertexNormals();
+ const film=new T.Mesh(ge,new T.MeshPhysicalMaterial({color:0xcfeef0,roughness:.12,metalness:0,transparent:true,opacity:.34,side:2,depthWrite:false,iridescence:1,iridescenceIOR:1.6,iridescenceThicknessRange:[180,520],envMapIntensity:1.6}));g.add(film);
+ tube(t=>pt(t*.985,1),.62,22,dark);tube(t=>pt(t*.98,.0),.2,26,dark);for(const v of[.82,.62,.42,.22])tube(t=>pt(.02+t*(.9-.12*(1-v)),v+(.5-v)*.55*(1-t)**3),v===.82?.42:.26,18,v===.82?brass:dark);
+ const seg=[];for(let i=2;i<30;i++){const t=i/31;[[1,.82],[.82,.62],[.62,.42],[.42,.22],[.22,0]].forEach(([a,b],k)=>{const s=t+(k%2?.013:0);if(s<.9){const x=pt(s,a),y=pt(s+.008*(k-2),b);seg.push(x,y)}})}
+ const inst=new T.InstancedMesh(new T.CylinderGeometry(.085,.085,1,5),dark,seg.length/2),q=new T.Quaternion(),mx=new T.Matrix4();for(let i=0;i<seg.length;i+=2){const d=seg[i+1].clone().sub(seg[i]),l=d.length();q.setFromUnitVectors(V3(0,1,0),d.normalize());mx.compose(seg[i].clone().addScaledVector(d,l/2),q,V3(1,l,1));inst.setMatrixAt(i/2,mx)}inst.castShadow=true;g.add(inst);
+ const s0=pt(.86,1),s1=pt(.93,.86);add(g,new T.BoxGeometry(sp*.07,.5,1.7),ruby,(s0.x+s1.x)/2,.1,(s0.z+s1.z)/2+.2);return g};
+for(const[z,k,fore]of[[11,0,true],[-11,1,false]])for(const sd of[-1,1]){const g=grp(sd>0?(fore?'前翅':'後翅'):'',[sd,.45,fore?.35:-.35],34,sd*48,2,0);g.position.set(0,0,z);const piv=new T.Group();piv.position.set(sd*PX,PY,0);g.add(piv);add(piv,alongZ(cyl(1.7,5)),brass);add(piv,alongZ(cyl(.8,6.4)),steel);const W=veins(wingGeo(fore?86:78,fore?21:25,fore),fore);W.scale.x=sd;W.position.x=sd*2.4;W.rotation.y=sd*(fore?.12:-.1);piv.add(W);bar(piv,V3(0,0,0),V3(sd*7,.1,0),1.05,brass);const ang=sd>0?B0:PI-B0,tx=ARM*Math.cos(ang),ty=ARM*Math.sin(ang);bar(piv,V3(0,0,0),V3(tx,ty,0),.95,steel);add(piv,alongZ(cyl(1.1,3)),steel,tx,ty,0);const rod=new T.Group();g.add(rod);wings.push({g,piv,sd,k,rod,z})}
+// 連桿長度固定：由曲柄位置反求搖臂角度
+{for(const w of wings){const o=w.sd>0?.9:-.9;add(w.rod,cyl(.55,LK),steel,0,LK/2,o);for(const y of[0,LK]){const s=new T.Shape();s.absarc(0,0,1.45,0,PI*2);const h=new T.Path();h.absarc(0,0,.8,0,PI*2,true);s.holes.push(h);add(w.rod,ex(s,.9,.1),brass,0,y,o-.45)}}}
+// 頭部與複眼
+{const g=grp('頭部與複眼',[0,.15,1],34,0,10,38);add(g,new T.SphereGeometry(7.4,48,32),patD,0,.6,33).scale.set(1.05,.92,.9);add(g,alongZ(lathe([[2.6,-4],[3.4,-3],[2.6,-2],[3.4,-1],[2.6,0],[3.4,1],[2.6,2]])),brass,0,-.4,26.6);const ic=new T.IcosahedronGeometry(1,6),pa=ic.attributes.position,pts=[],seen=new Set();for(let i=0;i<pa.count;i++){const k=[pa.getX(i),pa.getY(i),pa.getZ(i)].map(v=>v.toFixed(3)).join();if(!seen.has(k)){seen.add(k);pts.push(V3(pa.getX(i),pa.getY(i),pa.getZ(i)))}}
+ for(const sd of[-1,1]){const c=V3(sd*6,2.6,35);add(g,new T.SphereGeometry(6.3,40,28),M(0x06181a,.2,.6),c.x,c.y,c.z);const lens=new T.InstancedMesh(new T.CylinderGeometry(.62,.72,.5,6),new T.MeshPhysicalMaterial({color:0x0f4a4d,roughness:.1,metalness:.55,clearcoat:1,iridescence:1,iridescenceIOR:1.7}),pts.length),q=new T.Quaternion(),mx=new T.Matrix4();pts.forEach((p,i)=>{q.setFromUnitVectors(V3(0,1,0),p);mx.compose(c.clone().addScaledVector(p,6.35),q,V3(1,1,1));lens.setMatrixAt(i,mx)});g.add(lens);const t=add(g,new T.TorusGeometry(6.1,.42,14,56),brass,sd*2.9,2.2,34.2);t.rotation.y=PI/2-sd*.12;bar(g,V3(sd*1.6,6.4,37),V3(sd*4.5,12,45),.2,steel)}
+ for(const sd of[-1,1]){const m=add(g,new T.TorusGeometry(2.6,.6,12,24,PI*.9),brass,sd*1.5,-5,37.6);m.rotation.set(1.1,0,sd>0?-1.2:-1.9)}add(g,new T.SphereGeometry(1,20,14),ruby,0,6.6,37)}
+// 腹部：可彎曲的環節
+const ab=[];{const g=grp('分節腹部',[0,-.05,-1],36,0,9,-70);let par=g;for(let i=0;i<9;i++){const s=new T.Group();s.position.set(0,i?0:-.6,i?-9.6:-25);par.add(s);const r=5.6*(1-i*.062)*(i===1?.86:1),h=9;add(s,alongZ(lathe([[r*.72,-h],[r*.9,-h+.5],[r*.96,-h*.55],[r,-1.6],[r*.93,-.7],[r*.72,-.3]])).rotateY(0),i%2?patD:patina);add(s,alongZ(new T.CylinderGeometry(r*.985,r*.985,.9,48)),brass,0,0,-1.3);add(s,alongZ(cyl(r*.6,2.2)),dark,0,0,.2);for(const sd of[-1,1])add(s,new T.SphereGeometry(.42,12,8),steel,sd*r*.96,.6,-4.6);ab.push(s);par=s}for(const sd of[-1,1]){const c=new T.CatmullRomCurve3([V3(sd*1.2,0,-8.6),V3(sd*2.8,.4,-12),V3(sd*1.6,.2,-16.5)]);add(par,new T.TubeGeometry(c,20,.55,10),brass)}}
+// 六隻腳
+{const g=grp('六足',[0,-1,.1],24,14,-16,14);for(const sd of[-1,1])for(const[z,r]of[[15,.55],[5,.1],[-5,-.4]]){const a=V3(sd*6,-7.6,z),b=V3(sd*14,-13,z+r*10),c=V3(sd*19,-27,z+r*20),d=V3(sd*24,-31.6,z+r*27);bar(g,a,b,.95,patD);bar(g,b,c,.62,steel);bar(g,c,d,.42,brass);for(const[p,q]of[[a,1.5],[b,1.25],[c,.8]])add(g,new T.SphereGeometry(q,20,14),brass,p.x,p.y,p.z)}}
+// 展示台
+{add(sc,lathe([[0,0],[150,0],[154,-3],[154,-12],[0,-12]],128),M(0x1d1e1d,.78,0),0,-13.6,-18);const g=new T.TorusGeometry(154,.6,8,160);g.rotateX(PI/2);add(sc,g,brass,0,-16.6,-18);const f=new T.Mesh(new T.CircleGeometry(900,64),M(0x0b0d0f,.9,0));f.rotation.x=-PI/2;f.position.y=-26;f.receiveShadow=true;sc.add(f)}
+let cutK=1,cutT=1,exK=0,exT=0,err0=0;
+function pose(th){cranks.forEach(c=>c.c.rotation.z=th+c.ph);lay.rotation.z=lay2.rotation.z=-2*th;
+ wings.forEach(w=>{const c=cranks[w.k],a=th+c.ph,cx=RC*Math.cos(a),cy=-1+RC*Math.sin(a),px=w.sd*PX,dx=cx-px,dy=cy-PY,D=Math.hypot(dx,dy),base=Math.atan2(dy,dx),cs=Math.max(-1,Math.min(1,(ARM*ARM+D*D-LK*LK)/(2*ARM*D))),b=base-w.sd*Math.acos(cs),ax=px+ARM*Math.cos(b),ay=PY+ARM*Math.sin(b);
+    let r=b-(w.sd>0?B0:PI-B0);r=Math.atan2(Math.sin(r),Math.cos(r));w.piv.rotation.z=r;w.rod.position.set(cx,cy,0);w.rod.rotation.z=Math.atan2(ay-cy,ax-cx)-PI/2;err0=Math.max(err0,Math.abs(Math.hypot(ax-cx,ay-cy)-LK));w.r=r});
+ ab.forEach((s,i)=>s.rotation.x=(i?.022:.05)+.012*Math.sin(th*.5-i*.5));
+ const e=exK*exK*(3-2*exK);G.forEach(o=>{const z=o.g.userData.z??=o.g.position.z;o.g.position.set(o.d.x*e,o.d.y*e,z+o.d.z*e)});shell.forEach((g,i)=>{const m=g.children[0].material,k=Math.max(0,cutK-e);m.transparent=k>.01;m.opacity=1-k*.84;m.depthWrite=k<.5;g.children.forEach((c,j)=>{if(j)c.visible=k<.6});g.children[0].castShadow=k<.5})}
+const cam=new T.PerspectiveCamera(30,1,5,1600),tg=V3(0,16,-14),H0={r:262,t:.78,p:1.16};let v={...H0};
+function view(){const w=innerWidth,h=innerHeight;rd.setSize(w,h,false);cam.aspect=w/h;const m=cam.aspect<1,k=v.r*(1+exK*.22)*(m?Math.min(2.4,.98/cam.aspect):1);cam.setViewOffset(w,h,m?0:-w*.07,m?h*.02:h*.01,w,h);cam.position.set(tg.x+k*Math.sin(v.p)*Math.sin(v.t),tg.y+k*Math.cos(v.p),tg.z+k*Math.sin(v.p)*Math.cos(v.t));cam.lookAt(tg);sc.fog.near=k*.95;sc.fog.far=k*2.2;cam.updateProjectionMatrix()}
+const lab=document.getElementById('lab'),LB=G.filter(o=>o.name).map(o=>{const b=document.createElement('b');b.textContent=o.name;lab.append(b);return{o,b}}),tmp=V3(0,0,0);
+function labels(){lab.style.opacity=exK>.75?1:0;if(exK<.7)return;const used=[];LB.forEach(({o,b})=>{o.g.updateWorldMatrix(true,false);tmp.copy(o.l).applyMatrix4(o.g.matrixWorld).project(cam);let x=(tmp.x+1)/2*innerWidth,y=(1-tmp.y)/2*innerHeight;x=Math.max(56,Math.min(innerWidth-56,x));for(const u of used)if(Math.abs(u[0]-x)<100&&Math.abs(u[1]-y)<36)y=u[1]+(y<u[1]?-38:38);used.push([x,y]);b.style.left=x+'px';b.style.top=y+'px'})}
+const pt=new Map();cv.onpointerdown=e=>{pt.set(e.pointerId,[e.clientX,e.clientY]);cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{const o=pt.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];if(pt.size===1){v.t-=(n[0]-o[0])*.006;v.p=Math.min(1.5,Math.max(.35,v.p-(n[1]-o[1])*.005))}else{const q=[...pt].find(a=>a[0]!==e.pointerId)[1],d=a=>Math.hypot(a[0]-q[0],a[1]-q[1]);v.r=Math.min(520,Math.max(120,v.r*d(o)/Math.max(1,d(n))))}pt.set(e.pointerId,n);idleT=-4};cv.onpointerup=cv.onpointercancel=e=>pt.delete(e.pointerId);
+cv.addEventListener('wheel',e=>{e.preventDefault();v.r=Math.min(520,Math.max(120,v.r*Math.exp(e.deltaY*.001)))},{passive:false});
+let slow=true,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,th=.9,idleT=0;const $=i=>document.getElementById(i),ui=()=>{$('cut').setAttribute('aria-pressed',!!cutT);$('ex').setAttribute('aria-pressed',!!exT);$('ex').textContent=exT?'組合起來':'展開零件';$('slow').setAttribute('aria-pressed',slow);$('run').setAttribute('aria-pressed',!run);$('run').textContent=run?'暫停':'繼續'};
+$('cut').onclick=()=>{cutT=cutT?0:1;ui()};$('ex').onclick=()=>{exT=exT?0:1;ui()};$('slow').onclick=()=>{slow=!slow;ui()};$('run').onclick=()=>{run=!run;ui()};$('home').onclick=()=>{v={...H0};exT=0;ui()};addEventListener('resize',view);ui();
+let last=performance.now();const draw=()=>{pose(th);view();rd.render(sc,cam);labels()};window.__app={draw,set:o=>{if('th'in o)th=o.th;if('cut'in o)cutK=cutT=o.cut;if('ex'in o)exK=exT=o.ex;if(o.v)v={...v,...o.v};ui();draw()},cv,check:()=>{const R=[1e9,-1e9];err0=0;for(let i=0;i<360;i++){pose(i/57.29578);wings.forEach(w=>{if(w.sd>0&&w.k===0){R[0]=Math.min(R[0],w.r);R[1]=Math.max(R[1],w.r)}})}return[err0,R[0]*57.3,R[1]*57.3]}};
+if(!window.__still)(function loop(n){requestAnimationFrame(loop);const d=Math.min(.05,(n-last)/1000);last=n;if(document.hidden)return;if(run){th+=d*(slow?2.6:13);idleT+=d;if(idleT>0)v.t+=d*.1}cutK+=(cutT-cutK)*Math.min(1,d*5);exK+=(exT-exK)*Math.min(1,d*3);draw()})(last)})();
+</script></body></html>

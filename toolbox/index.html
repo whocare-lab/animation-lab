@@ -1,46 +1,15 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" style="--bg:#0d0b09;--ink:#f6efe4;--hot:#e0a24a">
+<html lang="zh-Hant" data-root="./" style="--bg:#0c0a09;--ink:#f5ead6;--hot:#e0b872">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>石頭哥工具箱</title>
-<meta name="theme-color" content="#0d0b09">
-<meta name="description" content="免費、免安裝，手機打開就能用：娛樂、做影片、旅行、論文、職場五類工具。">
-<meta property="og:title" content="石頭哥工具箱"><meta property="og:description" content="免費、免安裝，手機打開就能用。五座 3D 小場景，五類工具。"><meta property="og:image" content="https://whocare-lab.github.io/animation-lab/toolbox/cover.jpg">
-<link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="工具箱"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="box.css">
-<style>
-#dio{--dh:min(76vh,54rem);position:absolute;inset:0;height:var(--dh)}#dio::after{content:"";position:absolute;inset:72% 0 0;background:linear-gradient(transparent,var(--bg));pointer-events:none}
-.top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:1.3rem;pointer-events:none}.top b{font-size:1.35rem;font-weight:900}.top span{font-size:1.05rem}
-main{position:relative}.hero{position:relative;pointer-events:none;height:calc(min(76vh,54rem) - 8.6rem);display:flex;align-items:center}.txt{position:relative;z-index:1}.txt .go{pointer-events:auto}
-h1{font-size:clamp(46px,7.6vw,9rem);font-weight:900}.txt p{font-size:1.45rem;margin:1rem 0 1.8rem;max-width:20em}
-.cats{position:relative;z-index:1}
-.find{margin:2rem 0 0;max-width:60rem}.find label{font-weight:700;font-size:1.1rem}.find input{display:block;width:100%;min-height:3.4rem;margin-top:.5rem;padding:0 1.2rem;border:1px solid #ffffff3d;border-radius:10px;background:#16181c;color:#fff;font-family:inherit;font-size:1.12rem}.find input::placeholder{color:#a4a8ad}
-#hits{list-style:none;margin:.6rem 0 0;padding:0;border-radius:10px;overflow:hidden;background:#16181c}#hits li+li{border-top:1px solid #ffffff1c}#hits a{display:block;padding:.8rem 1.2rem;text-decoration:none}#hits a:hover{background:#22252a}#hits b{display:block;font-size:1.12rem}#hits small{font-size:1rem;color:#c0c4c8}#hits p{padding:1rem 1.2rem}
-.app{margin:1.4rem 0 0}.app button{min-height:3rem;padding:0 1.3rem;border:1px solid #ffffff52;border-radius:10px;background:none;color:inherit;font-family:inherit;font-weight:700;font-size:1rem;cursor:pointer}.app p{margin-top:.6rem}
-@media(max-width:700px){#dio{height:60vh}.hero{height:calc(60vh - 10px);align-items:flex-end;padding-bottom:16px}.txt p{font-size:18px;margin:6px 0 14px}.cats{margin-top:4px}}
-</style></head>
-<body>
-<div class="dio" id="dio"><canvas role="img" aria-label="3D 場景，左右拖曳可以轉動，點一下進入"></canvas></div>
+<title>石頭哥工具箱</title><meta name="theme-color" content="#0c0a09"><meta name="description" content="免費、免安裝，手機打開就能用：新年祈福、娛樂、做影片、旅行、論文、職場六類工具。">
+<meta property="og:title" content="石頭哥工具箱"><meta property="og:description" content="免費、免安裝，手機打開就能用：新年祈福、娛樂、做影片、旅行、論文、職場六類工具。"><meta property="og:image" content="https://whocare-lab.github.io/animation-lab/toolbox/cover.jpg">
+<link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="工具箱"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="./box.css"></head>
+<body><div class="st"><div class="dio" id="dio"><canvas role="img" aria-label="3D 場景，左右拖曳可以轉動"></canvas></div>
 <header class="w top"><b>石頭哥工具箱</b><span id="n"></span></header>
-<main class="w"><div class="hero">
-<div class="txt" aria-live="polite"><h1 id="t"></h1><p id="l"></p><a class="go" id="go"></a></div></div>
-<nav class="cats" id="cats" aria-label="分類"></nav>
-<div class="find"><label for="q">直接找工具</label><input id="q" type="search" placeholder="例如：論文、旅行、影片、手機不見" autocomplete="off"><ul id="hits" aria-live="polite"></ul></div>
-<div class="app" id="app"><button id="inst">裝到手機主畫面</button><p id="tip" hidden></p></div></main>
+<div class="w txt" aria-live="polite"><h1 id="t"></h1><p id="l"></p></div></div>
+<main><div class="w bar"><div id="cats" role="tablist" aria-label="分類"></div><div class="ar"><span id="at"></span><button id="pv" aria-label="上一個工具">‹</button><button id="nx" aria-label="下一個工具">›</button></div></div>
+<ul id="tools" role="tabpanel"></ul>
+<div class="w"><div class="find"><label for="q">直接找工具</label><input id="q" type="search" placeholder="例如：求籤、取名、論文、手機不見" autocomplete="off"><ul id="hits" aria-live="polite"></ul></div>
+<div class="app" id="app"><button id="inst">裝到手機主畫面</button><p id="tip" hidden></p></div></div></main>
 <footer class="w"><b>石頭哥</b>　27 年半導體品管主管，元智大學 DBA 博士生<br><a href="https://vocus.cc/user/@iiStone">方格子文章</a><a href="https://www.threads.net/@iistone_1">Threads</a><a href="https://github.com/whocare-lab">GitHub</a></footer>
-<script type="module">
-import{CATS,COUNT}from'./data.js';import{scene,thumb,paint}from'./scene.js';
-const $=i=>document.getElementById(i);let cur;const s=scene($('dio'),'./',()=>location.href=$('go').href);$('n').textContent=COUNT+' 個免費工具';
-$('cats').innerHTML=CATS.map(c=>`<button data-id="${c.id}"><img src="${thumb('./',c.id)}" alt=""><span><i>${c.name}</i><b>${c.tab}</b></span></button>`).join('');
-const show=id=>{cur=CATS.find(c=>c.id===id)||CATS[0];paint(cur);s.show(cur.id);$('t').textContent=cur.name;$('l').textContent=cur.line;$('go').textContent=`打開 ${cur.tools.length} 個工具`;$('go').href=cur.id+'/';for(const b of $('cats').children)b.setAttribute('aria-current',b.dataset.id===cur.id);try{sessionStorage.setItem('box',cur.id)}catch{}};
-$('cats').onclick=e=>{const b=e.target.closest('button');b&&show(b.dataset.id)};
-addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)show(CATS[(CATS.indexOf(cur)+d+5)%5].id)});
-const KW={'藍牙尋物雷達':'手機不見 找耳機 airpods 遺失','旅行點檢表':'行李 打包 長輩','歐元換台幣':'匯率 換算 購物','拆給你看':'3d 分解圖 爆炸圖 珍珠奶茶 漢堡','英文論文精讀':'文獻 翻譯 pdf','文獻綜整':'文獻探討 研究缺口','擴容：48 張卡片':'情緒 委屈 壓力 職場','職涯六站地圖':'履歷 面試 轉職','AI 雷達':'github 新工具','Claude Duet 進階用法':'提示詞 早報 會議','來料品質迴歸分析':'品管 統計'};
-const esc=x=>x.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-$('q').oninput=e=>{const w=e.target.value.trim().toLowerCase().split(/\s+/).filter(Boolean);if(!w.length){$('hits').innerHTML='';return}
- const r=CATS.flatMap(c=>c.tools.map(t=>({c,t}))).filter(({c,t})=>{const x=[c.name,c.tab,t.t,t.one,...t.how,...(t.words||[]),KW[t.t]||''].join(' ').toLowerCase();return w.every(k=>x.includes(k))}).slice(0,8);
- $('hits').innerHTML=r.length?r.map(({c,t})=>`<li><a href="${esc(t.url.replace(/^\.\.\/\.\.\//,'../'))}"><b>${esc(t.t)}</b><small>${esc(c.name)}：${esc(t.one)}</small></a></li>`).join(''):'<p>找不到，換個說法試試，或點上面的分類慢慢看。</p>'};
-let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
-if(matchMedia('(display-mode:standalone)').matches||navigator.standalone)$('app').hidden=true;addEventListener('appinstalled',()=>$('app').hidden=true);
-$('inst').onclick=async()=>{if(ask){ask.prompt();ask=null;return}const i=/iphone|ipad/i.test(navigator.userAgent);$('tip').textContent=i?'用 Safari 打開這一頁，點「分享」，再點「加入主畫面」。':'打開瀏覽器選單，選「安裝應用程式」或「加到主畫面」。';$('tip').hidden=false};
-let k='';try{k=sessionStorage.getItem('box')}catch{}show(k||'play');
-</script><script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{}))</script></body></html>
+<script type="module" src="./app.js"></script><script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{}))</script></body></html>
