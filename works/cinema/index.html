@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>石頭哥放映室｜石頭哥工具箱</title>
+<meta name="description" content="石頭哥寫的歌與故事短片，打開就能看。"><meta name="theme-color" content="#0b0908"><meta property="og:title" content="石頭哥放映室"><meta property="og:description" content="石頭哥寫的歌與故事短片，打開就能看。"><meta property="og:image" content="https://whocare-lab.github.io/animation-lab/works/cinema/sunset.jpg">
+<link rel="icon" href="../../toolbox/icon.png"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f7efe4;--mut:#c3b9ac;--hot:#f2b36b}
+*{box-sizing:border-box;min-width:0}html{font-size:clamp(16px,.5vw + 13.4px,23px)}
+body{margin:0;background:#0b0908;color:var(--ink);font:1.06rem/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.w{width:min(100% - 40px,1700px);margin:auto}
+nav{min-height:3.4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}nav a{min-height:2.8rem;display:inline-flex;align-items:center;text-decoration:none;font-weight:700}
+main{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(0,1fr);gap:0 2.4rem;align-items:start}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px}
+.tx{margin-top:1.2rem}h1{margin:0;font-size:clamp(1.8rem,2.7vw,3rem);line-height:1.25}.tx p{margin:.5rem 0 0;font-size:1.15rem}
+.go{display:inline-flex;min-height:3rem;align-items:center;margin-top:1.1rem;padding:0 1.5rem;border-radius:8px;background:var(--hot);color:#1c1107;font-weight:700;text-decoration:none}.go:hover{filter:brightness(1.1)}
+.tx .ask{color:var(--mut);font-size:1rem;margin-top:.8rem}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+li button{display:grid;grid-template-columns:42% 1fr;gap:1rem;align-items:center;width:100%;padding:.5rem;border:0;border-radius:12px;background:none;text-align:left}li button:hover{background:#ffffff0f}li [aria-current=true]{background:#ffffff1a}
+li img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:7px}li b{display:block;font-size:1.12rem;line-height:1.4}li small{font-size:1rem;color:var(--mut)}li [aria-current=true] small{color:var(--hot)}
+footer{margin:2.6rem auto 2rem;color:var(--mut);font-size:1rem}
+@media(max-width:899px){main{display:block}video{width:100vw;margin-left:-20px;border-radius:0}ul{margin-top:2rem}}
+</style></head><body><div class="w"><nav><a href="../../toolbox/film/">‹ 做影片</a><a href="https://vocus.cc/salon/iiStone" target="_blank" rel="noopener">方格子｜枕著光飛翔</a></nav>
+<main><div><video id="v" controls playsinline preload="none"></video>
+<div class="tx" aria-live="polite"><h1 id="t"></h1><p id="d"></p><a class="go" id="g" target="_blank" rel="noopener"></a><p class="ask">想要提示詞，請到方格子文章下方留言，跟石頭哥索取。</p></div></div>
+<ul id="ls" aria-label="所有作品"></ul></main>
+<footer>歌曲、影片創作：<a href="https://vocus.cc/user/@iiStone">石頭哥｜方格子</a>。以 AI 工具協作完成。</footer></div>
+<script>
+const SONG='https://vocus.cc/article/6b2ba7b4fd89780001b72d6c',FILM='https://vocus.cc/article/6b1a131ffd89780001862bb0';
+const S=[['sunset','牽妳看每一場日落','歌曲　1:50','半生在外奔波，往後換我牽著妳，看每一場日落。',SONG],['cape','海角邊的微笑','歌曲　2:00','說了好多年的「改天」，終於改成今天出發。',SONG],['water','半杯溫水','歌曲　1:59','藥盒旁的半杯溫水，是她沒有說出口的愛。',SONG],['lost','遺失物小鎮','故事短片　1:35','小黑貓鑽進沙發底下，走進一座由遺失的東西蓋成的小鎮。',FILM]];
+const $=i=>document.getElementById(i),v=$('v');let c=0;
+$('ls').innerHTML=S.map((s,i)=>`<li><button data-i="${i}"><img src="${s[0]}.jpg" alt=""><span><b>${s[1]}</b><small>${s[2]}</small></span></button></li>`).join('');const B=[...$('ls').querySelectorAll('button')];
+const set=(i,go)=>{c=i;const s=S[i];v.poster=s[0]+'.jpg';v.src=s[0]+'.mp4';$('t').textContent=s[1];$('d').textContent=s[3];$('g').href=s[4];$('g').textContent=s[4]===SONG?'到方格子看寫歌的方法':'到方格子看故事影片的做法';B.forEach((b,k)=>b.setAttribute('aria-current',k===i));if(go){history.replaceState(null,'','#'+s[0]);v.play().catch(()=>{})}};
+$('ls').onclick=e=>{const b=e.target.closest('button');if(b){set(+b.dataset.i,1);v.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
+v.onended=()=>{if(c<S.length-1)set(c+1,1)};const pick=()=>Math.max(0,S.findIndex(s=>s[0]===location.hash.slice(1)));set(pick());onhashchange=()=>set(pick(),1);
+</script></body></html>

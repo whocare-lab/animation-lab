@@ -9,11 +9,12 @@ export const CATS=[
 {id:'play',tab:'娛樂',name:'娛樂',bg:'#0d0b09',ink:'#f6efe4',hot:'#e0a24a',line:'拆解結構、觀察機械，搭電車看夕陽',tools:[
  {t:'先進封裝 3D 動畫',one:'一顆晶片，其實是一棟樓。38 秒看它一層一層疊起來。',how:['打開就會自動播放','點段落名稱，直接跳到那一層','看完再到「拆給你看」親手拆一次'],note:'結構示意，尺寸與層數經簡化。影片沒有聲音。',url:'../../works/packaging/',img:'packaging',vid:1,src:''},
  {t:'拆給你看',one:'任何東西，都能一層一層拆成 3D 給人看，還能存成影片。',how:['選珍珠奶茶、漢堡、手機或晶片','拉動滑桿拆開，或按「從頭組裝」','到「自己做」換成你想拆的東西'],url:'../../works/take-apart/',img:'take-apart',vid:1,src:G+'animation-lab/tree/main/works/take-apart'},
- {t:'江之電・夕陽海岸線',one:'坐上小電車，沿著湘南海岸看夕陽。',how:['打開後先看它自己開','點一下畫面換鏡頭','右下角可以打開聲音'],url:P+'enoden-sunset-coast/',img:'enoden',vid:1,src:G+'enoden-sunset-coast'},
+ {t:'江之電・夕陽海岸線',one:'坐上小電車，沿著湘南海岸看夕陽。',how:['打開後先看它自己開','點一下畫面換鏡頭','右下角可以打開聲音'],url:P+'enoden-sunset-coast/',img:'enoden',vid:1,src:G+'enoden-sunset-coast',post:'6b0ec0fbfd89780001829420'},
  {t:'開車遊淡水',one:'夕陽下沿著河岸開車，經過漁人碼頭與情人橋，再開上淡江大橋。',how:['直拿、橫放都能看','看路邊的指標認景點','想看做法就點原始碼'],url:P+'tamsui-drive/',img:'tamsui',vid:1,src:G+'tamsui-drive'},
  {t:'機械蜻蜓',one:'會拍翅膀的機械昆蟲，可以整隻展開來看。',how:['拖曳旋轉，雙指放大','按「打開胸腔」看傳動','按「展開零件」看結構'],url:'../../works/mechanical-dragonfly/',img:'dragonfly',vid:1,src:G+'mechanical-dragonfly'},
  {t:'V8 引擎',one:'看八個活塞怎麼輪流上下，帶動一根曲軸。',how:['拖曳旋轉，雙指放大','按「切開缸體」看裡面','按「慢動作」看清楚順序'],url:'../../works/mechanical-v8/',img:'v8',vid:1,src:G+'mechanical-v8'}]},
 {id:'film',tab:'影片',name:'做影片',bg:'#0b0a10',ink:'#f0edf8',hot:'#a58bf0',line:'不開剪輯軟體，也能做出一支影片',tools:[
+ {t:'石頭哥放映室',one:'我寫的三首歌，和一支小黑貓的故事短片，打開就能看。',how:['選一首歌或短片，按播放','喜歡的話，到方格子看我怎麼做','想要提示詞，在文章下方留言索取'],url:'../../works/cinema/',img:'cinema',vid:1,src:'',post:'6b2ba7b4fd89780001b72d6c'},
  {t:'用程式碼拍動畫',one:'畫面、字幕、配音都由程式產生，附可以直接複製的提示詞。',how:['先看示範影片','照七個步驟複製提示詞','貼給你的 AI 開始做'],url:P+'code-to-video/',img:'code-to-video',vid:1,src:''},
  {t:'Gemini 專業形象照',one:'選服裝、構圖和光線，組合成英文肖像提示詞。',how:['以中文設定拍攝風格','複製英文提示詞','在 Gemini 附上自己的照片和提示詞'],url:P+'animation-lab/toolbox/portrait/',img:'portrait',vid:1,src:''},
  {t:'真人 Q 版公仔',one:'設計一款跟自己穿搭相同的公仔，讓真人和公仔在櫥窗前相遇。',how:['挑選場景和服裝','複製英文提示詞','在 Gemini 附上自己的照片和提示詞'],url:P+'animation-lab/toolbox/figurine/',img:'figurine',vid:1,src:''},
@@ -21,7 +22,7 @@ export const CATS=[
  {t:'日系手寫穿搭',one:'人物照加上日文手寫評語和箭頭，再讓她輕輕換個姿勢。',how:['選一個案例，或填自己的模板','第 1 段做圖片','上傳圖片，貼第 2 段變影片'],url:P+'animation-lab/toolbox/prompts/fashion/',img:'fashion',vid:1,src:''},
  {t:'漫畫吉他演奏',one:'真人站在黑白漫畫分格前彈吉他，畫面自己動起來。',how:['選一個案例，或填自己的模板','第 1 段做圖片','上傳圖片，貼第 2 段變影片'],url:P+'animation-lab/toolbox/prompts/guitar/',img:'guitar',vid:1,src:''},
   {t:'AI 短片實驗室',one:'把一個點子變成 60 秒短片，過程和失敗都公開。',how:['複製首頁那一句話','貼給你的 AI，寫上想拍的故事','從三個方向裡選一個'],url:P+'ai-short-film-lab/',img:'shortfilm',vid:1,src:G+'ai-short-film-lab'},
- {t:'孩子的畫變影片',one:'一張孩子的畫，加上一個晚上，做出屬於你們的故事影片。',how:['挑一張孩子的畫','照八個步驟一起編故事','看範例《拾光》怎麼完成'],url:P+'stone_story_skill/',img:'story',vid:1,src:G+'stone_story_skill'}]},
+ {t:'孩子的畫變影片',one:'一張孩子的畫，加上一個晚上，做出屬於你們的故事影片。',how:['挑一張孩子的畫','照八個步驟一起編故事','看範例《拾光》怎麼完成'],url:P+'stone_story_skill/',img:'story',vid:1,src:G+'stone_story_skill',post:'6b1a131ffd89780001862bb0'}]},
 {id:'trip',tab:'旅行',name:'旅行與生活',bg:'#0a0c0d',ink:'#eef4f5',hot:'#5fc0cf',line:'出門前、路上、回家後都用得到',tools:[
  {t:'旅行點檢表',one:'帶長輩出遊，把連結傳給家人，每個人在自己手機上勾。',how:['打開後逐項勾選','用「待準備」篩出還缺什麼','紀錄只留在自己的手機'],url:P+'travel-checklist/',img:'checklist',vid:1,src:''},
  {t:'歐元換台幣',one:'逛街時輸入歐元，馬上看到大約多少台幣。',how:['先設定你的換匯匯率','輸入標價','沒網路也能用'],url:P+'travel-checklist/euro-converter/',img:'euro',vid:1,src:''},
