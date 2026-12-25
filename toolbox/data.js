@@ -36,12 +36,12 @@ export const CATS=[
  {t:'質性論文模板',one:'個案研究的論文架構，每一章該寫什麼都列好了。',how:['複製整個模板','從第一章骨架開始填','用總檢查表自己審一次'],url:'',lock:'qNtIa44JebMRt8R0.WOsTShDeCYSNgyxbOSlRqCFSFWDbR/myPzYL4cAJToyDucB+aqaQYjPn3KL0gdXw52ANSoZ5cOVv95LQcFvYHkKY',img:'tmpl',vid:1,src:''},
  {t:'學術搜尋系統教學',one:'自己架一套文獻搜尋與引文追蹤，指令都能複製。',how:['先讀第 1 集的雙引擎','照指令架設','再加上滾雪球引文圖譜'],note:'需要一台可以跑 Docker 的主機。',url:'',lock:'XewlpjpMLdSR/yyv.mhlqoohNXRCazIO5xc9/i0TKqU5hKaqsRHy9r+ntmJi6NW6LFAjtCXYf8V225u3ua0dCcGmgrgBCzywl6Kk2',img:'search',vid:1,src:''}]},
 {id:'work',tab:'職場',name:'職場與數據',bg:'#090d0d',ink:'#eaf5f2',hot:'#3fc4ac',line:'撐不住的時候讀一張，做決定的時候算一次',tools:[
- {t:'擴容：48 張卡片',one:'把職場裡撐不住的時刻，慢慢變成承接的力量。',how:['先選「我現在遇到什麼狀況」', '左右滑動，挑一篇故事', '想讀更多就點進文章'],url:P+'growth-mind/',img:'kuorong',src:G+'growth-mind'},
- {t:'職涯六站地圖',one:'27 年品管路上的轉折，整理成六站職涯文章。',how:['選一個你現在的情境', '展開文章，先看一句摘要', '點標題讀原文'],url:P+'half_book_true_story/',img:'halfbook',src:G+'half_book_true_story'},
- {t:'來料品質迴歸分析',one:'把品質異常交給 AI 拆解，提示詞複製就能用。',how:['首頁直接複製提示詞', '附上 100 批練習數據（CSV）', '對照模型摘要檢查結果'],url:P+'quality-regression-index.html/',img:'regression',src:G+'quality-regression-index.html'},
- {t:'台積電財務圖解',one:'營收怎麼一路變成淨利，一張圖看懂。',how:['選年度','切換獲利、現金、資產三種圖','可下載圖檔與數據'],note:'資料為 2023 到 2025 年，不是投資建議。',url:P+'tsmc-finance/',img:'tsmc',src:G+'tsmc-finance'},
- {t:'Claude Duet 進階用法',one:'12 個技巧模組，每條功能說明都附來源。',how:['搜尋你想交辦的事，例如「會議」', '展開模組看範例', '複製示範提示詞'],note:'個人整理，不是 Anthropic 官方文件。',url:P+'claude-duet-advanced-framework/',img:'duet',src:G+'claude-duet-advanced-framework'},
- {t:'AI 雷達',one:'每週自動整理 GitHub 上實用的 AI 專案。',how:['看五個分類','從長青熱門開始挑','每週一更新'],url:P+'ai-radar/',img:'airadar',src:G+'ai-radar'}]}];
+ {t:'擴容：48 張卡片',one:'把職場裡撐不住的時刻，慢慢變成承接的力量。',how:['先選「我現在遇到什麼狀況」', '左右滑動，挑一篇故事', '想讀更多就點進文章'],url:P+'growth-mind/',img:'kuorong',vid:1,src:G+'growth-mind'},
+ {t:'職涯六站地圖',one:'27 年品管路上的轉折，整理成六站職涯文章。',how:['選一個你現在的情境', '展開文章，先看一句摘要', '點標題讀原文'],url:P+'half_book_true_story/',img:'halfbook',vid:1,src:G+'half_book_true_story'},
+ {t:'來料品質迴歸分析',one:'把品質異常交給 AI 拆解，提示詞複製就能用。',how:['首頁直接複製提示詞', '附上 100 批練習數據（CSV）', '對照模型摘要檢查結果'],url:P+'quality-regression-index.html/',img:'regression',vid:1,src:G+'quality-regression-index.html'},
+ {t:'台積電財務圖解',one:'營收怎麼一路變成淨利，一張圖看懂。',how:['選年度','切換獲利、現金、資產三種圖','可下載圖檔與數據'],note:'資料為 2023 到 2025 年，不是投資建議。',url:P+'tsmc-finance/',img:'tsmc',vid:1,src:G+'tsmc-finance'},
+ {t:'Claude Duet 進階用法',one:'12 個技巧模組，每條功能說明都附來源。',how:['搜尋你想交辦的事，例如「會議」', '展開模組看範例', '複製示範提示詞'],note:'個人整理，不是 Anthropic 官方文件。',url:P+'claude-duet-advanced-framework/',img:'duet',vid:1,src:G+'claude-duet-advanced-framework'},
+ {t:'AI 雷達',one:'每週自動整理 GitHub 上實用的 AI 專案。',how:['看五個分類','從長青熱門開始挑','每週一更新'],url:P+'ai-radar/',img:'airadar',vid:1,src:G+'ai-radar'}]}];
 export const COUNT=CATS.reduce((n,c)=>n+c.tools.length,0);
 
 // 學號核對用的鹽；網址以學號加密，檔案裡沒有學號

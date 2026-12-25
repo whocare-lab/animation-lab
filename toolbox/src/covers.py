@@ -180,9 +180,19 @@ def kuorong():
             for x,y,sx,sy in((0,h/2,w,t),(0,-h/2,w,t),(w/2,0,t,h),(-w/2,0,t,h)):box(x,y,.0125,sx,sy,.004,g,0)
         if mark:tor(0,.12,.014,.24,.012,g);[box(math.cos(R(a))*.33,.12+math.sin(R(a))*.33,.013,.08,.012,.004,g,0,(0,0,a)) for a in range(0,360,30)];box(0,-.42,.013,.5,.018,.004,g,0);box(0,-.52,.013,.34,.018,.004,g,0)
     for i in range(26):mv(new(lambda:poly(C,.022,M('#efe7d6' if i<25 else '#123f38',.5),(0,0,0),(0,0,0),.004)),(-1.55+rnd.uniform(-.01,.01),.55,.02+i*.024),(0,0,14+rnd.uniform(-1,1)))
+    fan=[]
     for i in range(7):
-        t=i-3;mv(new(lambda:card(cs[i%6],1)),(.62+t*.42,-.05-abs(t)*.07+.0,1.02-abs(t)*.05+i*.0),(72,0,0-t*0)) if 0 else mv(new(lambda:card(cs[i%6],1)),(.45+t*.36,1.2*0+.32+i*-.10,1.0-abs(t)**1.6*.045),(78,-t*9,0))
-    return .92,7.6,13,4
+        fan.append(mv(new(lambda:card(cs[i%6],1))))
+    def spread(u):
+        f=.5-.5*math.cos(TAU*u)
+        for i,o in enumerate(fan):
+            t=i-3
+            focus=(.5+.5*math.cos(TAU*(u-i/7)))**6
+            o.location=(.45+t*(.19+.18*f),.32-i*.1,1.01-.04*abs(t)**1.6+.25*focus)
+            o.rotation_euler=(R(78),R(-t*(3+6*f)),0)
+        return 9*math.sin(TAU*u)
+    ANI['f']=spread
+    return 1.02,7.9,13,4
 def halfbook():
     setup((.95,.98,1),TE,AM,(0,0,.5))
     import mathutils
@@ -206,7 +216,14 @@ def halfbook():
         pr=c
     for k in range(6):
         x,y=path(.03+.94*k/5);z=H(x,y);h=.55+.09*k;l=k==5;cyl(x,y,z+h/2,.022,h,ST(),0);cyl(x,y,z+.03,.10,.05,GO(),.012);sph(x,y,z+h+.09,.12 if not l else .17,M('#ffcf8a' if not l else '#ff8a4a',.4,0,0,3 if not l else 9))
-    return .62,8.2,30,-8
+    marker=sph(0,0,0,.11,M('#ffad43',.25,.1,0,5))
+    def visit(u):
+        x,y=path(.03+.94*u)
+        marker.location=(x,y,H(x,y)+.16)
+        marker.scale=(min(1,u*18,(1-u)*18),)*3
+        return 11*math.sin(TAU*u)
+    ANI['f']=visit
+    return .71,9.5,30,-8
 def regression():
     setup((.95,.98,1),TE,AM,(0,0,1))
     box(0,0,.06,3.4,2.0,.12,M('#17191d',.3,.6),.03)
@@ -218,6 +235,12 @@ def regression():
     for x,y,dz in((-.75,-.35,.95),(.35,-.6,.80),(.95,-.3,-.72)):sph(x,y,f(x)+dz,.10,M('#ff5a36',.3,0,0,3.5));rod((x,y,f(x)),(x,y,f(x)+dz),.008,M('#ff5a36',.3,0,0,2))
     L=1.72;box(0,0,f(0),2*L/math.cos(math.atan(.42)),1.7,.014,M('#8fe6d8',.04,0,1),.003,(0,-math.degrees(math.atan(.42)),0))
     for y in(-.85,.85):rod((-L,y,f(-L)),(L,y,f(L)),.022,GO())
+    scan=rod((0,-.85,0),(0,.85,0),.022,M('#9cffe8',.3,.25,0,2))
+    def fit(u):
+        x=-L*math.cos(TAU*u)
+        scan.location=(x,0,f(x)+.03)
+        return 18*math.sin(TAU*u)
+    ANI['f']=fit
     return 1.02,8.0,16,-14
 def tsmc():
     setup((.95,.98,1),TE,AM,(0,0,1))
@@ -228,22 +251,32 @@ def tsmc():
             for j in range(-6,7):
                 x,z=i*.205,j*.205
                 if math.hypot(abs(x)+.1,abs(z)+.1)<1.36:box(x,-.02,z,.187,.006,.187,M(cols[(i*3+j*5)%4],.16,1),0);box(x,-.0245,z,.08,.003,.12,M('#c9b27a',.2,1),0)
-    mv(new(wf),(.55,.75,1.52),(-8,0,-10));box(.55,.75,.07,1.3,.4,.14,M('#17191d',.3,.6),.03)
+    wafer=mv(new(wf),(.55,.75,1.52),(-8,0,-10));box(.55,.75,.07,1.3,.4,.14,M('#17191d',.3,.6),.03)
     hs=[1.55,1.02,.78,.60];cs=['#d9a441']*4
     for k,h in enumerate(hs):
         x=-1.75+k*.80;n=round(h/.075)
         for i in range(n):cyl(x+rnd.uniform(-.008,.008),-.65+rnd.uniform(-.008,.008),.04+i*.075,.32,.066,M('#d9a441',.24,1) if k<3 else M('#3fc4ac',.2,.9),.014,v=72)
         if k:
             for i in range(9):u=i/8;px=x-.8+.8*u;pz=(hs[k-1]+.1)*(1-u)+(h+.1)*u+.28*math.sin(u*math.pi);sph(px,-.65,pz,.026,M('#7ff0da',.4,0,0,4))
+    def turn(u):
+        wafer.rotation_euler.y=TAU*u
+        return 10*math.sin(TAU*u)
+    ANI['f']=turn
     return 1.34,9.4,12,-6
 def duet():
     setup((.95,.98,1),TE,AM,(0,0,.9))
     cyl(0,0,.06,1.72,.12,M('#17191d',.3,.6),.03,v=160);tor(0,0,.125,1.62,.016,GO())
     for k in range(12):
         a=R(k*30+15);h=.26+.07*(k%3);mv(new(lambda:box(1.28,0,.12+h/2,.36,.34,h,M('#3fc4ac',.25,.3) if k in(3,8,10) else M('#d8d3c6',.4),.035)),rot=(0,0,k*30+15))
+    rings=[]
     for x,m,rot in((-.36,GO(),(90,0,24)),(.36,ST(),(90,0,-58))):
-        tor(x,0,1.22,.66,.085,m,rot)
+        rings.append(tor(x,0,1.22,.66,.085,m,rot))
     cyl(0,0,.35,.10,.5,GO(),.02);sph(0,0,1.22,.10,M('#8ff5e2',.4,0,0,7))
+    def sync(u):
+        rings[0].rotation_euler.z=R(24+18*math.sin(TAU*u))
+        rings[1].rotation_euler.z=R(-58+18*math.sin(TAU*u))
+        return -10*math.sin(TAU*u)
+    ANI['f']=sync
     return .95,7.8,20,0
 def airadar():
     setup((.95,.98,1),TE,AM,(0,0,.6));e0=[]
@@ -251,11 +284,17 @@ def airadar():
         tube(1.55,1.82,.34,M('#22252a',.3,.8),0,.05);tube(1.50,1.57,.36,GO(),.0,.01);cyl(0,0,.10,1.52,.06,M('#04211f',.25,.1),.0,v=128)
         for r in(.38,.76,1.14,1.48):tor(0,0,.135,r,.006,M('#4fe0c8',.4,0,0,2.2))
         for a in range(0,180,30):box(0,0,.135,2.96,.005,.004,M('#4fe0c8',.4,0,0,1),0,(0,0,a))
+        before=set(bpy.data.objects)
         for i in range(40):
             a0=62-i*1.6;poly([(0,0),(1.48*math.cos(R(a0)),1.48*math.sin(R(a0))),(1.48*math.cos(R(a0-1.62)),1.48*math.sin(R(a0-1.62)))][::-1],.003,M('#2ce0bf',.6,0,0,round(2.6*(1-i/40)**2,3)+.02),(0,0,.139),(0,0,0),0)
+        e0.append(mv([o for o in bpy.data.objects if o not in before]))
         for a,r,s in((40,.95,.07),(18,.62,.05),(120,1.1,.045),(200,.8,.06),(255,1.25,.045),(300,.5,.05),(330,1.05,.06),(160,.45,.04)):sph(r*math.cos(R(a)),r*math.sin(R(a)),.16,s,M('#ffd08a' if s>.055 else '#b8fff0',.4,0,0,7))
         for k in range(36):box(1.69*math.cos(R(k*10)),1.69*math.sin(R(k*10)),.345,.10 if k%3 else .17,.014,.01,M('#e8ecef',.4,0,0,.7),0,(0,0,k*10))
     mv(new(f),(0,.1,.72),(34,0,0));box(0,.45,.28,1.5,1.0,.5,M('#17191d',.3,.6),.06)
+    def sweep(u):
+        e0[0].rotation_euler.z=TAU*u
+        return 11*math.sin(TAU*u)
+    ANI['f']=sweep
     return .86,8.0,20,0
 # ── 動畫 ──
 ANI={}
@@ -325,7 +364,7 @@ ALL=['read','synth','steps','tmpl','search','kuorong','halfbook','regression','t
 os.makedirs(OUT,exist_ok=True)
 for nm in ALL if names=='all' else names.split(','):
     T=time.time();ANI.clear();rnd.seed(4);tz,d,el,az=globals()[nm]();cam=co.data;cam.shift_x=0;sc.world.node_tree.nodes['Background'].inputs[0].default_value=(.004,.005,.007,1);cam.lens=58;cam.dof.aperture_fstop=4;f=ANI.get('f')
-    if f and nm in ('read','synth','steps','tmpl','search'):
+    if f and nm not in ('portrait','figurine'):
         sc.render.threads=min(4,os.cpu_count() or 1)
         sc.cycles.denoising_prefilter='FAST'
     for k in range(NF if f else 1):
