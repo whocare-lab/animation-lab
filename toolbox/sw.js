@@ -1,5 +1,5 @@
 // 工具箱離線快取：頁面與資料先抓網路最新版，抓不到才用快取；3D 圖片與封面先用快取
-const V='box-20261225b',CORE=['./','box.css','cat.css','cat.js','data.js','scene.js','icon-192.png',...['play','film','trip','paper','work'].flatMap(c=>[c+'/',`scene/${c}_12.webp`])];
+const V='box-20261225pro1',CORE=['./','box.css','cat.css','cat.js','data.js','scene.js','icon-192.png',...['play','film','trip','paper','work'].flatMap(c=>[c+'/',`scene/pro_${c}_10.webp`,`scene/pro_${c}_T.webp`])];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('box-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
