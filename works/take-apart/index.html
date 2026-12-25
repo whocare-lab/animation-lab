@@ -159,7 +159,7 @@ const build=()=>{parts.forEach(p=>{S.remove(p.g);p.g.traverse(o=>{o.geometry?.di
 /* 畫面只由姿勢決定：即時操作與錄影共用同一個 draw */
 const lum=c=>{const q=new THREE.Color(c);return .3*q.r+.59*q.g+.11*q.b};
 const wrap=(t,w)=>{const o=[];let s='';for(const c of t){if(cx.measureText(s+c).width>w&&s){o.push(s);s=c}else s+=c}if(s)o.push(s);return o};
-const draw=(W,H,q)=>{const U=Math.min(W,H*.72)/390,wide=W>H*1.15,vis=q.k<0?parts.length:q.k+1,Ht=cur.H0+(cur.H1-cur.H0)*ss(q.e);
+const draw=(W,H,q)=>{const U=Math.min(W,H*.72)/390,wide=W>H*1.15,vis=q.k<0?parts.length:q.k+1,Ht=cur.H0+(cur.H1-cur.H0)*q.e;
  parts.forEach((p,i)=>{p.g.visible=i<vis;p.y=p.y0+p.off*q.e+(i===q.k?(1-eo(q.d))*3.4:0);p.g.position.y=p.y});
  cam.aspect=W/H;const tf=Math.tan(cam.fov*Math.PI/360),hh=Ht/2*Math.cos(q.el)+cur.Rr*Math.sin(q.el)+.3,side=q.lab>0?.56:.8,D=Math.max(hh/(tf*(wide?.76:q.k>=0?.54:.66)),cur.Rr/(tf*cam.aspect*side))/q.z+cur.Rr*.6,ty=Ht/2+(wide?.2:0)*0,c=Math.cos(q.el);
  cam.position.set(Math.sin(q.az)*c*D,ty+Math.sin(q.el)*D,Math.cos(q.az)*c*D);cam.lookAt(0,ty,0);cam.setViewOffset(W,H,0,wide?H*.03:q.k>=0?H*.045:-H*.015,W,H);cam.updateMatrixWorld();
@@ -187,7 +187,12 @@ const live=dt=>{const q={az:st.az,el:st.el,z:st.z,e:st.e,k:-1,d:1,lab:st.lab?1:0
 let last=0,paused=false;
 const loop=t=>{requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||0);last=t;if(paused||document.hidden)return;
  const b=$('stage').getBoundingClientRect(),r=Math.min(2,devicePixelRatio||1),W=Math.round(b.width*r),H=Math.round(b.height*r);if(W<40||H<40)return;if(V.width!==W||V.height!==H){V.width=W;V.height=H}
- st.idle+=dt;if(st.mode==='free'&&st.idle>2.5&&!matchMedia('(prefers-reduced-motion:reduce)').matches)st.az+=dt*.12;draw(W,H,live(dt))};
+ st.idle+=dt;
+ /* 沒人操作時自動展示：旋轉，並反覆合起來再拆開。圓形的東西光是轉看不出來。碰到畫面或按鈕就停，6 秒後再開始 */
+ if(st.mode==='free'&&st.idle>(st.used?6:.6)&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!document.querySelector('dialog[open]')){st.az+=dt*.42;
+  if(!st.used){st.show=(st.show||0)+dt;const u=(st.show%9)/9,g=u<.12?1:u<.36?1-ss((u-.12)/.24):u<.46?0:u<.76?ss((u-.46)/.3):1;st.et=.95*g;$('ex').value=Math.round(st.et*100)}}
+ draw(W,H,live(dt))};
+for(const n of['pointerdown','keydown','wheel'])addEventListener(n,()=>{st.used=true;st.idle=0},{passive:true,capture:true});
 /* 介面 */
 const ui=()=>{const all=mine?[...PRE,mine]:PRE;$('models').replaceChildren(...all.map(m=>{const b=document.createElement('button');b.textContent=m===mine?'我的：'+m.name:m.name;b.className=m===cur?'on':'';b.onclick=()=>pick(m);return b}));
  $('ex').value=Math.round(st.et*100);$('play').textContent=st.mode==='play'?'停止':'從頭組裝';$('prev').disabled=st.mode==='step'&&st.k===0;

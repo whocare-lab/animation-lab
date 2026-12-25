@@ -2,7 +2,7 @@
 const G='https://github.com/whocare-lab/',P='https://whocare-lab.github.io/';
 export const CATS=[
 {id:'play',tab:'娛樂',name:'娛樂',bg:'#0d0b09',ink:'#f6efe4',hot:'#e0a24a',line:'拆解結構、觀察機械，搭電車看夕陽',tools:[
- {t:'拆給你看',one:'任何東西，都能一層一層拆成 3D 給人看，還能存成影片。',how:['選珍珠奶茶、漢堡、手機或晶片','拉動滑桿拆開，或按「從頭組裝」','到「自己做」換成你想拆的東西'],url:'../../works/take-apart/',img:'take-apart',src:G+'animation-lab/tree/main/works/take-apart'},
+ {t:'拆給你看',one:'任何東西，都能一層一層拆成 3D 給人看，還能存成影片。',how:['選珍珠奶茶、漢堡、手機或晶片','拉動滑桿拆開，或按「從頭組裝」','到「自己做」換成你想拆的東西'],url:'../../works/take-apart/',img:'take-apart',vid:1,src:G+'animation-lab/tree/main/works/take-apart'},
  {t:'江之電・夕陽海岸線',one:'坐上小電車，沿著湘南海岸看夕陽。',how:['打開後先看它自己開','點一下畫面換鏡頭','右下角可以打開聲音'],url:P+'enoden-sunset-coast/',img:'enoden',src:G+'enoden-sunset-coast'},
  {t:'開車遊淡水',one:'夕陽下沿著河岸開車，經過漁人碼頭與情人橋，再開上淡江大橋。',how:['用手機直拿觀看','看路邊的指標認景點','想看做法就點原始碼'],url:P+'tamsui-drive/',img:'tamsui',src:G+'tamsui-drive'},
  {t:'機械蜻蜓',one:'會拍翅膀的機械昆蟲，可以整隻炸開來看。',how:['拖曳旋轉，雙指放大','按「打開胸部」看傳動','按「炸裂展開」看零件'],url:'../../works/mechanical-dragonfly/',img:'dragonfly',src:G+'mechanical-dragonfly'},
