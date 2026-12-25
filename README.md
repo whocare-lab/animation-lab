@@ -10,6 +10,8 @@
 
 - [旅行點檢表](https://whocare-lab.github.io/travel-checklist/)
 - [用程式碼拍動畫與七份提示詞](https://whocare-lab.github.io/code-to-video/)
+- [Gemini 專業形象照提示詞](https://whocare-lab.github.io/animation-lab/toolbox/portrait/)
+- [真人 Q 版公仔提示詞](https://whocare-lab.github.io/animation-lab/toolbox/figurine/)
 
 ## 作品
 

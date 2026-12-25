@@ -14,6 +14,8 @@ export const CATS=[
  {t:'V8 引擎',one:'看八個活塞怎麼輪流上下，帶動一根曲軸。',how:['拖曳旋轉，雙指放大','按「切開缸體」看裡面','按「慢動作」看清楚順序'],url:'../../works/mechanical-v8/',img:'v8',vid:1,src:G+'mechanical-v8'}]},
 {id:'film',tab:'影片',name:'做影片',bg:'#0b0a10',ink:'#f0edf8',hot:'#a58bf0',line:'不開剪輯軟體，也能做出一支影片',tools:[
  {t:'用程式碼拍動畫',one:'畫面、字幕、配音都由程式產生，附可以直接複製的提示詞。',how:['先看示範影片','照七個步驟複製提示詞','貼給你的 AI 開始做'],url:P+'code-to-video/',img:'code-to-video',vid:1,src:''},
+ {t:'Gemini 專業形象照',one:'選服裝、構圖和光線，組合成英文肖像提示詞。',how:['以中文設定拍攝風格','複製英文提示詞','在 Gemini 附上自己的照片和提示詞'],url:P+'animation-lab/toolbox/portrait/',words:['專業肖像','品牌形象','婚紗攝影'],src:''},
+ {t:'真人 Q 版公仔',one:'設計一款跟自己穿搭相同的公仔，讓真人和公仔在櫥窗前相遇。',how:['挑選場景和服裝','複製英文提示詞','在 Gemini 附上自己的照片和提示詞'],url:P+'animation-lab/toolbox/figurine/',words:['真人同框','櫥窗倒影','收藏公仔'],src:''},
  {t:'AI 短片實驗室',one:'把一個點子變成 60 秒短片，過程和失敗都公開。',how:['複製首頁那一句話','貼給你的 AI，寫上想拍的故事','從三個方向裡選一個'],url:P+'ai-short-film-lab/',img:'shortfilm',vid:1,src:G+'ai-short-film-lab'},
  {t:'孩子的畫變影片',one:'一張孩子的畫，加上一個晚上，做出屬於你們的故事影片。',how:['挑一張孩子的畫','照八個步驟一起編故事','看範例《拾光》怎麼完成'],url:P+'stone_story_skill/',img:'story',vid:1,src:G+'stone_story_skill'}]},
 {id:'trip',tab:'旅行',name:'旅行與生活',bg:'#0a0c0d',ink:'#eef4f5',hot:'#5fc0cf',line:'出門前、路上、回家後都用得到',tools:[

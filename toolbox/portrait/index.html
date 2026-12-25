@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-mode="portrait">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>專業形象照｜Gemini 英文提示詞產生器・石頭哥工具箱</title>
+<meta name="description" content="挑選服裝與棚拍光線，為履歷或個人品牌製作肖像。中文選設定，複製英文提示詞到 Gemini。">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../studio/studio.css">
+<script src="../studio/studio.js" defer></script>
+</head>
+<body>
+<header><a href="../">‹ 石頭哥工具箱</a><nav aria-label="提示詞工具"><a href="../portrait/" aria-current="page">形象照</a><a href="../figurine/" >公仔</a></nav></header>
+<main>
+<div class="hero">
+<div><b class="over">GEMINI　 /　 PORTRAIT STUDIO</b>
+<h1>專業形象照</h1><p>挑選服裝與棚拍光線，為履歷或個人品牌製作肖像。</p></div>
+<div class="photo">
+<button id="pick" type="button" aria-label="選擇本機照片預覽">
+<img id="image" alt="本機參考照片" hidden>
+<span id="pickText">＋ 選照片預覽</span></button>
+<input type="file" id="file" accept="image/*" hidden>
+<button id="remove" hidden>移除照片</button>
+</div>
+</div>
+<p id="notice" role="status">照片只在本機預覽，不上傳、不儲存。也可直接製作提示詞。</p>
+<div class="studio">
+<section aria-labelledby="choices">
+<div class="heading"><h2 id="choices">拍攝設定</h2><button id="reset">還原預設</button></div>
+<form id="fields" autocomplete="off"></form>
+</section>
+<section class="paper" aria-labelledby="result">
+<div class="heading"><h2 id="result">英文提示詞</h2><span id="kind"></span></div>
+<div class="bar">
+<div class="actions"><button id="copy">複製提示詞</button>
+<a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">開啟 Gemini ↗</a></div>
+<span id="status" role="status"></span>
+</div>
+<p id="prompt" tabindex="0" lang="en"></p>
+<p class="guide">複製後開啟 Gemini，在對話裡附上自己的參考照，貼上提示詞再送出。照片不會自動帶過去。</p>
+</section>
+</div>
+<noscript>請開啟 JavaScript 才能產生提示詞。</noscript>
+</main>
+<footer><a href="https://vocus.cc/user/@iiStone">作者：石頭哥｜方格子</a></footer>
+</body></html>
