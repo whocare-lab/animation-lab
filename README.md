@@ -6,6 +6,11 @@
 
 **<https://whocare-lab.github.io/animation-lab/>**（開啟 GitHub Pages 後生效）
 
+## 讀者常用連結
+
+- [旅行點檢表](https://whocare-lab.github.io/travel-checklist/)
+- [用程式碼拍動畫與七份提示詞](https://whocare-lab.github.io/code-to-video/)
+
 ## 作品
 
 | 作品 | 類型 | 觀看 | 原始碼 |
@@ -54,4 +59,4 @@ Settings → Pages → Source 選 **Deploy from a branch** → Branch 選 `main`
 **石頭哥**　元智DBA博士生｜教育部部定講師｜27年半導體品管副處｜元智大學業師｜明新科大講師
 方格子：[vocus.cc/user/@iiStone](https://vocus.cc/user/@iiStone)．Threads：[@iistone_1](https://www.threads.net/@iistone_1)
 
-有旁白的教學影片做法，請看另一個 repo：[code-to-video](https://github.com/whocare-lab/code-to-video)。
+想做有旁白的教學影片，請開啟[用程式碼拍動畫](https://whocare-lab.github.io/code-to-video/)。
