@@ -3,7 +3,7 @@ const G='https://github.com/whocare-lab/',P='https://whocare-lab.github.io/';
 export const CATS=[
 {id:'luck',tab:'祈福',name:'新年祈福',bg:'#0c0a09',ink:'#f5ead6',hot:'#e0b872',line:'求一支籤，問一件事，取個好名字',tools:[
  {t:'廟宇求籤',one:'點香、搖籤筒，抽一支籤，看詩裡怎麼說。',how:['先靜下心，想一件事','搖動籤筒，等一支籤落下','讀籤詩，想想自己的處境'],url:'https://temple-oracle-app.vercel.app/',img:'oracle',vid:1,src:G+'temple-oracle-app'},
- {t:'易經卜卦',one:'寫下一個數字，看本卦與之卦怎麼說。',how:['心裡只想一件事','寫下第一個浮現的數字','看現在的樣子，和接下來的變化'],url:'../../works/iching/',img:'iching',vid:1,src:G+'animation-lab/tree/main/works/iching'},
+ {t:'易經卜卦',one:'寫下一個數字，看卦象升起成一座山水。',how:['心裡只想一件事','寫下第一個浮現的數字','看現在的景象，再切換看之後的變化'],url:'../../works/iching/',img:'iching',vid:1,src:G+'animation-lab/tree/main/works/iching'},
  {t:'寶寶命名',one:'筆畫、五格先算好，再用七個問題替孩子把關。',how:['填姓氏和想到的名字','核對筆畫與五格','逐項回答七個問題'],note:'姓名只在你的手機計算，不上傳。',url:'../../works/wuxing-mirror/#name',img:'naming',vid:1,src:G+'animation-lab/tree/main/works/wuxing-mirror'},
  {t:'八字五行',one:'輸入生辰，看五行在水中停成你的比例。',how:['選出生日期與時間','看五種顏色慢慢停下來','點開「怎麼算出來的」核對'],note:'生日只在你的手機計算，不上傳。',url:'../../works/wuxing-mirror/',img:'wuxing',vid:1,src:G+'animation-lab/tree/main/works/wuxing-mirror'}]},
 {id:'play',tab:'娛樂',name:'娛樂',bg:'#0d0b09',ink:'#f6efe4',hot:'#e0a24a',line:'拆解結構、觀察機械，搭電車看夕陽',tools:[
