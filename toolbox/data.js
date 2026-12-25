@@ -17,6 +17,8 @@ export const CATS=[
  {t:'Gemini 專業形象照',one:'選服裝、構圖和光線，組合成英文肖像提示詞。',how:['以中文設定拍攝風格','複製英文提示詞','在 Gemini 附上自己的照片和提示詞'],url:P+'animation-lab/toolbox/portrait/',img:'portrait',vid:1,src:''},
  {t:'真人 Q 版公仔',one:'設計一款跟自己穿搭相同的公仔，讓真人和公仔在櫥窗前相遇。',how:['挑選場景和服裝','複製英文提示詞','在 Gemini 附上自己的照片和提示詞'],url:P+'animation-lab/toolbox/figurine/',img:'figurine',vid:1,src:''},
 {t:'城市立體模型',one:'選一座城市，複製兩段提示詞，做出會動的微縮城市。',how:['選城市，或填自己的城市','第 1 段貼到生圖工具做圖片','第 2 段加上圖片，變成影片'],url:P+'animation-lab/toolbox/city/',img:'city',vid:1,src:''},
+ {t:'日系手寫穿搭',one:'人物照加上日文手寫評語和箭頭，再讓她輕輕換個姿勢。',how:['選一個案例，或填自己的模板','第 1 段做圖片','上傳圖片，貼第 2 段變影片'],url:P+'animation-lab/toolbox/prompts/fashion/',img:'fashion',vid:1,src:''},
+ {t:'漫畫吉他演奏',one:'真人站在黑白漫畫分格前彈吉他，畫面自己動起來。',how:['選一個案例，或填自己的模板','第 1 段做圖片','上傳圖片，貼第 2 段變影片'],url:P+'animation-lab/toolbox/prompts/guitar/',img:'guitar',vid:1,src:''},
   {t:'AI 短片實驗室',one:'把一個點子變成 60 秒短片，過程和失敗都公開。',how:['複製首頁那一句話','貼給你的 AI，寫上想拍的故事','從三個方向裡選一個'],url:P+'ai-short-film-lab/',img:'shortfilm',vid:1,src:G+'ai-short-film-lab'},
  {t:'孩子的畫變影片',one:'一張孩子的畫，加上一個晚上，做出屬於你們的故事影片。',how:['挑一張孩子的畫','照八個步驟一起編故事','看範例《拾光》怎麼完成'],url:P+'stone_story_skill/',img:'story',vid:1,src:G+'stone_story_skill'}]},
 {id:'trip',tab:'旅行',name:'旅行與生活',bg:'#0a0c0d',ink:'#eef4f5',hot:'#5fc0cf',line:'出門前、路上、回家後都用得到',tools:[
