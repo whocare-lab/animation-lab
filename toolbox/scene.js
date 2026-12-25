@@ -16,5 +16,5 @@ export function scene(box,root,onTap){
  box.addEventListener('pointerdown',e=>{drag={x:e.clientX,f,m:0};box.setPointerCapture(e.pointerId)});
  box.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-drag.x;drag.m=Math.max(drag.m,Math.abs(d));f=Math.max(0,Math.min(N-1,drag.f-d/box.clientWidth*N*1.4))});
  const up=e=>{if(!drag)return;const tap=drag.m<8&&e.type==='pointerup';drag=null;hold=1.5;t=N>1?Math.asin(Math.max(-1,Math.min(1,(f/(N-1)*2-1)/.96))):0;if(tap)onTap?.()};box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
- return{show(k){film(k);if(k==='luck'){id='';return}N=cnt(k);load(k);id=k;t=0;f=(N-1)/2}}}
+ return{pre(k){if(k!=='luck'){const n=cnt(k),c=n>1?n>>1:0,a=cache[k]||=Array(n);a[c]||=Object.assign(new Image(),{src:`${root}scene/pro_${k}_${String(n>1?c:10).padStart(2,'0')}.webp`})}},show(k){film(k);if(k==='luck'){id='';return}N=cnt(k);load(k);id=k;t=0;f=(N-1)/2}}}
 export const paint=c=>{const s=document.documentElement.style;s.setProperty('--bg',c.bg);s.setProperty('--ink',c.ink);s.setProperty('--hot',c.hot);document.querySelector('meta[name=theme-color]').content=c.bg};

@@ -14,7 +14,7 @@ export function show(id,user){cur=CATS.find(c=>c.id===id)||CATS[0];paint(cur);s.
  rail.innerHTML=cur.tools.map(t=>`<li><a class="cv" href="${href(t.url)||'#'}"${lk(t)} tabindex="-1" aria-hidden="true">${pic(t)}</a><h2><a href="${href(t.url)||'#'}"${lk(t)}>${t.t}</a></h2><p>${t.one}</p>${t.note?`<p class="nt">${t.note}</p>`:''}<div class="ac"><a class="go" href="${href(t.url)||'#'}"${lk(t)}>${t.url.includes('github.com')?'看說明與下載':'打開來用'}</a><details><summary>怎麼用</summary><ol>${t.how.map(h=>`<li>${h}</li>`).join('')}</ol>${t.home?`<a href="https://vocus.cc/salon/iiStone" target="_blank" rel="noopener">方格子｜枕著光飛翔</a>`:t.src?`<a href="${t.src}">原始碼</a>`:''}</details></div></li>`).join('')+`<li class="nxt"><button data-id="${nx.id}"><img src="${thumb(root,nx.id)}" alt="" loading="lazy"><span>接著看<b>${nx.name}</b></span></button></li>`;
  rail.scrollLeft=0;for(const v of rail.querySelectorAll('video'))io.observe(v);
  for(const b of $('cats').children){const y=b.dataset.id===cur.id;b.setAttribute('aria-selected',y);b.tabIndex=y?0:-1;if(y&&user)b.scrollIntoView({block:'nearest',inline:'center'})}
- rail.setAttribute('aria-labelledby','c-'+cur.id);pos();document.title=(own||user?cur.name+'｜':'')+'石頭哥工具箱';try{sessionStorage.setItem('box',cur.id)}catch{}if(user)history.replaceState(null,'','#'+cur.id)}
+ rail.setAttribute('aria-labelledby','c-'+cur.id);pos();document.title=(own||user?cur.name+'｜':'')+'石頭哥工具箱';if(user){stop();try{sessionStorage.setItem('box',cur.id)}catch{}}}
 $('cats').onclick=e=>{const b=e.target.closest('button');b&&show(b.dataset.id,1)};
 $('cats').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();show(CATS[(CATS.indexOf(cur)+d+CATS.length)%CATS.length].id,1);$('c-'+cur.id).focus()}};
 rail.addEventListener('scroll',()=>requestAnimationFrame(pos),{passive:true});addEventListener('resize',pos);
@@ -28,8 +28,6 @@ $('q').oninput=e=>{const w=e.target.value.trim().toLowerCase().split(/\s+/).filt
 let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
 if(matchMedia('(display-mode:standalone)').matches||navigator.standalone)$('app').hidden=true;addEventListener('appinstalled',()=>$('app').hidden=true);
 $('inst').onclick=()=>{if(ask){ask.prompt();ask=null;return}const i=/iphone|ipad/i.test(navigator.userAgent);$('tip').textContent=i?'用 Safari 打開這一頁，點「分享」，再點「加入主畫面」。':'打開瀏覽器選單，選「安裝應用程式」或「加到主畫面」。';$('tip').hidden=false};
-let k='';try{k=sessionStorage.getItem('box')}catch{}const h=location.hash.slice(1);show(CATS.some(c=>c.id===h)?h:own||k);
-
 // 學號核對：網址用學號加密，核對只在這台裝置進行，不送出也不保存學號
 const dg=$('gate'),U8=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));let want='',key=null;
 const open_=async(k,x)=>{const[i,c]=x.split('.').map(U8);return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:i},k,c))};
@@ -37,3 +35,16 @@ document.addEventListener('click',async e=>{const a=e.target.closest('[data-lock
 $('gx').onclick=()=>dg.close();dg.onclick=e=>{if(e.target===dg)dg.close()};
 $('gf').onsubmit=async e=>{e.preventDefault();const v=$('sid').value.normalize('NFKC').trim().toLowerCase();if(!v){$('gm').textContent='請輸入學號。';return}$('gk').disabled=true;$('gm').textContent='核對中…';
  try{const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:U8(SALT),iterations:600000},await crypto.subtle.importKey('raw',new TextEncoder().encode(v),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['decrypt']);const u=await open_(k,want);key=k;dg.close();location.href=u}catch{$('gm').textContent='這個學號目前沒有閱讀權限。';$('sid').select()}$('gk').disabled=false};
+// 首頁輪播：每次打開隨機從一類開始，每 8 秒換下一類；讀者一動手就停在那一類，也可以按暫停
+const SEC=8,pb=$('pp'),box=document.querySelector('.st'),body=document.body;let auto=false,left=SEC,prev=0,hov=false;
+function stop(){auto=false;body.classList.remove('auto');pb.textContent='▶';pb.setAttribute('aria-label','開始輪播')}
+const start=()=>{auto=true;left=SEC;body.classList.add('auto');pb.textContent='❚❚';pb.setAttribute('aria-label','暫停輪播');s.pre(nxt().id)},nxt=()=>CATS[(CATS.indexOf(cur)+1)%CATS.length];
+const swap=()=>{show(nxt().id);left=SEC;s.pre(nxt().id);for(const e of[box,rail]){e.classList.remove('sw');void e.offsetWidth;e.classList.add('sw')}};
+const beat=n=>{const d=Math.min(.1,(n-prev)/1e3||0);prev=n;if(auto&&!hov&&!document.hidden&&scrollY<innerHeight*.5&&!dg.open){left-=d;if(left<=0)swap()}$('cats').style.setProperty('--p',auto?Math.min(1,1-left/SEC).toFixed(3):0);requestAnimationFrame(beat)};
+const h=location.hash.slice(1),nav=performance.getEntriesByType('navigation')[0]?.type;let k='';try{k=sessionStorage.getItem('box')||''}catch{}
+if(own)show(own);else if(nav!=='reload'&&CATS.some(c=>c.id===h))show(h);else if(nav!=='reload'&&k)show(k);
+else{// 隨機，但不和上次打開時相同
+ if(h)history.replaceState(null,'',location.pathname);try{sessionStorage.removeItem('box')}catch{}let l='';try{l=localStorage.getItem('box-last')||''}catch{}const c=CATS.filter(x=>x.id!==l),x=c[Math.random()*c.length|0].id;try{localStorage.setItem('box-last',x)}catch{}show(x);if(!still&&!navigator.connection?.saveData)start()}
+if(own)pb.hidden=true;else{pb.onclick=()=>auto?stop():(scrollTo({top:0,behavior:still?'auto':'smooth'}),start());requestAnimationFrame(beat);
+ rail.addEventListener('pointerdown',stop);rail.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))stop()},{passive:true});rail.addEventListener('focusin',stop);$('q').addEventListener('focus',stop);$('pv').addEventListener('click',stop);$('nx').addEventListener('click',stop);if(matchMedia('(hover:hover)').matches){rail.onpointerenter=()=>hov=true;rail.onpointerleave=()=>hov=false}
+ $('dio').addEventListener('pointerdown',()=>hov=true);for(const e of['pointerup','pointercancel'])addEventListener(e,()=>{if(!rail.matches(':hover'))hov=false})}
