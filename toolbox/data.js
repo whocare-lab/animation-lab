@@ -43,6 +43,7 @@ export const CATS=[
  {t:'來料品質迴歸分析',one:'把品質異常交給 AI 拆解，提示詞複製就能用。',how:['首頁直接複製提示詞', '附上 100 批練習數據（CSV）', '對照模型摘要檢查結果'],url:P+'quality-regression-index.html/',img:'regression',vid:1,src:G+'quality-regression-index.html'},
  {t:'台積電財務圖解',one:'營收怎麼一路變成淨利，一張圖看懂。',how:['選年度','切換獲利、現金、資產三種圖','可下載圖檔與數據'],note:'資料為 2023 到 2025 年，不是投資建議。',url:P+'tsmc-finance/',img:'tsmc',vid:1,src:G+'tsmc-finance'},
  {t:'Claude Duet 進階用法',one:'12 個技巧模組，每條功能說明都附來源。',how:['搜尋你想交辦的事，例如「會議」', '展開模組看範例', '複製示範提示詞'],note:'個人整理，不是 Anthropic 官方文件。',url:P+'claude-duet-advanced-framework/',img:'duet',vid:1,src:G+'claude-duet-advanced-framework'},
+ {t:'04｜Pro 100 美元 API 額度教學',one:'符合資格的 Pro 100 訂戶，如何領取每月 API 額度並應用於研究與創作。',how:['先確認 ChatGPT 帳務頁面的資格與點數福利','依影片操作建立專屬 API Key','查看 API 平台用量與到期規則'],note:'限符合資格的訂戶；Plus、Go 不包含此每月贈送額度。',url:'../../works/api-pro100/',img:'api-pro100',src:''},
  {t:'AI 雷達',one:'每週自動整理 GitHub 上實用的 AI 專案。',how:['看五個分類','從長青熱門開始挑','每週一更新'],url:P+'ai-radar/',img:'airadar',vid:1,src:G+'ai-radar'}]}];
 export const COUNT=CATS.reduce((n,c)=>n+c.tools.length,0);
 
