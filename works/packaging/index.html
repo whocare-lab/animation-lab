@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>先進封裝：一顆晶片，其實是一棟樓｜石頭哥工具箱</title>
-<meta name="description" content="38 秒 3D 動畫，從封裝基板一路疊到邏輯晶片。"><meta name="theme-color" content="#07090d"><meta property="og:title" content="一顆晶片，其實是一棟樓"><meta property="og:description" content="38 秒 3D 動畫，從封裝基板一路疊到邏輯晶片。"><meta property="og:image" content="https://whocare-lab.github.io/animation-lab/works/packaging/cover.jpg">
+<meta name="description" content="59 秒 3D 動畫，看電力與資料怎麼流過一顆 IC。"><meta name="theme-color" content="#07090d"><meta property="og:title" content="一顆晶片，其實是一棟樓"><meta property="og:description" content="59 秒 3D 動畫，看電力與資料怎麼流過一顆 IC。"><meta property="og:image" content="https://whocare-lab.github.io/animation-lab/works/packaging/cover.jpg">
 <link rel="icon" href="../../toolbox/icon.png"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--ink:#f2f4f7;--mut:#b4bdc9;--c:#e8edf3}
@@ -8,8 +8,8 @@ body{margin:0;background:#07090d;color:var(--ink);font:1.06rem/1.7 "Noto Sans TC
 a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid #6fc3ff;outline-offset:3px}
 .w{width:min(100% - 40px,1500px);margin:auto}
 nav{min-height:3.4rem;display:flex;align-items:center}nav a{min-height:2.8rem;display:inline-flex;align-items:center;text-decoration:none;font-weight:700}
-video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(100svh - 12.5rem);object-fit:contain;background:#000}
-.ch{display:grid;grid-template-columns:repeat(6,1fr);gap:0 1rem;margin-top:.9rem}
+video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(100svh - 15.8rem);object-fit:contain;background:#000}
+.ch{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem 1rem;margin-top:.9rem}
 .ch button{min-height:3rem;padding:.5rem 0 0;border:0;background:none;text-align:left;font-weight:700;color:var(--mut);position:relative}
 .ch button::before,.ch button::after{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:#ffffff26}
 .ch button::after{background:var(--k);width:calc(var(--p,0)*100%)}.ch [aria-current=true]{color:var(--k)}
@@ -25,12 +25,12 @@ footer{margin:3rem auto 2rem;color:var(--mut);font-size:1rem}footer p{margin:.2r
 <div class="ch" id="ch" role="group" aria-label="跳到段落"></div>
 <div class="tx"><div><h1><span style="display:inline-block">一顆晶片，</span><span style="display:inline-block">其實是一棟樓</span></h1><a class="go" href="../take-apart/">換你親手拆開看</a></div>
 <div class="now"><h2><span id="t"></span><small id="e" lang="en"></small></h2><p id="d"></p></div></div>
-<footer><p>結構示意圖，尺寸與層數經簡化，播放順序不代表實際製程。配樂預設靜音，按影片上的喇叭就能聽。</p><p><a href="https://vocus.cc/user/@iiStone">創作者：石頭哥/元智DBA博士生</a></p></footer></div>
+<footer><p>結構與流動皆為示意，亮度、速度與路徑經誇張處理，播放順序不代表實際製程。配樂預設靜音，按影片上的喇叭就能聽。</p><p><a href="https://vocus.cc/user/@iiStone">創作者：石頭哥/元智DBA博士生</a></p></footer></div>
 <script>
-const S=[[0,'整體分解','Exploded view','散熱蓋掀開，裡面是一層一層疊起來的晶片與基板。','#dfe7f0'],[5.3,'封裝基板','Substrate','基板支撐整個封裝，透過底部的焊球連接電路板。','#62dba3'],[9.8,'矽中介層','Silicon Interposer','矽中介層提供高密度線路，讓運算與記憶體晶片互連。','#a9bdf0'],[14.1,'高頻寬記憶體','HBM × 4','每組 HBM 內已有多層 DRAM，四組依序放到中介層兩側。','#f5b957'],[22.6,'記憶體晶片','DRAM Chip','中央另放一片 DRAM，示範記憶體與邏輯晶片垂直堆疊。','#b48af2'],[27.1,'邏輯晶片','Logic Chip','邏輯晶片落在中央 DRAM 上，最後整組展開，看清上下關係。','#63bdf5']];
+const S=[[0,'整體分解','Exploded view','散熱蓋掀開，裡面是一層一層疊起來的晶片與基板。','#dfe7f0'],[5.3,'封裝基板','Substrate','基板支撐整個封裝，透過底部的焊球連接電路板。','#62dba3'],[9.8,'矽中介層','Silicon Interposer','矽中介層提供高密度線路，讓運算與記憶體晶片互連。','#a9bdf0'],[14.1,'高頻寬記憶體','HBM × 4','每組 HBM 內已有多層 DRAM，四組依序放到中介層兩側。','#f5b957'],[22.6,'記憶體晶片','DRAM Chip','中央另放一片 DRAM，示範記憶體與邏輯晶片垂直堆疊。','#b48af2'],[27.1,'邏輯晶片','Logic Chip','邏輯晶片落在中央 DRAM 上，最後整組展開，看清上下關係。','#63bdf5'],[35.8,'電力','Power','電力從焊球進來，穿過基板與矽中介層，送進每一顆晶片。','#ffbe54'],[40.2,'資料','Data','資料從 HBM 垂直往下，橫越中介層的細線路，再往上進邏輯晶片。','#60d6ff'],[44.5,'全速運轉','Power + Data + I/O','電力與資料同時流動，還有一路訊號通往封裝外面。','#78f5b4'],[48.9,'合成一顆 IC','Package','各層合攏，蓋上散熱蓋，就是一顆完整的 IC。','#dfe7f0']];
 const $=i=>document.getElementById(i),v=$('v'),ch=$('ch');let cur=-1;
 ch.innerHTML=S.map((s,i)=>`<button data-i="${i}" style="--k:${s[4]}">${s[1]}</button>`).join('');const B=[...ch.children];
-const at=()=>{const x=v.currentTime,D=v.duration||37.75;let k=0;S.forEach((s,i)=>{if(x>=s[0]-.06)k=i});B.forEach((b,i)=>{const e=i<5?S[i+1][0]:D;b.style.setProperty('--p',Math.max(0,Math.min(1,(x-S[i][0])/(e-S[i][0]))))});
+const at=()=>{const x=v.currentTime,D=v.duration||59.17;let k=0;S.forEach((s,i)=>{if(x>=s[0]-.06)k=i});B.forEach((b,i)=>{const e=i<S.length-1?S[i+1][0]:D;b.style.setProperty('--p',Math.max(0,Math.min(1,(x-S[i][0])/(e-S[i][0]))))});
  if(k!==cur){cur=k;const s=S[k];$('t').textContent=s[1];$('e').textContent=s[2];$('d').textContent=s[3];document.documentElement.style.setProperty('--c',s[4]);B.forEach((b,i)=>b.setAttribute('aria-current',i===k))}};
 ch.onclick=e=>{const b=e.target.closest('button');if(b){v.currentTime=S[b.dataset.i][0];v.play().catch(()=>{})}};
 const tick=()=>{at();if(!v.paused)requestAnimationFrame(tick)};v.onplay=tick;v.onseeked=v.ontimeupdate=at;at();
