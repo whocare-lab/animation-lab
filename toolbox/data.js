@@ -24,6 +24,7 @@ export const CATS=[
   {t:'AI 短片實驗室',one:'把一個點子變成 60 秒短片，過程和失敗都公開。',how:['複製首頁那一句話','貼給你的 AI，寫上想拍的故事','從三個方向裡選一個'],url:P+'ai-short-film-lab/',img:'shortfilm',vid:1,src:G+'ai-short-film-lab'},
  {t:'孩子的畫變影片',one:'一張孩子的畫，加上一個晚上，做出屬於你們的故事影片。',how:['挑一張孩子的畫','照八個步驟一起編故事','看範例《拾光》怎麼完成'],url:P+'stone_story_skill/',img:'story',vid:1,src:G+'stone_story_skill',post:'6b1a131ffd89780001862bb0'}]},
 {id:'trip',tab:'旅行',name:'旅行與生活',bg:'#0a0c0d',ink:'#eef4f5',hot:'#5fc0cf',line:'出門前、路上、回家後都用得到',tools:[
+ {t:'石頭哥考古題',one:'國中會考、高中學測、高職統測歷屆考題，打開就能練，還能自己出題。',how:['選一種考試，再選年度和科目','每答一題就看答案，答錯會收進錯題本','家長可以自己出題，用連結傳給孩子'],note:'試題來自官方公告；解析由 AI 整理，尚未經教師核定。',url:P+'stone-exams/',img:'exam',vid:1,src:G+'stone-exams'},
  {t:'旅行點檢表',one:'帶長輩出遊，把連結傳給家人，每個人在自己手機上勾。',how:['打開後逐項勾選','用「待準備」篩出還缺什麼','紀錄只留在自己的手機'],url:P+'travel-checklist/',img:'checklist',vid:1,src:''},
  {t:'歐元換台幣',one:'逛街時輸入歐元，馬上看到大約多少台幣。',how:['先設定你的換匯匯率','輸入標價','沒網路也能用'],url:P+'travel-checklist/euro-converter/',img:'euro',vid:1,src:''},
  {t:'藍牙尋物雷達',one:'跟著訊號走，把掉在沙發縫的手機或耳機找回來。',how:['Android 或電腦用 Chrome 打開','選擇要找的裝置','數字越大就越接近'],note:'iPhone 的 Safari 不支援，需改用 Bluefy 瀏覽器。',url:P+'ble-rssi-radar/',img:'radar',vid:1,src:G+'ble-rssi-radar'},
