@@ -15,6 +15,7 @@ export const CATS=[
  {t:'V8 引擎',one:'看八個活塞怎麼輪流上下，帶動一根曲軸。',how:['拖曳旋轉，雙指放大','按「切開缸體」看裡面','按「慢動作」看清楚順序'],url:'../../works/mechanical-v8/',img:'v8',vid:1,src:G+'mechanical-v8'}]},
 {id:'film',tab:'影片',name:'做影片',bg:'#0b0a10',ink:'#f0edf8',hot:'#a58bf0',line:'不開剪輯軟體，也能做出一支影片',tools:[
  {t:'石頭哥放映室',one:'我寫的三首歌，和一支小黑貓的故事短片，打開就能看。',how:['選一首歌或短片，按播放','喜歡的話，到方格子看我怎麼做','想要提示詞，在文章下方留言索取'],url:'../../works/cinema/',img:'cinema',vid:1,src:'',post:'6b2ba7b4fd89780001b72d6c'},
+ {t:'五個 GitHub AI 創作工具',one:'用開源工具探索動畫、短影音及 AI 創作工作流。',how:['觀看石頭哥的示範短片','依自己的需求選擇工具','先確認安裝方式、授權及成本'],url:'../../works/github-creative-tools/',img:'github-creative-tools',src:''},
  {t:'用程式碼拍動畫',one:'畫面、字幕、配音都由程式產生，附可以直接複製的提示詞。',how:['先看示範影片','照七個步驟複製提示詞','貼給你的 AI 開始做'],url:P+'code-to-video/',img:'code-to-video',vid:1,src:''},
  {t:'Gemini 專業形象照',one:'選服裝、構圖和光線，組合成英文肖像提示詞。',how:['以中文設定拍攝風格','複製英文提示詞','在 Gemini 附上自己的照片和提示詞'],url:P+'animation-lab/toolbox/portrait/',img:'portrait',vid:1,src:''},
  {t:'真人 Q 版公仔',one:'設計一款跟自己穿搭相同的公仔，讓真人和公仔在櫥窗前相遇。',how:['挑選場景和服裝','複製英文提示詞','在 Gemini 附上自己的照片和提示詞'],url:P+'animation-lab/toolbox/figurine/',img:'figurine',vid:1,src:''},
@@ -30,6 +31,7 @@ export const CATS=[
  {t:'一日遊手札',one:'貼照片、拖貼紙、寫幾句話，做成一本小手札。',how:['放上當天的照片','拖曳貼紙裝飾','匯出保存'],url:'../../works/day-journal/',img:'journal',vid:1,src:''},
  {t:'希臘風旅遊手冊',one:'放上景點照片，做出一本可以傳給團員的手冊。',how:['上傳照片','雙指縮放、調整位置','整本匯出成圖片'],url:'../../works/aegean-guide/',img:'aegean',vid:1,src:''}]},
 {id:'paper',tab:'論文',name:'論文與研究',bg:'#0e0b0a',ink:'#f7efea',hot:'#e08f74',line:'讀得懂、整得起來、寫得出來',tools:[
+ {t:'五個 GitHub 論文研究工具',one:'研究生與大學老師：用五個工具改善文獻蒐集、精讀與研究工作流。',how:['觀看石頭哥的直式教學短片','依研究需求選擇工具','核對工具的授權、來源及文獻證據'],url:'../../works/github-research-tools/',img:'github-research-tools',src:''},
  {t:'英文論文精讀',one:'一次讀一篇，每句引文都能對回原文。',how:['下載技能 ZIP，裝進 Claude', '上傳一篇英文論文 PDF', '輸入「精讀這篇」'],url:P+'close-reading/',img:'read',vid:1,src:G+'close-reading'},
  {t:'文獻綜整',one:'把多篇讀過的論文，整理成有論證脈絡的文獻探討。',how:['先用精讀技能讀完幾篇', '下載並安裝這個技能，交出精讀卡', '輸入「整合這些文獻」'],url:P+'overview-reading/',img:'synth',vid:1,src:G+'overview-reading'},
  {t:'論文寫作十步驟',one:'從逐字稿、田野筆記，走到一篇完整論文。',how:['選你現在進行到哪一步', '展開後複製提示詞', '填入自己的材料，逐項核對'],url:'',lock:'eqz5wpHqo/oBdDoS.aHpzNKWagR9XdcqymdA2ZV0jMOF6OaOkYlJQ9kukvZvOu7OGUk94yw32VHjp7Al2cUp1M8fcuAshG8/4tUjaEIA=',img:'steps',vid:1,src:''},
