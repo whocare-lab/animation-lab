@@ -7,7 +7,7 @@ export const CATS=[
  {t:'寶寶命名',one:'筆畫、五格先算好，再用七個問題替孩子把關。',how:['填姓氏和想到的名字','核對筆畫與五格','逐項回答七個問題'],note:'姓名只在你的手機計算，不上傳。',url:'../../works/wuxing-mirror/#name',img:'naming',vid:1,src:'',home:1},
  {t:'八字五行',one:'輸入生辰，看五行在水中停成你的比例。',how:['選出生日期與時間','看五種顏色慢慢停下來','點開「怎麼算出來的」核對'],note:'生日只在你的手機計算，不上傳。',url:'../../works/wuxing-mirror/',img:'wuxing',vid:1,src:'',home:1}]},
 {id:'play',tab:'娛樂',name:'娛樂',bg:'#0d0b09',ink:'#f6efe4',hot:'#e0a24a',line:'拆解結構、觀察機械，搭電車看夕陽',tools:[
- {t:'先進封裝 3D 動畫',one:'一顆晶片，其實是一棟樓。38 秒看它一層一層疊起來。',how:['打開就會自動播放','點段落名稱，直接跳到那一層','看完再到「拆給你看」親手拆一次'],note:'結構示意，尺寸與層數經簡化。影片沒有聲音。',url:'../../works/packaging/',img:'packaging',vid:1,src:''},
+ {t:'先進封裝 3D 動畫',one:'一顆晶片，其實是一棟樓。38 秒看它一層一層疊起來。',how:['打開就會自動播放','點段落名稱，直接跳到那一層','看完再到「拆給你看」親手拆一次'],note:'結構示意，尺寸與層數經簡化。配樂預設靜音，可按喇叭打開。',url:'../../works/packaging/',img:'packaging',vid:1,src:''},
  {t:'拆給你看',one:'任何東西，都能一層一層拆成 3D 給人看，還能存成影片。',how:['選珍珠奶茶、漢堡、手機或晶片','拉動滑桿拆開，或按「從頭組裝」','到「自己做」換成你想拆的東西'],url:'../../works/take-apart/',img:'take-apart',vid:1,src:G+'animation-lab/tree/main/works/take-apart'},
  {t:'江之電・夕陽海岸線',one:'坐上小電車，沿著湘南海岸看夕陽。',how:['打開後先看它自己開','點一下畫面換鏡頭','右下角可以打開聲音'],url:P+'enoden-sunset-coast/',img:'enoden',vid:1,src:G+'enoden-sunset-coast',post:'6b0ec0fbfd89780001829420'},
  {t:'開車遊淡水',one:'夕陽下沿著河岸開車，經過漁人碼頭與情人橋，再開上淡江大橋。',how:['直拿、橫放都能看','看路邊的指標認景點','想看做法就點原始碼'],url:P+'tamsui-drive/',img:'tamsui',vid:1,src:G+'tamsui-drive'},
@@ -15,7 +15,6 @@ export const CATS=[
  {t:'V8 引擎',one:'看八個活塞怎麼輪流上下，帶動一根曲軸。',how:['拖曳旋轉，雙指放大','按「切開缸體」看裡面','按「慢動作」看清楚順序'],url:'../../works/mechanical-v8/',img:'v8',vid:1,src:G+'mechanical-v8'}]},
 {id:'film',tab:'影片',name:'做影片',bg:'#0b0a10',ink:'#f0edf8',hot:'#a58bf0',line:'不開剪輯軟體，也能做出一支影片',tools:[
  {t:'石頭哥放映室',one:'我寫的三首歌，和一支小黑貓的故事短片，打開就能看。',how:['選一首歌或短片，按播放','喜歡的話，到方格子看我怎麼做','想要提示詞，在文章下方留言索取'],url:'../../works/cinema/',img:'cinema',vid:1,src:'',post:'6b2ba7b4fd89780001b72d6c'},
- {t:'五個 GitHub AI 創作工具',one:'用開源工具探索動畫、短影音及 AI 創作工作流。',how:['觀看石頭哥的示範短片','依自己的需求選擇工具','先確認安裝方式、授權及成本'],url:'../../works/github-creative-tools/',img:'github-creative-tools',src:''},
  {t:'用程式碼拍動畫',one:'畫面、字幕、配音都由程式產生，附可以直接複製的提示詞。',how:['先看示範影片','照七個步驟複製提示詞','貼給你的 AI 開始做'],url:P+'code-to-video/',img:'code-to-video',vid:1,src:''},
  {t:'Gemini 專業形象照',one:'選服裝、構圖和光線，組合成英文肖像提示詞。',how:['以中文設定拍攝風格','複製英文提示詞','在 Gemini 附上自己的照片和提示詞'],url:P+'animation-lab/toolbox/portrait/',img:'portrait',vid:1,src:''},
  {t:'真人 Q 版公仔',one:'設計一款跟自己穿搭相同的公仔，讓真人和公仔在櫥窗前相遇。',how:['挑選場景和服裝','複製英文提示詞','在 Gemini 附上自己的照片和提示詞'],url:P+'animation-lab/toolbox/figurine/',img:'figurine',vid:1,src:''},
@@ -31,7 +30,6 @@ export const CATS=[
  {t:'一日遊手札',one:'貼照片、拖貼紙、寫幾句話，做成一本小手札。',how:['放上當天的照片','拖曳貼紙裝飾','匯出保存'],url:'../../works/day-journal/',img:'journal',vid:1,src:''},
  {t:'希臘風旅遊手冊',one:'放上景點照片，做出一本可以傳給團員的手冊。',how:['上傳照片','雙指縮放、調整位置','整本匯出成圖片'],url:'../../works/aegean-guide/',img:'aegean',vid:1,src:''}]},
 {id:'paper',tab:'論文',name:'論文與研究',bg:'#0e0b0a',ink:'#f7efea',hot:'#e08f74',line:'讀得懂、整得起來、寫得出來',tools:[
- {t:'五個 GitHub 論文研究工具',one:'研究生與大學老師：用五個工具改善文獻蒐集、精讀與研究工作流。',how:['觀看石頭哥的直式教學短片','依研究需求選擇工具','核對工具的授權、來源及文獻證據'],url:'../../works/github-research-tools/',img:'github-research-tools',src:''},
  {t:'英文論文精讀',one:'一次讀一篇，每句引文都能對回原文。',how:['下載技能 ZIP，裝進 Claude', '上傳一篇英文論文 PDF', '輸入「精讀這篇」'],url:P+'close-reading/',img:'read',vid:1,src:G+'close-reading'},
  {t:'文獻綜整',one:'把多篇讀過的論文，整理成有論證脈絡的文獻探討。',how:['先用精讀技能讀完幾篇', '下載並安裝這個技能，交出精讀卡', '輸入「整合這些文獻」'],url:P+'overview-reading/',img:'synth',vid:1,src:G+'overview-reading'},
  {t:'論文寫作十步驟',one:'從逐字稿、田野筆記，走到一篇完整論文。',how:['選你現在進行到哪一步', '展開後複製提示詞', '填入自己的材料，逐項核對'],url:'',lock:'eqz5wpHqo/oBdDoS.aHpzNKWagR9XdcqymdA2ZV0jMOF6OaOkYlJQ9kukvZvOu7OGUk94yw32VHjp7Al2cUp1M8fcuAshG8/4tUjaEIA=',img:'steps',vid:1,src:''},
@@ -43,7 +41,7 @@ export const CATS=[
  {t:'來料品質迴歸分析',one:'把品質異常交給 AI 拆解，提示詞複製就能用。',how:['首頁直接複製提示詞', '附上 100 批練習數據（CSV）', '對照模型摘要檢查結果'],url:P+'quality-regression-index.html/',img:'regression',vid:1,src:G+'quality-regression-index.html'},
  {t:'台積電財務圖解',one:'營收怎麼一路變成淨利，一張圖看懂。',how:['選年度','切換獲利、現金、資產三種圖','可下載圖檔與數據'],note:'資料為 2023 到 2025 年，不是投資建議。',url:P+'tsmc-finance/',img:'tsmc',vid:1,src:G+'tsmc-finance'},
  {t:'Claude Duet 進階用法',one:'12 個技巧模組，每條功能說明都附來源。',how:['搜尋你想交辦的事，例如「會議」', '展開模組看範例', '複製示範提示詞'],note:'個人整理，不是 Anthropic 官方文件。',url:P+'claude-duet-advanced-framework/',img:'duet',vid:1,src:G+'claude-duet-advanced-framework'},
- {t:'04｜Pro 100 美元 API 額度教學',one:'符合資格的 Pro 100 訂戶，如何領取每月 API 額度並應用於研究與創作。',how:['先確認 ChatGPT 帳務頁面的資格與點數福利','依影片操作建立專屬 API Key','查看 API 平台用量與到期規則'],note:'限符合資格的訂戶；Plus、Go 不包含此每月贈送額度。',url:'../../works/api-pro100/',img:'api-pro100',src:''},
+ {t:'ChatGPT Pro 的 100 美元 API 額度',one:'符合資格的 Pro 100 訂戶，怎麼領每月 API 額度，又能拿來做什麼。',how:['先確認 ChatGPT 帳務頁面的資格與點數福利','依影片操作建立專屬 API Key','查看 API 平台用量與到期規則'],note:'限符合資格的訂戶；Plus、Go 不包含此每月贈送額度。',url:'../../works/api-pro100/',img:'api-pro100',src:''},
  {t:'AI 雷達',one:'每週自動整理 GitHub 上實用的 AI 專案。',how:['看五個分類','從長青熱門開始挑','每週一更新'],url:P+'ai-radar/',img:'airadar',vid:1,src:G+'ai-radar'}]}];
 export const COUNT=CATS.reduce((n,c)=>n+c.tools.length,0);
 

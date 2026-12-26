@@ -87,6 +87,7 @@ function openFragment(){
 }
 window.addEventListener('hashchange',()=>{stop();if(!openFragment())show(own||CATS[0].id)})
 const nav=performance.getEntriesByType('navigation')[0]?.type;let k='';try{k=sessionStorage.getItem('box')||''}catch{}
+if(!own&&nav==='reload'&&CATS.some(c=>c.id===location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search);// 重新整理也重新隨機；指到單一工具的連結保留
 if(openFragment()){}else if(own)show(own);else if(nav!=='reload'&&k)show(k);
 else{// 隨機，但不和上次打開時相同
  try{sessionStorage.removeItem('box')}catch{}let l='';try{l=localStorage.getItem('box-last')||''}catch{}const c=CATS.filter(x=>x.id!==l),x=c[Math.random()*c.length|0].id;try{localStorage.setItem('box-last',x)}catch{}show(x);if(!still&&!navigator.connection?.saveData)start()}
