@@ -51,7 +51,7 @@ for slug,(title,full,file,description) in topics.items():
 <div class="links"><a href="https://grok.com/imagine" target="_blank" rel="noopener noreferrer">開啟 Grok Imagine ↗</a>
 <a download="{file}" id="download" href="https://github.com/whocare-lab/animation-lab/blob/main/toolbox/prompts/{file}">下載完整 Markdown</a></div>
 </article></main>
-<footer><a href="https://vocus.cc/user/@iiStone">作者：石頭哥｜方格子</a></footer>
+<footer><a href="https://vocus.cc/user/@iiStone">創作者：石頭哥/元智DBA博士生</a></footer>
 <div id="status" role="status"></div>
 <script type="application/json" id="original">{json.dumps(source,ensure_ascii=False).replace('<',chr(92)+'u003c')}</script>
 </body></html>

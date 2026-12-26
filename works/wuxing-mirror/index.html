@@ -21,7 +21,7 @@ table{border-collapse:collapse;width:100%;margin:1.2rem 0}td,th{padding:.55rem .
 <form id="f2" novalidate><label>姓氏<input id="s" maxlength="2" autocomplete="off" placeholder="王"></label><label>名字<input id="g" maxlength="2" autocomplete="off" placeholder="小明"></label><p class="f mut">姓名只在這台裝置計算，不儲存，也不上傳。</p><p class="f er" id="e2" role="alert" hidden></p><button class="pri">核對名字</button></form>
 <div class="out" id="o2" hidden tabindex="-1"><h2 id="nm"></h2><div id="tb"></div><p class="mut">各派算法不同，這裡列出康熙筆畫與五格，方便你核對，不判斷吉凶。</p><h3 style="margin-top:2.2rem">決定以前，先問自己</h3><ul class="ck" id="ck"></ul><button id="cp">複製給我的 AI</button><p class="mut" id="cm" role="status"></p></div></section>
 </div><div id="pool"><canvas role="img" aria-label="黑色水盤，五種顏色依五行比例旋開"></canvas></div></main>
-<footer class="w"><p>傳統文化與娛樂體驗，不作為醫療、投資、法律或人生重大決定的依據。</p><p>曆法計算：lunar-javascript（MIT）。筆畫資料：Unicode Unihan。</p><p>作者：<a href="https://vocus.cc/user/@iiStone">石頭哥｜方格子</a></p></footer>
+<footer class="w"><p>傳統文化與娛樂體驗，不作為醫療、投資、法律或人生重大決定的依據。</p><p>曆法計算：lunar-javascript（MIT）。筆畫資料：Unicode Unihan。</p><p><a href="https://vocus.cc/user/@iiStone">創作者：石頭哥/元智DBA博士生</a></p></footer>
 <script src="vendor/lunar.js"></script><script type="module">
 import{createCore}from'./core-browser.mjs';const core=createCore(window),$=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const EL=['木','火','土','金','水'],CO=['#6fa77a','#e2663a','#c99a54','#d9dde0','#5b9fc9'],ME=['生長與伸展','溫度與光','承載與穩定','收斂與條理','流動與變通'];

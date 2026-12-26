@@ -17,7 +17,7 @@ details{margin-top:2rem;color:var(--mut)}summary{cursor:pointer;color:var(--ink)
 <form id="f" novalidate><label>數字<input id="n" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="例如 27"></label><div id="er" role="alert" hidden></div><button class="pri" id="go">開始卜卦</button></form></div>
 <section id="res" hidden tabindex="-1" aria-label="卜卦結果"><div class="tg" role="tablist"><button role="tab" id="g0" aria-controls="one"><b>本卦</b>現在的樣子</button><button role="tab" id="g1" aria-controls="one"><b>之卦</b>未來三到六個月</button></div><div id="one" role="tabpanel" aria-live="polite"></div><p class="ask" id="ask"></p><div class="row"><button class="pri" id="sv">存成圖片</button><button id="ag">再問一次</button></div>
 <details><summary>怎麼算出來的</summary><p id="how"></p></details></section></div></div></section>
-<footer class="w"><p>傳統文化與自我提問的工具，不作為醫療、投資、法律或人生重大決定的依據。</p><p>白話詩句與算法：石頭哥，學習自王思迅老師《易經白話講座》（如果出版）。卦辭：《周易》原典。</p><p>作者：<a href="https://vocus.cc/user/@iiStone">石頭哥｜方格子</a></p></footer>
+<footer class="w"><p>傳統文化與自我提問的工具，不作為醫療、投資、法律或人生重大決定的依據。</p><p>白話詩句與算法：石頭哥，學習自王思迅老師《易經白話講座》（如果出版）。卦辭：《周易》原典。</p><p><a href="https://vocus.cc/user/@iiStone">創作者：石頭哥/元智DBA博士生</a></p></footer>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script type="module">
 import{cast,GUA}from'./data.js';import{jing,PX}from'./jing.js';
@@ -89,7 +89,7 @@ $('ag').onclick=()=>{V&&V.go(null);cv.classList.remove('on');dispatchEvent(new E
 $('sv').onclick=async()=>{await document.fonts.ready;const c=document.createElement('canvas'),x=c.getContext('2d');c.width=1080;c.height=1350;x.fillStyle='#0c0a09';x.fillRect(0,0,1080,1350);const S='"Noto Serif TC","Songti TC",serif',t=(s,X,Y,z,k,w=700,f=S)=>{x.font=`${w} ${z}px ${f}`;x.fillStyle=k;x.fillText(s,X,Y)};
  const g=$('g1').getAttribute('aria-selected')==='true'?Q.next:Q.main,i1=g===Q.next;if(V){const v=V.snap(),W=v.width,Hh=v.height,wd=innerWidth>759,sw=wd?Math.min(W*.56,Hh*1.25):W,sx=wd?Math.min(W-sw,W*.735-sw/2):0,sh=Math.min(Hh,sw*.8),sy=(Hh-sh)*.45;x.drawImage(v,sx,sy,sw,sh,0,120,1080,1080*sh/sw);const f=x.createLinearGradient(0,700,0,930);f.addColorStop(0,'#0c0a0900');f.addColorStop(1,'#0c0a09');x.fillStyle=f;x.fillRect(0,700,1080,650)}
  t('易經卜卦',80,120,48,'#f5ead6',900);t(`我寫下 ${Q.n}`,300,118,34,'#c6b9a3');t(i1?'之卦　未來三到六個月':'本卦　現在的樣子',80,905,32,'#c6b9a3');t(g.full,80,1000,84,'#f5ead6',900);t(g.xiang,80,1060,36,'#e0b872');verse(g).forEach((s,i)=>t(s,i%2?570:80,1140+(i>>1)*62,44,'#f5ead6'));
- t('石頭哥｜方格子　傳統文化體驗，僅供自我提問',80,1285,28,'#c6b9a3',400,'"Noto Sans TC",sans-serif');
+ t('創作者：石頭哥/元智DBA博士生　傳統文化體驗，僅供自我提問',80,1285,28,'#c6b9a3',400,'"Noto Sans TC",sans-serif');
  c.toBlob(async b=>{const f=new File([b],'易經卜卦.png',{type:'image/png'});if(/iphone|ipad|android/i.test(navigator.userAgent)&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)})};
 window.__app={cast,GUA,show,see:i=>see(i),V:()=>V};
 </script></body></html>
