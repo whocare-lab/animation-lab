@@ -5,7 +5,7 @@ export const CATS=[
  {t:'廟宇求籤',one:'點香、搖籤筒，抽一支籤，看詩裡怎麼說。',how:['先靜下心，想一件事','搖動籤筒，等一支籤落下','讀籤詩，想想自己的處境'],url:'https://temple-oracle-app.vercel.app/',img:'oracle',vid:1,src:'',home:1},
  {t:'易經卜卦',one:'寫下一個數字，看卦象升起成一座山水。',how:['心裡只想一件事','寫下第一個浮現的數字','看現在的景象，再切換看之後的變化'],url:'../../works/iching/',img:'iching',vid:1,src:'',home:1},
  {t:'寶寶命名',one:'筆畫、五格先算好，再用七個問題替孩子把關。',how:['填姓氏和想到的名字','核對筆畫與五格','逐項回答七個問題'],note:'姓名只在你的手機計算，不上傳。',url:'../../works/wuxing-mirror/#name',img:'naming',vid:1,src:'',home:1},
- {t:'八字五行',one:'輸入生辰，看五行在水中停成你的比例。',how:['選出生日期與時間','看五種顏色慢慢停下來','點開「怎麼算出來的」核對'],note:'生日只在你的手機計算，不上傳。',url:'../../works/wuxing-mirror/',img:'wuxing',vid:1,src:'',home:1}]},
+ {t:'八字五行',one:'輸入生辰，排出四柱八個字，看五行各占多少。',how:['選出生日期與時間','看五種顏色慢慢停下來','點開「怎麼算出來的」核對'],note:'生日只在你的手機計算，不上傳。',url:'../../works/wuxing-mirror/',img:'wuxing',vid:1,src:'',home:1}]},
 {id:'play',tab:'娛樂',name:'娛樂',bg:'#0d0b09',ink:'#f6efe4',hot:'#e0a24a',line:'拆解結構、觀察機械，搭電車看夕陽',tools:[
  {t:'先進封裝 3D 動畫',one:'一顆晶片，其實是一棟樓。看它疊起來、通上電，再合成一顆 IC。',how:['打開就會自動播放','點段落名稱，直接跳到那一層','看完再到「拆給你看」親手拆一次'],note:'結構與流動皆為示意，經誇張處理。配樂預設靜音，可按喇叭打開。',url:'../../works/packaging/',img:'packaging',vid:1,src:''},
  {t:'拆給你看',one:'任何東西，都能一層一層拆成 3D 給人看，還能存成影片。',how:['選珍珠奶茶、漢堡、手機或晶片','拉動滑桿拆開，或按「從頭組裝」','到「自己做」換成你想拆的東西'],url:'../../works/take-apart/',img:'take-apart',vid:1,src:G+'animation-lab/tree/main/works/take-apart'},
