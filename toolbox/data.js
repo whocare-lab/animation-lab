@@ -15,7 +15,7 @@ export const CATS=[
  {t:'機械蜻蜓',one:'會拍翅膀的機械昆蟲，可以整隻展開來看。',how:['拖曳旋轉，雙指放大','按「打開胸腔」看傳動','按「展開零件」看結構'],url:'../../works/mechanical-dragonfly/',img:'dragonfly',vid:1,src:G+'mechanical-dragonfly'},
  {t:'V8 引擎',one:'看八個活塞怎麼輪流上下，帶動一根曲軸。',how:['拖曳旋轉，雙指放大','按「切開缸體」看裡面','按「慢動作」看清楚順序'],url:'../../works/mechanical-v8/',img:'v8',vid:1,src:G+'mechanical-v8'}]},
 {id:'film',tab:'影片',name:'做影片',bg:'#0b0a10',ink:'#f0edf8',hot:'#a58bf0',line:'不開剪輯軟體，也能做出一支影片',tools:[
- {t:'石頭哥放映室',one:'我寫的四首歌，和兩支動畫短片，打開就能看。',how:['選一首歌或短片，按播放','喜歡的話，到方格子看我怎麼做','想要提示詞，在文章下方留言索取'],url:'../../works/cinema/',img:'cinema',vid:1,src:'',post:'6b2ba7b4fd89780001b72d6c'},
+ {t:'石頭哥放映室',one:'我寫的四首歌，和三支短片，打開就能看。',how:['選一首歌或短片，按播放','喜歡的話，到方格子看我怎麼做','想要提示詞，在文章下方留言索取'],url:'../../works/cinema/',img:'cinema',vid:1,src:'',post:'6b2ba7b4fd89780001b72d6c'},
  {t:'用程式碼拍動畫',one:'畫面、字幕、配音都由程式產生，附可以直接複製的提示詞。',how:['先看示範影片','照七個步驟複製提示詞','貼給你的 AI 開始做'],url:P+'code-to-video/',img:'code-to-video',vid:1,src:''},
  {t:'Gemini 專業形象照',one:'選服裝、構圖和光線，組合成英文肖像提示詞。',how:['以中文設定拍攝風格','複製英文提示詞','在 Gemini 附上自己的照片和提示詞'],url:P+'animation-lab/toolbox/portrait/',img:'portrait',vid:1,src:''},
  {t:'真人 Q 版公仔',one:'設計一款跟自己穿搭相同的公仔，讓真人和公仔在櫥窗前相遇。',how:['挑選場景和服裝','複製英文提示詞','在 Gemini 附上自己的照片和提示詞'],url:P+'animation-lab/toolbox/figurine/',img:'figurine',vid:1,src:''},
