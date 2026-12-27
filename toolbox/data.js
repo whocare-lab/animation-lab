@@ -15,13 +15,13 @@ export const CATS=[
  {t:'開車遊淡水',one:'夕陽下沿著河岸開車，經過漁人碼頭與情人橋，再開上淡江大橋。',how:['直拿、橫放都能看','看路邊的指標認景點','想看做法就點原始碼'],url:P+'tamsui-drive/',img:'tamsui',vid:1,src:G+'tamsui-drive'},
  {t:'V8 引擎',one:'看八個活塞怎麼輪流上下，帶動一根曲軸。',how:['拖曳旋轉，雙指放大','按「切開缸體」看裡面','按「慢動作」看清楚順序'],url:'../../works/mechanical-v8/',img:'v8',vid:1,src:G+'mechanical-v8'}]},
 {id:'film',tab:'影片',name:'做影片',bg:'#0b0a10',ink:'#f0edf8',hot:'#a58bf0',line:'不開剪輯軟體，也能做出一支影片',tools:[
+ {t:'漫畫吉他演奏',one:'真人站在黑白漫畫分格前彈吉他，畫面自己動起來。',how:['選一個案例，或填自己的模板','第 1 段做圖片','上傳圖片，貼第 2 段變影片'],url:P+'animation-lab/toolbox/prompts/guitar/',img:'guitar',vid:1,src:''},
  {t:'城市立體模型',one:'選一座城市，複製兩段提示詞，做出會動的微縮城市。',how:['選城市，或填自己的城市','第 1 段貼到生圖工具做圖片','第 2 段加上圖片，變成影片'],url:P+'animation-lab/toolbox/city/',img:'city',vid:1,src:''},
  {t:'日系手寫穿搭',one:'人物照加上日文手寫評語和箭頭，再讓她輕輕換個姿勢。',how:['選一個案例，或填自己的模板','第 1 段做圖片','上傳圖片，貼第 2 段變影片'],url:P+'animation-lab/toolbox/prompts/fashion/',img:'fashion',vid:1,src:''},
  {t:'石頭哥放映室',one:'我寫的四首歌，和三支短片，打開就能看。',how:['選一首歌或短片，按播放','喜歡的話，到方格子看我怎麼做','想要提示詞，在文章下方留言索取'],url:'../../works/cinema/',img:'cinema',vid:1,src:'',post:'6b2ba7b4fd89780001b72d6c'},
  {t:'用程式碼拍動畫',one:'畫面、字幕、配音都由程式產生，附可以直接複製的提示詞。',how:['先看示範影片','照七個步驟複製提示詞','貼給你的 AI 開始做'],url:P+'code-to-video/',img:'code-to-video',vid:1,src:''},
  {t:'Gemini 專業形象照',one:'選服裝、構圖和光線，組合成英文肖像提示詞。',how:['以中文設定拍攝風格','複製英文提示詞','在 Gemini 附上自己的照片和提示詞'],url:P+'animation-lab/toolbox/portrait/',img:'portrait',vid:1,src:''},
  {t:'真人 Q 版公仔',one:'設計一款跟自己穿搭相同的公仔，讓真人和公仔在櫥窗前相遇。',how:['挑選場景和服裝','複製英文提示詞','在 Gemini 附上自己的照片和提示詞'],url:P+'animation-lab/toolbox/figurine/',img:'figurine',vid:1,src:''},
- {t:'漫畫吉他演奏',one:'真人站在黑白漫畫分格前彈吉他，畫面自己動起來。',how:['選一個案例，或填自己的模板','第 1 段做圖片','上傳圖片，貼第 2 段變影片'],url:P+'animation-lab/toolbox/prompts/guitar/',img:'guitar',vid:1,src:''},
  {t:'AI 短片實驗室',one:'把一個點子變成 60 秒短片，過程和失敗都公開。',how:['複製首頁那一句話','貼給你的 AI，寫上想拍的故事','從三個方向裡選一個'],url:P+'ai-short-film-lab/',img:'shortfilm',vid:1,src:G+'ai-short-film-lab'},
  {t:'孩子的畫變影片',one:'一張孩子的畫，加上一個晚上，做出屬於你們的故事影片。',how:['挑一張孩子的畫','照八個步驟一起編故事','看範例《拾光》怎麼完成'],url:P+'stone_story_skill/',img:'story',vid:1,src:G+'stone_story_skill',post:'6b1a131ffd89780001862bb0'}]},
 {id:'trip',tab:'旅行',name:'旅行與生活',bg:'#0a0c0d',ink:'#eef4f5',hot:'#5fc0cf',line:'出門前、路上、回家後都用得到',tools:[
