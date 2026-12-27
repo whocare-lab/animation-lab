@@ -1,8 +1,7 @@
 // 櫻前線：小學生沿著花期在日本旅行。五區＝五種櫻花＋五個地方，春天、白天。
 // 每樣東西都是印好再剪下來的厚紙；這個檔案只管畫稿、位置與配色。
-import {V,lerp,clamp,smooth,ramp,rng,blob,curve} from '../paper.js';
+import {lerp,clamp,rng,blob} from '../paper.js';
 import {cloud} from '../print.js';
-import {Euler,Quaternion} from '../three.min.js';
 import T from './sakura-type.js';
 
 const INK={cream:'#f4e8d0',pink:'#eba8ad',rose:'#b5414c',moss:'#83904a',pine:'#2f5646',indigo:'#2c4468',gold:'#dd9c3c'};
@@ -140,90 +139,9 @@ function arts(S){
   A('stamp',[-.62,-.25,.62,.25],p=>{p.line(bg(p,-.56,-.19,.56,.19),'rose',.035);p.line(bg(p,-.51,-.14,.51,.14),'rose',.012);p.text(T,'未開拓',0,-.09,.24,'rose',.16)},{m:.004,th:.004});
 }
 
-const D=(z0,z1,h)=>({z0,z1,h});
-const R=[{x:-4.0,z:2.3,rx:3.0,rz:2.75,sheet:[4.4,3.4,0],drape:D(2.45,.3,2.3),tape:INK.gold},{x:3.9,z:2.3,rx:3.0,rz:2.75,sheet:[4.4,3.4,0],drape:D(3.6,1.2,2.3),tape:INK.gold},
- {x:4.35,z:-2.7,rx:3.0,rz:2.9,sheet:[4.1,3.2,0],drape:D(-1.55,-3.9,2.05),tape:INK.gold},{x:-4.35,z:-2.7,rx:3.0,rz:2.9,sheet:[4.1,3.2,0],drape:D(-1.55,-3.9,2.05),tape:INK.gold},{x:0,z:-.3,rx:3.0,rz:3.7,sheet:[3.8,3.4,0],drape:D(1.4,-1.6,2.4),tape:INK.gold}];
-
-function tools(k){const{put}=k,PL=(x,z)=>k.i===4&&(x/2.05)**2+((z+.15)/1.15)**2<1?.15:k.page(x);
-  const t={pair(n,x,z,o={}){put('g-'+n,{x,y:(o.y??PL(x,z))-.005,z:z-.03,...o,b:-9,s:(o.s||1)*(k.upright&&/sign/.test(n)?1.36:1),end:[o.b,o.b+.35]});return t.stand(n,x,z,o)},
-    stand(n,x,z,o={}){const y=(o.y??PL(x,z))-.005;put(n,{x,y,z,w:.7,...o,s:(o.s||1)*(k.upright&&/sign/.test(n)?1.36:1)});if(o.tab)put('tab'+o.tab,{x,y:y+.012,z:z+.075,flat:true,b:o.b,w:.5});return t},
-    /** 一棵樹：每片前後錯開，共用同一條翻起的摺線 */
-    tree(x,z,trunk,parts,at,sc=1,g=''){const y=PL(x,z)-.005,pop=g?{pivot:[x,y,z-.04],b:-9,end:[at[0]+.05,at[0]+.35]}:{pivot:[x,y,z],b:at[0],w:at[1]-at[0]};put(g+'t-'+trunk,{x,y,z,s:sc,tilt:-.05,...pop});put(trunk==='mini'?'tabS':trunk==='old'?'tabL':'tabM',{x,y:y+.012,z:z+.08,flat:true,b:g?-9:at[1]-.5});if(!g)t.tree(x,z,trunk,parts.filter(p=>!p[4]&&!/strip/.test(p[0])),at,sc,'g-');
-      for(const[n,dx,dy,dz,o={}]of parts){put(g+n,{x:x+dx*sc,y:y+dy*sc,z:z+dz,s:sc,tilt:-.05,...pop,...o});const c=CLOUDS[n];if(g||!c||c[0]<1.4)continue;const q=cloud(c[0],c[1],c[2]),r=rng(c[2]+5);q.C.forEach(([a,b,e])=>{if(r()<.72||b<c[1]*.3)return;const A=Math.atan2(b-c[1]*.42,a)+r.in(-.3,.3);put('bloom'+(c[3]==='pink'?1:0),{x:x+(dx+a+Math.cos(A)*e*.78)*sc,y:y+(dy+b+Math.sin(A)*e*.78)*sc,z:z+dz+.13,s:r.in(.85,1.2)*Math.sqrt(sc),tilt:r.in(-.5,.15),ry:r.in(-.45,.45),rz:r()*6,...pop,...o})})}return t}};return t}
-const mini=(t,x,z,c,at,s=1,g='')=>t.tree(x,z,'mini',[[c,0,.6,.09]],at,s,g);
-
-R[0].build=k=>{const t=tools(k),s=k.s;
-  t.pair('city',-4.55,.72,{b:2.6,tab:'L'}).pair('tower',-5.55,1.02,{b:3,w:1.6,tab:'M',s:.98});
-  t.tree(-3.75,1.7,'somei',[['someiBack',0,1.42,-.2],['someiL',-.68,1.28,-.09],['someiR',.72,1.42,.12],['someiTop',0,2.05,.24,{b:6,w:1.6}]],s.rise,1.08);
-  mini(t,-2.2,1.55,'miniB',[6,7],1.05);mini(t,-4.85,2.3,'miniA',[8,9],.95);
-  t.pair('bench',-3.0,2.45,{b:7,tab:'M',ry:-.12});
-  for(const[a,x,z,b,f]of[['phlox0',-5.2,3.35,2],['phlox1',-4.45,3.55,3,1],['daisy0',-3.4,3.2,4],['daisy1',-2.35,2.95,6],['daisy0',-5.75,2.7,7],['stoneA',-5.95,3.35,5],['bun',-4.55,1.95,4],['bun',-2.75,1.75,5],['grass0',-3.9,2.5,3],['grass0',-4.4,3.0,5]])t.stand(a,x,z,{b,flip:f,tab:'S'});
-  k.put('stamp',{x:-3.0,y:.9,z:2.52,tilt:-.1,rz:.06,end:[0,.6]});
-  t.pair('sign0',-5.45,3.75,{b:4.25,tab:'S'})};
-R[1].build=k=>{const t=tools(k),s=k.s;t.pair('pagoda',5.55,.95,{b:12,tab:'L',s:1.0}).stand('pineTree',4.7,.85,{b:11.8,tab:'S',s:.9}).stand('pineTree',6.25,1.5,{b:12.5,tab:'S',s:.75});
-  const P=[['weepBack',0,1.62,-.2],['weepFront',-.05,1.82,.16]];for(let i=0;i<11;i++){const u=i/10*2-1;P.push(['strip'+[1,2,4,3,0][i%5],u*1.14,1.98-.24*u*u,i%2?-.1:-.28])}for(let i=0;i<7;i++){const u=i/6*2-1;if(Math.abs(u)<.2)continue;P.push(['strip'+[2,3,2,0,3][i%5],u*.98,2.04-.16*u*u,.26+(i%2)*.09,{b:s.rise[0]+(i%3)*.7,w:1}])}
-  for(let i=0;i<9;i++){const u=i/8*2-1;k.put('g-strip1',{x:3.6+u*1.12,y:k.page(3.6)+2.0-.2*u*u,z:1.85+(i%2?.12:-.15),s:1.02*(.75+.25*((i*.618)%1)),pivot:[3.6,k.page(3.6),1.81],end:[s.rise[0]+.05,s.rise[0]+.35]})}
-  t.tree(3.6,1.85,'weep',P,s.rise,1.02);mini(t,5.0,2.5,'miniC',[14,15],.95);
-  t.pair('bridge',3.75,3.48,{b:13,s:1.12}).pair('bridge',3.75,3.86,{b:13,s:1.12});
-  for(const[a,x,z,b,f]of[['forget0',2.35,2.4,12.5],['forget1',4.75,2.35,13],['forget0',5.75,3.0,13.4,1],['stoneA',5.1,3.0,12.5],['stoneB',2.6,3.3,12.6],['stoneB',4.95,3.95,12.6],['bun',2.95,1.6,12.8],['grass0',4.6,1.75,12.8],['grass0',2.75,2.55,13]])t.stand(a,x,z,{b,flip:f,tab:'S'});
-  k.put('stamp',{x:2.75,y:.42,z:2.85,tilt:-.1,rz:-.05,end:[10,10.6]});
-  t.pair('sign1',5.5,3.8,{b:12.25,tab:'S'})};
-R[2].build=k=>{const t=tools(k),s=k.s,x0=4.35;k.put('stamp',{x:3.6,y:.74,z:-1.38,tilt:-.1,rz:.06,end:[20,20.8]});
-  t.pair('hakodate',4.55,-3.2,{b:24,w:1.6,tab:'L',s:1.12});k.put('fort',{x:4.6,y:k.page(4.5)+.005,z:-1.45,flat:true,b:22,w:1.6,s:.8});
-  const fw=(n,x,y,g,b,z=-3.35)=>{const base=[x,k.page(x),z];if(g)k.put('stick',{x,y:base[1],z,sy:y,tilt:0,base});else k.put('stick',{x,y:base[1],z,sy:y,tilt:0,base,b,w:1});if(g)k.put('g-firework',{x,y,z:z+.03,s:g,base,end:[b,b+.35]});k.put(n,{x,y,z:z+.06,s:(g||.95)*1.02,base,b,w:1})};
-  fw('firework',3.35,2.5,.95,32);fw('fwB',5.05,2.75,1.1,38);fw('fwB',4.15,3.45,0,43);fw('firework',5.95,2.05,0,52);fw('firework',2.6,3.3,0,82);
-  t.tree(3.35,-2.0,'somei',[['yamaBack',0,1.42,-.2],['yamaL',-.6,1.28,-.09],['yamaR',.66,1.4,.1],['yamaTop',0,2.0,.2,{b:35,w:4}]],s.rise,.84);mini(t,5.85,-2.05,'miniD',[36,38],1.0);
-  t.stand('tram',4.3,-2.3,{b:27,w:1,tab:'M',s:1.0});
-  for(const[a,x,z,b,f]of[['fern0',2.55,-1.75,25],['fern1',3.55,-1.55,31],['fern0',5.9,-1.6,33,1],['fern1',2.75,-2.6,40],['stoneA',3.75,-1.55,26],['stoneB',5.95,-1.25,34],['grass0',3.3,-1.75,28],['bun',5.6,-2.5,41],['forget0',2.45,-1.25,54],['daisy0',4.2,-1.2,63]])t.stand(a,x,z,{b,w:1,flip:f,s:.82,tab:'S'});
-  t.pair('sign2',5.7,-1.05,{b:29.2,tab:'S'})};
-R[3].build=k=>{const t=tools(k),s=k.s;k.put('stamp',{x:-3.6,y:.74,z:-1.38,tilt:-.1,rz:.06,end:[45,45.8]});
-  t.pair('furano',-4.55,-3.2,{b:50,w:1.8,tab:'L',s:1.14});
-  t.tree(-3.3,-2.0,'somei',[['yaeBack',0,1.42,-.2],['yaeL',-.62,1.28,-.09],['yaeR',.68,1.4,.1],['yaeTop',0,2.02,.2,{b:65,w:4}]],s.rise,.86);mini(t,-5.75,-2.15,'miniE',[66,68],1.05);
-  for(const[v,x,z,b]of[[0,-4.75,-2.45,51],[1,-4.6,-2.2,54],[2,-4.8,-1.95,57],[3,-4.65,-1.7,62]])t.stand('row'+v,x,z,{b,w:1.6});
-  for(const[a,x,z,b,f]of[['tulip0',-5.0,-1.38,61],['tulip1',-4.55,-1.35,64],['tulip2',-4.1,-1.42,67],['tulip0',-3.65,-1.4,70,1],['cow',-3.55,-1.72,63],['hay',-5.75,-1.62,56],['hay',-6.05,-1.85,69],['grass0',-2.35,-1.7,60],['bun',-2.5,-2.45,58],['daisy1',-2.35,-1.3,72]])t.stand(a,x,z,{b,w:1,flip:f,s:.86,tab:'S'});
-  t.pair('sign3',-5.45,-1.05,{b:59.2,tab:'S'})};
-
-R[4].build=k=>{const t=tools(k),s=k.s;k.put('plate',{x:0,y:.045,z:-.15,flat:true,b:15.3,w:2.4});
-  t.tree(0,-.35,'old',[['oldBack',.05,2.5,-.42],['oldL',-1.36,2.1,-.2],['oldR',1.42,2.25,-.1],['oldTop',.12,3.38,.2],['oldLow',.8,1.88,.36,{b:19.2,w:.8}],['oldFar',-2.25,2.95,-.5,{b:49,w:6}],['oldLow2',-1.05,1.72,.3,{b:69,w:5}],['oldFarR',2.3,3.05,-.52,{b:79,w:6}],['oldCrown',.35,4.35,-.12,{b:89,w:1}]],s.rise,.86);
-  t.pair('torii',-1.32,.34,{b:17.5,tab:'M',s:.95}).pair('lantern',1.02,.3,{b:18,tab:'M',s:.95});
-  for(const[a,x,z,b,f]of[['bun',-1.5,-.55,17],['bun',1.45,-.5,17.2],['phlox1',.95,.72,16.8],['phlox0',-1.55,.95,17,1],['daisy1',-.62,1.2,17.5],['grass0',-.6,.1,17.8],['grass0',.65,.05,17.8],['stoneB',-.45,.45,17.6]])t.stand(a,x,z,{b,flip:f,s:.9,tab:'S'});
-  k.put('stamp',{x:-.1,y:.75,z:1.5,tilt:-.1,rz:.04,end:[15,15.6]});
-  const r=k.r;[['daisy0',-1.9,-1.2,76],['tulip2',-1.75,1.55,77],['forget1',1.95,-.75,78],['phlox1',-1.3,2.15,79],['daisy1',1.55,2.35,80],['tulip0',-.75,2.65,81],['phlox0',.9,2.95,82],['bun',-2.05,3.8,83],['daisy0',.75,3.85,84],['tulip1',1.35,3.65,85],['phlox0',.2,4.2,86],['forget0',-2.75,4.1,87],['tulip2',5.95,.35,78],['daisy0',-5.9,.35,80],['phlox1',-5.2,-.15,83],['fern0',5.4,-.35,84],['bun',-2.6,-.4,85],['daisy1',-2.55,.35,86],['grass0',-3.6,-.3,79],['grass0',3.4,-.35,81]].forEach(([a,x,z,b])=>t.stand(a,x,z,{b,w:1,s:.9,tab:'S'}));
-  t.pair('sign4',1.78,1.12,{b:19,y:k.page(1.8),tab:'S'})};
-
-/** 花筏：從富士山腳流到書前緣的河 */
-const RIVER=[[2.35,-4.9],[2.15,-3.2],[2.55,-1.4],[4.2,-.1],[6.1,.35],[6.35,1.9],[5.3,2.85],[3.8,3.62],[2.3,4.05],[1.5,5.1]];
-const STOPS=[[-3.6,2.85],[2.35,2.75],[.3,1.55],[4.05,-1.0],[-4.05,-1.0]];
-/** 櫻前線的路線；sew 是金線縫過去的題數，小學生永遠走在線的最前端 */
-const PATHS=[{pts:[[-3.25,2.95],[-1.9,3.45],[-.4,3.2],[.55,3.3],[1.2,3.3]],sew:[8,10],r:0},{pts:[[1.2,3.3],[1.65,3.2],[2.0,2.9]],sew:[11,12.5],r:1},{pts:[[2.05,2.55],[1.5,2.0],[.95,2.15],[.55,1.75]],sew:[13,15],r:1},
-  {pts:[[.75,1.7],[1.5,1.6],[2.2,.8],[2.15,-.1],[2.9,-.85],[3.7,-.95]],sew:[21,27],r:2},{pts:[[3.7,-1.15],[2.6,-1.35],[1.2,-1.75],[-1.2,-1.75],[-2.6,-1.25],[-3.7,-1.05]],sew:[46,53],r:3},{pts:[[-3.7,-.85],[-2.75,-.2],[-2.15,.9],[-1.2,1.75],[-.25,1.85]],sew:[76,84],r:3}];
-/** 目前走到哪裡：[x, y, 走過的距離, z] */
-const walker=page=>{const S=PATHS.map(t=>{const p=curve(t.pts.map(a=>V(a[0],0,a[1])),60),L=[0];for(let i=1;i<p.length;i++)L.push(L[i-1]+p[i].distanceTo(p[i-1]));return{p,L,sew:t.sew}});
-  return q=>{let at=S[0].p[0],d=0;for(const s of S){const u=ramp(q,...s.sew);if(u<=0)break;const w=u*s.L[60];let i=0;while(i<59&&s.L[i+1]<w)i++;at=s.p[i].clone().lerp(s.p[i+1],clamp((w-s.L[i])/(s.L[i+1]-s.L[i])));d+=w}
-    return[at.x+.12,page(at.x+.12),d,at.z+.22]}};
-const up=a=>a.map(([x,z])=>[x,-z]);
-async function map(p,W,D,color,rest){const all=p.poly([[-W,-D],[W,-D],[W,D],[-W,D]]);const r=rng(8);
-  if(color){p.fill(all,KRAFT,{reg:0});for(let i=0;i<150;i++){const x=r.in(-W,W),y=r.in(-D,D),q=p.soft(blob(r.in(.4,1.5),r.in(.25,.8),i,.2).pts(18).map(([a,b])=>[x+a,y+b]));p.c.globalAlpha=.10;p.c.fillStyle=r()<.5?p.ink.gold:p.ink.cream;p.c.fill(q);p.c.globalAlpha=1}
-    for(const[x,z,a,b,s]of[[-4.1,1.75,2.1,.95,3],[-4.7,3.45,1.3,.42,4],[3.7,1.95,1.7,.75,5],[5.7,1.1,1.0,.5,6],[0,-.1,2.6,1.6,7],[2.9,-1.9,1.2,.5,9],[-2.1,1.7,.7,.35,10]]){const q=p.soft(blob(a,b,s,.09).pts(40).map(([u,v])=>[x+u,-z+v]));p.c.globalAlpha=.78;p.fill(q,'moss',{reg:0});p.c.globalAlpha=1;p.dots(q,'pine',[x-a*1.3,-z-b*1.3,x+a*1.3,-z+b*1.3],(X,Y)=>.55*clamp(.35+(X-x)/a*.4-(Y+z)/b*.4),{al:.45})}
-    for(let i=0;i<150;i++){const x=r.in(-6.3,6.3),y=r.in(-4.6,1.2);p.line(p.poly([[x-.03,y+.07],[x,y],[x+.03,y+.08]],false),i%3?'moss':'pine',.014,.65)}}
-  await rest();const ink=color?'rose':'indigo';
-  // 方格與等高線
-  for(let x=-6;x<=6;x+=1.5)p.line(p.poly([[x,-D],[x,D]],false),'indigo',.008,.13);for(let y=-4.5;y<=4.5;y+=1.5)p.line(p.poly([[-W,y],[W,y]],false),'indigo',.008,.13);
-  for(const[x,y,a,b,s]of[[-1.2,4.2,1.5,1.0,3],[-6.2,-.2,1.2,1.2,5],[-.6,-4.5,1.6,.8,7],[6.3,-4.6,1.4,.9,8],[.2,.3,3.0,2.0,12]])for(let k=2;k<7;k++)p.line(p.soft(blob(a*k*.22,b*k*.22,s,.09).pts(40).map(([u,v])=>[x+u,y+v])),'indigo',.011,.2);
-  // 花筏的河
-  const riv=p.open(up(RIVER),60);if(color){p.line(riv,'cream',.80);p.line(riv,'indigo',.68);p.line(riv,'#5b7d92',.56);p.line(riv,'#86a5ae',.30,.7);const q=rng(4);for(const o of[-.2,-.08,.06,.19]){p.c.setLineDash([.34,.2,.12,.3]);p.line(p.open(up(RIVER.map(([x,z])=>[x+o,z+o*.8])),60),'cream',.018,.75)}p.c.setLineDash([])}else{p.line(riv,'#9fb0ba',.70,.55);p.line(riv,'#f1e9d8',.66)}
-  await rest();
-  // 小徑與驛站
-  for(const{pts:t}of PATHS){const q=p.open(up(t),40);if(color)p.line(q,'cream',.26,.75);p.c.setLineDash([.13,.13]);p.line(q,'indigo',.018,.5);p.c.setLineDash([])}
-  for(const[x,z]of STOPS){const o=p.circle(x,-z,.40,.36);if(color){p.fill(o,'cream',{reg:0});p.line(o,'rose',.045);p.line(p.circle(x,-z,.31,.275),'rose',.014)}else{p.c.setLineDash([.09,.07]);p.line(o,'indigo',.018,.5);p.c.setLineDash([])}}
-  // 羅盤花
-  p.blossom(-.85,-4.0,.42,.94,color?'pink':'#f0e6d6',color?'rose':'indigo',color?'rose':'indigo');p.line(p.circle(-.85,-4.0,.55),ink,.018,.7);
-  // 燙金框
-  for(const[m,w]of[[.2,.03],[.28,.011]])p.line(p.poly([[-W+m,-D+m],[W-m,-D+m],[W-m,D-m],[-W+m,D-m]]),'gold',w,.95)}
-
 export default {
   // 遊玩版：地名、小學生的站點、每塊土地三個階段的字幕（原創）
-  places:['東京','京都','函館','富良野','富士山'],stops:[[-3.25,2.95],[2.0,2.9],[3.6,-.95],[-3.6,-1.0],[.3,1.7]],
+  places:['東京','京都','函館','富良野','富士山'],
   words:{lock:'老櫻還在睡。先讓四個地方都滿開，',full:'已經滿開了',open:'中央的老櫻解鎖了！'},
   lines:[['東京的土裡，有一株小樹苗探出頭來。','染井吉野站起來了，鐵塔在後面替它量身高。','東京滿開。走在樹下，連影子都是粉色的。'],['小河邊冒出一株樹苗，水聲先聽見了。','枝垂櫻把長長的花枝垂到風裡。','京都滿開。橋上的人都走得特別慢。'],['港邊的樹苗，正等著天黑。','山櫻開了，路面電車叮叮地經過。','函館滿開。煙火一朵接一朵，和花比亮。'],['花田中間，樹苗曬著太陽。','八重櫻一層一層打開，像捨不得一次說完。','富良野滿開。乳牛抬起頭，也看了一會兒。'],['四個地方都開好了，老櫻從夢裡醒來。','老櫻伸了伸枝幹，富士山跟著亮起來。','全部盛開。這本書，是你一點一點種出來的。']],
   /** 封面：座標原點在左下，寬 w、高 h */
@@ -234,28 +152,9 @@ export default {
     p.c.save();p.c.translate(w/2-.15,h*.63-2.05);p.c.scale(.62,.62);const at=(x,y,f)=>{p.c.save();p.c.translate(x,y);f();p.c.restore()};at(0,2.35,()=>drawCloud(p,CLOUDS.oldBack));drawTrunk(p,TRUNKS.old.limbs,0,TRUNKS.old.kink);at(-1.3,2.05,()=>drawCloud(p,CLOUDS.oldL));at(1.35,2.2,()=>drawCloud(p,CLOUDS.oldR));at(.1,3.2,()=>drawCloud(p,CLOUDS.oldTop));p.c.restore();
     const r=rng(9);for(let i=0;i<26;i++)p.petal(r.in(.8,w-.8),r.in(.8,h-.8),r.in(.14,.24),r()*6,r.pick(['pink','cream','rose']));
     p.text(T,'櫻前線',w/2,h*.225,1.28,'cream',.12);p.line(p.poly([[w*.3,h*.185],[w*.7,h*.185]],false),'gold',.03)},
-  name:'櫻前線',seed:20,seedAt:[-3.6,2.95],ready:90,regions:R,ink:INK,arts,
+  name:'櫻前線',seed:20,ink:INK,arts,
   // 春天、早晨的暖光。其他書可以換成別的季節與時段
   mood:{fog:'#0e2136',table:'#22384f',paper:'#f3ead8',cover:'#28503f',gold:INK.gold,lamp:{color:'#ffe6c4',power:5.7,from:[-10,14,10],aim:[.2,.5,-.4],angle:.6},sky:'#c9d2e6',bounce:'#a08d80',skyPower:1.55,softness:.95,grade:[1.0,.98,.7]},
-  bounds:(q,upright)=>{const u=(upright?4.2:.42)+(upright?0:.35)*smooth(ramp(q,84,90));return[[-.8,4.05+u,-4.75],[.8,4.05+u,-4.75],[4.2,4.05+u,-4.8],[-5.5,2.6+u,-4.7],[6.2,2.9+u,-4.7]]},
-  paths:PATHS,page(p,W,D,rest){return map(p,W,D,false,rest)},ground(p,W,D,rest){return map(p,W,D,true,rest)},
-  scenery({r,put,page,upright,play}){
-    // 遊玩版：每塊土地先冒出一株樹苗
-    if(play)[[2.9,2.75,1,11],[4.0,-1.25,2,21],[-3.75,-1.25,3,46],[-.15,1.25,4,15.5]].forEach(([x,z,i,b])=>{const e=[[4,4.5],[12.05,12.5],[29.05,29.6],[59.05,59.6],[19.05,19.6]][i];put('sprout',{x,y:page(x),z,s:2.1,r:i,b,w:1,end:e});put('tabM',{x,y:page(x)+.012,z:z+.09,flat:true,r:i,b,end:e})});const at=(n,x,y,z,o={})=>{if(upright)y*=1.28;const base=[x,page(x),z];put('stick',{x,y:page(x)-.02,z,sy:y,tilt:0,...o,s:1,base});put(n,{x,y,z:z+.04,...o,base})};
-    const e=(n,z,x=0,o={})=>put(n,{x,y:.0,z,tilt:0,...o});
-    const duo=(n,z,b,x=0,o={})=>{put('g-'+n,{x,y:0,z,tilt:0,...o,end:[b+.6,b+.9]});put(n,{x,y:0,z:z+.03,tilt:0,...o,b,w:.8,pivot:[x,0,z]})},big=upright?1.32:1;
-    duo('sun',-4.86,19.2,2.75,{y:2.5*big,s:.92,base:[2.5,0,-4.86],r:4});duo('fuji',-4.76,19.1,-.1,{s:1.2,sy:big,r:4});duo('ridge',-4.62,14,0);duo('ridgeLow',-4.42,9);duo('meadow',4.62,4.1);duo('meadowF',4.8,4.3);
-    put('seed',{x:-3.6,y:page(-3.6),z:2.95,s:2.1,r:0,end:[2,3]});put('sprout',{x:-3.6,y:page(-3.6),z:2.93,s:1.5,r:0,b:.4,w:3.4,end:[4.05,4.6]});put('tabS',{x:-3.6,y:page(-3.6)+.012,z:3.03,flat:true,r:0,end:[4.05,4.6]});
-    put('plank',{x:2.62,y:page(2.6)+.03,z:-.62,flat:true,r:2,ry:-.75,b:23,s:.95});put('plank',{x:2.45,y:page(2.4)+.03,z:-1.42,flat:true,r:2,ry:.25,b:44,s:.95});
-    at('sky0',-4.6,2.0,-4.75,{s:1.25});at('sky1',5.2,2.25,-4.75,{flip:1,s:1.15});at('sky1',-2.5,2.75,-4.8,{s:.72});
-    at('crane',-3.55,3.2,-4.7,{b:6,s:1.2});at('craneGold',4.3,3.2,-4.7,{b:12,flip:1,s:1.05});
-    for(const[n,x,y,z,b,sc,f]of[['craneGold',-5.6,2.9,-4.72,74,.9],['crane',5.9,3.5,-4.74,86,.95,1],['craneGold',-2.1,3.7,-4.74,88.4,.85],['crane',-5.1,3.65,-4.76,89,.8],['crane',1.75,3.75,-4.76,89.2,.8,1]])at(n,x,y,z,{b,s:sc,flip:f});
-    const walk=play?()=>{const k=play.kid,x=lerp(k.a[0],k.b[0],k.u),z=lerp(k.a[1],k.b[1],k.u);return[x+.12,page(x+.12),k.u*Math.hypot(k.b[0]-k.a[0],k.b[1]-k.a[1]),z+.22]}:walker(page);put('kid',{x:0,y:0,z:0,b:.6,w:.5,tilt:-.06,s:upright?1.42:1.25,walk});put('tabS',{x:0,y:0,z:0,lift:.012,flat:true,b:.6,walk:q=>{const p=walk(q);return[p[0],p[1],0,p[3]+.08]}});
-    // 順流而下的花瓣
-    const n=RIVER.length-1;for(let i=0;i<120;i++){const u=lerp(.33,.99,r()),k=Math.min(n-1,u*n|0),f=u*n-k,a=RIVER[k],b=RIVER[k+1],x=lerp(a[0],b[0],f)+r.in(-.24,.24),z=lerp(a[1],b[1],f)+r.in(-.2,.2);if(Math.abs(x)>6.4||z>4.4)continue;put('petal'+[0,0,0,1,2][i%5],{x,y:page(x)+.006,z,flat:true,ry:r()*6,s:r.in(.75,1.15),b:lerp(12.5,19.5,r()),w:.3,fall:r.in(.1,1)})}
-    for(let i=0;i<34;i++){const x=r.in(-6.2,2),z=r.in(.8,4.3);put('petal'+[0,1,2][i%3],{x,y:page(x)+.006,z,flat:true,ry:r()*6,s:r.in(.7,1),b:lerp(6,19.5,r()),w:.3,fall:r.in(.1,1)})}
-    for(let i=0;i<170;i++){const x=r.in(-6.2,6.2),z=r.in(-4,4.3);if(Math.abs(x)<2.2&&Math.abs(z)<1.5)continue;put('petal'+[0,1,2][i%3],{x,y:page(x)+.006,z,flat:true,ry:r()*6,s:r.in(.7,1.1),b:i<70?lerp(24,88,r()):lerp(88.2,89.6,r()),w:.6,fall:r.in(.1,1)})}
-    // 第 20、90 題的花吹雪：從左上掠過整本書，最後離開畫面
-    const eu=new Euler,Q=new Quaternion,P=V(),K=V();for(let i=0;i<180;i++){const y=r.in(.5,5.5),z=r.in(-3,4.8),d=r.in(0,.4),a=r()*6.28,k=r.in(2,5),s=r.in(1.0,1.7);put('petal'+i%3,{x:0,y:0,z:0,fly:(u,m,few)=>{if(few&&i>54)return 0;const t=(u-.42-d*.62)/.33;if(t<=0||t>=1)return 0;const g=Math.sin(Math.PI*t)*s;m.compose(P.set(lerp(-8.5,few?2:9,t),y+Math.sin(t*5+a)*.7-t*.9,z+Math.cos(t*4+a)*.7),Q.setFromEuler(eu.set(a+t*k*3,t*k*4,a)),K.set(g,g,g));return g}})}
-    for(let i=0;i<18;i++){const s=i%2?1:-1;put('petal'+i%3,{x:s*r.in(7.5,9),y:-.85,z:r.in(-5,5.4),flat:true,ry:r()*6,s:r.in(.9,1.2),b:lerp(8,19.5,r()),w:.3})}}
 };
+// 長地圖沿用同一套畫稿
+export {CLOUDS,TRUNKS,VIEW,INK,KRAFT,PLACE,drawCloud,drawTrunk,leaf,bg};
