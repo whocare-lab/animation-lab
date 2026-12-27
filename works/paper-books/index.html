@@ -8,7 +8,7 @@
 import {mountShelf} from './shelf.js';
 const el=document.getElementById('p'),KEY='paper-books-done',read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch{return[]}},keep=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}};
 const code=import('./play.js');let g; // 選書的時候先把程式準備好
-function shelf(){g?.destroy();el.innerHTML='<div id="s"><h1>選一本書，讓它長大</h1><p>點一點土地，看看會發生什麼事。</p></div>';g=mountShelf(document.getElementById('s'),{done:read(),onPick:open});history.replaceState(null,'',location.pathname);scrollTo(0,0)}
+function shelf(){g?.destroy();el.innerHTML='<div id="s"><h1>選一本書，讓它長大</h1><p>點一點土地，看看會發生什麼事。　<a href="../book-shelf/" style="color:inherit">看全部六本</a></p></div>';g=mountShelf(document.getElementById('s'),{done:read(),onPick:open});history.replaceState(null,'',location.pathname);scrollTo(0,0)}
 async function open(book){const{mountPlay}=await code;g?.destroy();el.innerHTML='';g=mountPlay(el,{book,onDone:b=>keep([...new Set([...read(),b])])});const x=document.createElement('button');x.id='x';x.textContent='換一本書';x.onclick=shelf;el.append(x);history.replaceState(null,'','?book='+book)}
 const q=new URLSearchParams(location.search).get('book');['sakura','town','sky'].includes(q)?open(q):shelf();
 </script></body></html>

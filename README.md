@@ -19,6 +19,7 @@
 |---|---|---|---|
 | 江之電・夕陽海岸線 | Three.js 3D 場景 | [**開啟場景**](https://whocare-lab.github.io/enoden-sunset-coast/) | [enoden-sunset-coast](https://github.com/whocare-lab/enoden-sunset-coast) |
 | 石頭哥工具箱 | 六類工具入口（3D 渲染） | [**打開**](https://whocare-lab.github.io/animation-lab/toolbox/) | [toolbox](toolbox/) |
+| 石頭哥立體書架 | 六本立體書的共同入口 | [**打開**](https://whocare-lab.github.io/animation-lab/works/book-shelf/) | [works/book-shelf](works/book-shelf/) |
 | 會長大的紙雕立體書 | Three.js 互動立體書（三本） | [**打開**](https://whocare-lab.github.io/animation-lab/works/paper-books/) | [stone-exams/garden](https://github.com/whocare-lab/stone-exams/tree/main/garden) |
 | 拆給你看 | 3D 分解圖與短影片工具 | [**打開**](https://whocare-lab.github.io/animation-lab/works/take-apart/) | [works/take-apart](works/take-apart/) |
 | 機械蜻蜓 | Three.js 互動模型 | [**打開**](https://whocare-lab.github.io/animation-lab/works/mechanical-dragonfly/) | [works/mechanical-dragonfly](works/mechanical-dragonfly/) |
