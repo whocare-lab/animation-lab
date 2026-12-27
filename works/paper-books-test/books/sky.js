@@ -1,8 +1,8 @@
 // 飛行島：台灣的夏天。台東的熱氣球、澎湖的海灣與燈塔、墾丁的海岸、蘭嶼的拼板舟，
 // 每完成一座島，它就離開海面升空；中央是最大的一座飛行島。
-import {lerp,clamp,smooth,ramp,rng,blob} from '../paper.js';
+import {lerp,clamp,rng,blob} from '../paper.js';
 import {cloud} from '../print.js';
-import {bg,flat,mirror,makers,basics,hand,walker,hopper,flurry,strew} from '../props.js';
+import {bg,flat,makers,basics} from '../props.js';
 import T from './sky-type.js';
 
 const INK={cream:'#fcf3df',white:'#fffaf0',pink:'#f7bda6',rose:'#e0573d',moss:'#7fb04c',pine:'#2a8577',indigo:'#23558a',gold:'#f3ae38',sea:'#42b1bf',deep:'#2379a8',sand:'#f0d6a0',brown:'#a4693f'};
@@ -79,100 +79,17 @@ function arts(S){const{A,B,G}=makers(S,GHOST);
   A('kid',[-.72,0,.72,1.1],p=>{for(const s of[-1,1]){flat(p,p.poly([[0,.34],[s*.70,.42],[s*.12,.1]]),s<0?'white':'cream');flat(p,p.poly([[0,.34],[s*.16,.10],[0,.0]]),'sea')}p.line(p.poly([[0,.34],[0,0]],false),'indigo',.014);const c=p.poly([[-.16,.3],[.16,.3],[.14,.66],[-.14,.66]]);flat(p,c,'white');for(const s of[-1,1])flat(p,p.taper([[s*.13,.62],[s*.27,.52],[s*.33,.40]],.09,.07),'white');flat(p,p.poly([[-.17,.28],[.17,.28],[.16,.38],[-.16,.38]]),'indigo');
     const b=p.soft([[-.14,.36],[-.155,.52],[-.12,.66],[.12,.66],[.155,.52],[.14,.36]]);flat(p,b,'gold');p.line(bg(p,-.09,.40,.09,.5),'brown',.012);p.line(p.poly([[-.14,.56],[.14,.56]],false),'brown',.014);flat(p,p.soft([[-.19,.72],[-.21,.84],[-.1,.94],[.1,.94],[.21,.84],[.19,.72],[0,.69]]),'indigo');const h=p.soft([[-.34,.83],[-.2,.88],[-.17,1.02],[0,1.07],[.17,1.02],[.2,.88],[.34,.83],[0,.80]]);flat(p,h,'sand');p.tone(h,'brown',0,1,0,.8,.4);p.line(p.open([[-.19,.89],[0,.87],[.19,.89]],8),'rose',.045)},{m:.034,th:.05})}
 
-const D=(z0,z1,h)=>({z0,z1,h});
-const R=[{x:-4.0,z:2.3,rx:3.0,rz:2.75,sheet:[4.4,3.4,0],drape:D(3.15,.7,2.3)},{x:3.9,z:2.3,rx:3.0,rz:2.75,sheet:[4.4,3.4,0],drape:D(3.6,1.2,2.3)},{x:4.35,z:-2.7,rx:3.0,rz:2.9,sheet:[4.1,3.2,0],drape:D(-1.4,-3.9,2.05)},{x:-4.35,z:-2.7,rx:3.0,rz:2.9,sheet:[4.1,3.2,0],drape:D(-1.4,-3.9,2.05)},{x:0,z:-.3,rx:3.0,rz:3.7,sheet:[4.1,3.4,0],drape:D(1.2,-1.8,2.6)}].map(z=>({...z,tape:INK.gold}));
-/** 升空高度：樹立起時離開海面一點，滿開時飛到最高 */
-const UP=[[4,5,10,1.0],[12,13,15,.95],[29,30,45,.9],[59,60,75,.9],[19,20,90,1.5]];
-const lift=(i,q)=>{const[a,b,c,h]=UP[i];return h*(.52*smooth(ramp(q,a+.35,b))+.48*smooth(ramp(q,b,c)))};
-
-function setup(i,k){const[x0,z0,rx,rz]=ISLE[i],b0=k.s.open[1]+.3,top=.165,Y=(x,z)=>((x-x0)/rx)**2+((z-z0)/rz)**2<.98?top:k.page(x),t=hand(k,Y);
-  k.put('g-isle'+i,{x:x0,y:.03,z:z0,flat:true,b:-9,end:[b0,b0+.6]});k.put('isle'+i,{x:x0,y:.035,z:z0,flat:true,b:b0,w:1.2});
-  for(const[d,s,y,f]of[[.50,.86,1,0],[.76,.66,.86,1],[.93,.40,.6,0]])k.put('under'+i,{x:x0+(f?.1:-.05),y:.06,z:z0+rz*d,tilt:.1,flip:f,s,sy:y/s,b:k.s.rise[0]+.2,w:.8});
-  // 放在海面上的東西不跟著升空
-  t.sea=(n,x,z,o={})=>{k.put(n,{x,y:k.page(x)+(o.flat?.008:-.005),z,w:.9,ground:true,...o});return t};
-  /** 掛在半空：繩子或細桿連到島上 */
-  t.hang=(n,x,y,z,o={})=>{const Yy=(k.upright?y*1.12:y),base=[x,Y(x,z),z],g=o.ghost;if(g)k.put('g-'+n,{x,y:base[1]+Yy,z:z-.03,...o,b:-9,base,end:[o.b,o.b+.35]});k.put('stick',{x,y:base[1],z:z-.02,sy:Yy+.05,tilt:0,...o,s:1,base});k.put(n,{x,y:base[1]+Yy,z,w:.9,...o,base});return t};return t}
-const small=(t,L)=>{for(const[a,x,z,b,f,s]of L)t.stand(a,x,z,{b,w:1,flip:f,tab:'S',s:s||.9})};
-
-// 第 1 區：台東鹿野高台
-R[0].build=k=>{const t=setup(0,k);t.pair('hillG',-4.0,.98,{b:2.6,tab:'L',s:1.0});
-  t.build(-4.1,1.55,[['b0',0,.18,0]],k.s.rise,1.62,'M');
-  t.hang('b1',-5.45,1.15,1.35,{b:6.2,s:1.05,ghost:1}).hang('b2',-2.75,1.45,1.3,{b:7.4,s:1.08,ghost:1}).hang('b3',-4.75,2.55,1.05,{b:8.6,s:.8}).hang('b2',-3.2,2.85,.95,{b:9.4,s:.62});
-  small(t,[['tent',-5.05,2.15,3.4],['flags',-3.4,2.05,6.6,0,.85],['lily',-5.5,1.95,4],['lily',-2.75,2.0,5.4,1],['lily',-4.5,2.45,6.4],['lily',-3.6,2.55,8,1],['bush',-5.6,1.5,3],['bush',-2.55,1.6,3.6,1],['grass',-4.0,2.6,4.4],['grass',-5.0,2.45,7.6,1],['daisy',-3.05,2.4,8.8]]);
-  t.sea('dolphin',-5.2,3.75,{b:7,s:.95}).sea('boat',-2.35,3.3,{b:5.6,s:.75}).sea('foam',-4.4,3.5,{flat:true,b:3}).sea('foam',-3.1,3.85,{flat:true,b:4}).sea('star',-5.9,3.3,{flat:true,b:4.5,s:1.4});
-  t.stamp(-3.0,.9,2.95,0);t.pair('sign0',-5.3,2.62,{b:4.25,tab:'S'})};
-// 第 2 區：澎湖灣
-R[1].build=k=>{const t=setup(1,k);t.pair('basalt',5.0,1.05,{b:11.8,tab:'L',s:1.05});
-  t.build(3.85,1.35,[['light1',0,0,0]],k.s.rise,1.06,'M');
-  t.pair('house',2.85,1.65,{b:12.6,tab:'M',s:.95}).pair('hut',4.95,1.8,{b:13.6,tab:'M',s:.88});
-  small(t,[['daisy',3.4,2.3,12.4],['daisy',4.4,2.35,13],['daisy',5.35,2.2,13.8,1],['daisy',2.45,2.1,14.2],['grass',3.9,2.55,12.8],['bush',5.6,1.6,12.2],['bush',2.3,1.45,12.5,1],['daisy',3.0,2.5,14.6,1],['board',4.55,1.95,14.4]]);
-  t.hang('gull',3.0,2.6,1.2,{b:13.4,s:.95}).hang('gull',4.75,2.95,1.1,{b:14.3,s:.8,flip:1}).hang('kite',5.6,2.3,1.5,{b:14.8,s:.9});
-  t.sea('hearts',3.55,3.62,{flat:true,b:11.6,w:1.4,s:1.02}).sea('boat',5.35,3.45,{b:12.7,s:.9}).sea('turtle',2.2,3.95,{flat:true,b:13.2,ry:.5}).sea('turtle',4.9,4.05,{flat:true,b:14.2,ry:2.6,s:.8}).sea('shell',2.05,3.4,{flat:true,b:13}).sea('foam',4.6,3.2,{flat:true,b:12});
-  t.stamp(2.9,.5,3.7,1,-.05);t.pair('sign1',5.35,2.68,{b:12.25,tab:'S'})};
-// 第 3 區：墾丁海岸
-R[2].build=k=>{const t=setup(2,k);t.pair('sail',5.65,-2.75,{b:24,w:1.2,tab:'M',s:1.0});
-  t.build(3.55,-2.75,[['palms',0,0,0]],k.s.rise,1.02,'M');t.pair('light2',4.7,-3.05,{b:33,w:1.4,tab:'M',s:.9});
-  small(t,[['parasol',4.15,-2.0,31],['parasol',5.2,-1.95,36,1,.85],['board',4.6,-2.15,34],['board',4.75,-2.1,35,1],['coral',3.0,-2.1,26],['coral',5.75,-2.15,28,1],['bush',2.85,-2.65,23],['bush',5.0,-2.75,25,1],['hut',2.75,-3.0,39,0,.85],['daisy',3.5,-1.95,38],['lily',5.7,-2.4,42]]);
-  t.hang('kite',2.7,2.4,-3.0,{b:40,s:1}).hang('gull',5.9,2.2,-3.0,{b:37,s:.9}).hang('kite',5.3,2.9,-3.2,{b:44,s:.85,flip:1});
-  t.sea('ffish',2.35,-1.3,{b:29,s:.9,y:.25}).sea('dolphin',5.75,-1.05,{b:32,s:.8}).sea('star',3.3,-1.15,{flat:true,b:27,s:1.5}).sea('shell',4.3,-1.2,{flat:true,b:30,s:1.4}).sea('turtle',2.55,-.75,{flat:true,b:41,ry:1.2});
-  t.stamp(3.6,.74,-1.24,2);t.pair('sign2',5.65,-1.68,{b:29.2,tab:'S'})};
-// 第 4 區：蘭嶼
-R[3].build=k=>{const t=setup(3,k);t.pair('peak',-4.55,-3.2,{b:50,w:1.8,tab:'L',s:1.12});
-  t.build(-4.0,-2.3,[['tatala',0,0,0]],k.s.rise,1.02,'L');t.pair('hut',-2.85,-2.85,{b:63,w:1.2,tab:'M',s:.85}).pair('hut',-5.75,-2.75,{b:67,w:1.2,tab:'M',s:.8});
-  small(t,[['goat',-5.35,-2.15,61],['goat',-2.85,-2.2,66,1,.85],['bush',-5.6,-2.4,52],['bush',-3.0,-2.55,54,1],['lily',-4.75,-1.85,58],['lily',-3.35,-1.9,64,1],['grass',-4.1,-1.8,56],['daisy',-5.2,-1.85,70],['coral',-2.65,-2.35,72]]);
-  t.hang('ffish',-5.4,1.75,-2.6,{b:62,s:1.05}).hang('ffish',-3.0,2.2,-2.9,{b:65,s:1.1,flip:1}).hang('ffish',-4.3,2.65,-3.0,{b:69,s:1}).hang('ffish',-5.9,2.5,-3.1,{b:73,s:.9});
-  t.sea('boat',-2.35,-1.15,{b:57,s:.75}).sea('ffish',-5.85,-1.0,{b:60,s:.85,y:.25}).sea('foam',-4.7,-1.1,{flat:true,b:51}).sea('star',-3.2,-1.15,{flat:true,b:55,s:1.4}).sea('dolphin',-3.95,-.85,{b:71,s:.75});
-  t.stamp(-3.6,.74,-1.24,3);t.pair('sign3',-5.65,-1.68,{b:59.2,tab:'S'})};
-// 中央：飛行島
-R[4].build=k=>{const t=setup(4,k),z=-.95;
-  k.put('rainbow',{x:0,y:.16,z:-1.55,b:88.9,w:1,pivot:[0,.16,-1.55]});
-  t.build(-.35,z,[['mill',0,0,0],['rotor',0,2.2,.16]],k.s.rise,1.12,'L');
-  t.pair('house',1.05,-.55,{b:18,tab:'M',s:1.0}).pair('tree',1.45,-1.15,{b:26,w:3,tab:'M',s:.98}).pair('hut',-1.5,-.55,{b:35,w:2,tab:'M',s:.92}).pair('tree',-1.6,-1.2,{b:50,w:4,tab:'M',s:.8,flip:1});
-  small(t,[['bush',-1.0,-.2,16.8],['bush',1.65,-.1,17.2,1],['lily',.35,.1,17.6],['daisy',-.55,.2,18.2],['daisy',.9,.15,24],['lily',-1.35,.05,33,1],['flags',.3,-.25,41,0,.9],['grass',-.05,.35,17],['grass',1.25,.3,19,1],['goat',.55,.4,56],['parasol',-.85,.35,65,0,.8]]);
-  t.hang('b0',1.95,2.35,-1.3,{b:48,w:3,s:.72}).hang('b3',-2.05,2.55,-1.35,{b:62,w:3,s:.7}).hang('b1',1.0,3.05,-1.4,{b:71,w:3,s:.62}).hang('kite',-1.25,3.3,-1.2,{b:78,w:2,s:.95}).hang('gull',.45,3.6,-1.3,{b:83,w:2,s:.9});
-  t.stamp(-.1,.75,1.3,4,.04);
-  // 後段：海面熱鬧起來，把五座島連成一片
-  [['boat',-1.5,2.35,76,0,.8],['dolphin',.9,2.9,77.5,0,.85],['boat',1.2,3.75,79,1,.7],['ffish',-.6,3.35,80.5,0,.85],['dolphin',-2.3,.45,82,1,.8],['boat',5.9,.15,83,1,.75],['ffish',2.55,.65,84,1,.85],['boat',-5.9,.1,85,0,.75],['dolphin',-4.0,-.15,86.5,0,.75],['ffish',4.0,-.05,87.5,0,.8],['ffish',-1.25,4.0,88.4,1,.8]].forEach(([n,x,zz,b,f,s])=>t.sea(n,x,zz,{b,flip:f,s,...(n==='ffish'?{y:.25}:{})}));
-  t.sea('turtle',-.2,4.05,{flat:true,b:78.5,ry:.9}).sea('turtle',2.35,1.35,{flat:true,b:81,ry:2.2,s:.85}).sea('hearts',-1.35,3.0,{flat:true,b:84.5,s:.55,ry:.2});
-  t.pair('sign4',1.72,.28,{b:18.9,tab:'S'})};
-
-const STOPS=[[-2.35,3.0],[2.0,3.05],[.3,1.55],[4.05,-1.0],[-4.05,-1.0]];
-const PATHS=[{pts:[[-2.9,3.2],[-1.8,3.75],[-.5,3.35],[.55,3.5],[1.2,3.4]],sew:[8,10],r:0},{pts:[[1.2,3.4],[1.55,3.3],[1.85,3.05]],sew:[11,12.5],r:1},{pts:[[1.85,2.8],[1.5,2.2],[.95,2.3],[.45,1.8]],sew:[13,15],r:1},
-  {pts:[[.75,1.7],[1.6,1.6],[2.35,.8],[2.3,-.1],[2.9,-.7],[3.7,-.9]],sew:[21,27],r:2},{pts:[[3.7,-1.05],[2.6,-1.35],[1.2,-1.95],[-1.2,-1.95],[-2.6,-1.25],[-3.7,-1.0]],sew:[46,53],r:3},{pts:[[-3.7,-.8],[-2.75,-.2],[-2.35,.9],[-1.3,1.75],[-.25,1.85]],sew:[76,84],r:3}];
-const up=a=>a.map(([x,z])=>[x,-z]);
-async function map(p,W,D,color,rest){const all=bg(p,-W,-D,W,D),r=rng(8);
-  if(color){p.fill(all,'#55bcc8',{reg:0});p.tone(all,'deep',0,-2,0,D,.55);for(let i=0;i<150;i++){const x=r.in(-W,W),y=r.in(-D,D),q=p.soft(blob(r.in(.4,1.5),r.in(.2,.6),i,.2).pts(18).map(([a,b])=>[x+a,y+b]));p.c.globalAlpha=.12;p.c.fillStyle=r()<.55?p.ink.white:p.ink.deep;p.c.fill(q);p.c.globalAlpha=1}await rest();
-    for(const[x,z,rx,rz,,s]of ISLE){for(const[k,c,a]of[[1.42,'#8fdcd6',.55],[1.22,'#c5efe2',.6]]){const q=p.soft(blob(rx*k,rz*k,s,.06).pts(50).map(([u,v])=>[x+u,-z-.12-v]));p.c.globalAlpha=a;p.c.fillStyle=c;p.c.fill(q);p.c.globalAlpha=1}}
-    for(let i=0;i<190;i++){const x=r.in(-6.4,6.4),y=r.in(-4.7,4.7),s=r.in(.07,.15);p.line(p.open([[x-s,y],[x-s*.4,y+.035],[x,y],[x+s*.6,y+.035],[x+s,y]],8),i%4?'white':'indigo',.014,.55)}}
-  await rest();for(let x=-6;x<=6;x+=1.5)p.line(p.poly([[x,-D],[x,D]],false),'indigo',.008,.12);for(let y=-4.5;y<=4.5;y+=1.5)p.line(p.poly([[-W,y],[W,y]],false),'indigo',.008,.12);
-  for(const[x,y,a,b,s]of[[-1.2,4.2,1.5,1.0,3],[6.2,-.2,1.2,1.2,5],[.6,-4.5,1.6,.8,7],[-6.3,.6,1.4,.9,8],[.2,.3,3.0,2.0,12]])for(let k=2;k<7;k++)p.line(p.soft(blob(a*k*.22,b*k*.22,s,.09).pts(40).map(([u,v])=>[x+u,y+v])),color?'white':'indigo',.012,color?.3:.2);
-  await rest();for(const{pts:t}of PATHS){const q=p.open(up(t),40);if(color)p.line(q,'white',.24,.35);p.c.setLineDash([.13,.13]);p.line(q,'indigo',.018,.5);p.c.setLineDash([])}
-  for(const[x,z]of STOPS){const o=p.circle(x,-z,.40,.36);if(color){p.fill(o,'cream',{reg:0});p.line(o,'rose',.045);p.line(p.circle(x,-z,.31,.275),'rose',.014)}else{p.c.setLineDash([.09,.07]);p.line(o,'indigo',.018,.5);p.c.setLineDash([])}}
-  // 風向玫瑰
-  const X=.35,Y=-4.05,k=color?'white':'indigo';for(let i=0;i<8;i++){const a=i*Math.PI/4+Math.PI/2,l=i%2?.28:.46,C=Math.cos(a),S=Math.sin(a);p.fill(p.poly([[X+C*l,Y+S*l],[X-S*.07,Y+C*.07],[X,Y]]),i?k:'rose',{reg:0});p.line(p.poly([[X+C*l,Y+S*l],[X+S*.07,Y-C*.07],[X,Y]]),i?k:'rose',.014)}p.line(p.circle(X,Y,.55),k,.018,.7);
-  for(const[m,w]of[[.2,.03],[.28,.011]])p.line(bg(p,-W+m,-D+m,W-m,D-m),'gold',w,.95)}
-
 export default {
-  name:'飛行島',seed:47,seedAt:[-3.6,3.1],ready:90,regions:R,ink:INK,arts,paths:PATHS,lift,
+  name:'飛行島',seed:47,ink:INK,arts,
   // 夏天的正中午：天藍桌面、明亮陽光
   mood:{lift:.74,fog:'#a9d9ec',table:'#8ccbe4',paper:'#fbf5e6',cover:'#d9523a',gold:INK.gold,glow:'#ffd873',veil:[1,1.02,1.05],lamp:{color:'#fff3da',power:4.6,from:[-9,15,10],aim:[.2,.5,-.4],angle:.68},sky:'#dcedff',bounce:'#a9d3cf',skyPower:1.9,softness:.9,grade:[1.0,1.02,.28],ui:{bg:'#a9d9ec',ink:'#173f66',chip:'#fffaf0',full:'#ffe3a1',line:'#23558a44',hot:'#e0573d',dot:'#d9702a'}},
-  bounds:(q,u)=>{const e=(u?4.2:.42)+(u?1.2:1.0)*smooth(ramp(q,60,88));return[[-.8,4.0+e,-1.2],[.8,4.0+e,-1.2],[4.2,3.7+e,-4.8],[-5.5,2.8+e,-4.7],[6.2,2.9+e,-4.7]]},
-  page:(p,W,D,rest)=>map(p,W,D,false,rest),ground:(p,W,D,rest)=>map(p,W,D,true,rest),
-  places:['鹿野','澎湖','墾丁','蘭嶼','飛行島'],stops:[[-2.9,3.2],[1.85,3.0],[3.6,-.95],[-3.6,-.95],[.3,1.7]],
+  places:['鹿野','澎湖','墾丁','蘭嶼','飛行島'],
   words:{lock:'最大的島還在海底。先讓四座島都升空，',full:'已經飛到最高了',open:'中央的飛行島解鎖了！'},
   lines:[['高台的草長起來了，風正好。','第一顆熱氣球醒了，整座島跟著離開海面。','鹿野高台升空。五顏六色的球，把天空裝滿了。'],['灣裡的石滬，圍住一小片安靜的海。','燈塔站直了身子，替船看著回家的路。','澎湖灣升空。兩顆心，在海面上靠得很近。'],['沙灘先暖了，椰子樹還在伸懶腰。','椰子樹長高了，影子剛好夠一個人躲太陽。','墾丁海岸升空。連風箏都追不上它。'],['山腳下，有人正在替船身上色。','拼板舟翹起船頭，等著下一道浪。','蘭嶼升空。飛魚跟在旁邊，以為那是天空的船。'],['四座島都飛起來了，中間的海開始冒泡。','最大的島浮出來，風車轉了第一圈。','全部升空。這一整片天空，是你一點一點托起來的。']],
   cover(p,w,h){const all=bg(p,0,0,w,h);p.fill(all,'#d9523a',{reg:0});p.tone(all,'gold',0,h,w,0,.35);for(const[m,l]of[[.42,.055],[.54,.018]])p.line(bg(p,m,m,w-m,h-m),'cream',l);const cx=w/2,cy=h*.63,put=(n,x,y,s)=>{p.c.save();p.c.translate(x,y);p.c.scale(s,s);VIEW[n][1](p);p.c.restore()};
     p.fill(p.circle(cx,cy,1.8),'sea',{reg:0});p.tone(p.circle(cx,cy,1.8),'cream',0,cy+1.6,0,cy-1.8,.6);p.clip(p.circle(cx,cy,1.8),()=>put('cumulo',cx+.3,cy-1.9,.55));p.line(p.circle(cx,cy,1.8),'cream',.045);
     const u=p.poly([[cx-1.25,cy-.72],[cx-.8,cy-1.2],[cx-.45,cy-1.35],[cx-.1,cy-1.8],[cx+.3,cy-1.4],[cx+.75,cy-1.15],[cx+1.25,cy-.72]]);p.fill(u,'brown',{reg:0});p.tone(u,'indigo',0,cy-.7,0,cy-1.8,.5);const g=p.circle(cx,cy-.7,1.3,.26);p.fill(g,'moss',{reg:0});p.line(g,'sand',.05);put('tree',cx+.72,cy-.72,.55);put('mill',cx-.12,cy-.72,.72);put('rotor',cx-.12,cy+.86,.72);put('hut',cx-.85,cy-.74,.55);put('b0',cx+1.25,cy+.45,.62);put('b1',cx-1.45,cy+.75,.48);
-    p.text(T,'飛行島',w/2,h*.225,1.28,'cream',.12);p.line(p.poly([[w*.3,h*.185],[w*.7,h*.185]],false),'cream',.03)},
-  scenery({r,put,page,upright,play}){const big=upright?1.32:1,at=(n,x,y,z,o={})=>{if(upright)y*=1.28;const base=[x,page(x),z];put('stick',{x,y:page(x)-.02,z,sy:y,tilt:0,...o,s:1,base});put(n,{x,y,z:z+.04,...o,base})},
-      duo=(n,z,b,x=0,o={})=>{put('g-'+n,{x,y:0,z,tilt:0,...o,end:[b+.6,b+.9]});put(n,{x,y:0,z:z+.03,tilt:0,...o,b,w:.8,pivot:[x,0,z]})};
-    duo('sun',-4.95,19.2,3.3,{y:3.0*big,s:.95,base:[3.3,0,-4.95],r:4,ground:true});duo('cumulo',-4.85,19.1,-1.1,{s:1.05,sy:big,r:4,ground:true});duo('range',-4.62,9);duo('wave0',4.6,4.1);duo('wave1',4.8,4.3);
-    // 一架小紙飛機就是「種子」
-    put('planeS',{x:-3.6,y:page(-3.6)+.12,z:3.05,s:1.9,r:0,ground:true,end:[2.4,3.4]});if(play)[[2.9,3.2,1,11],[4.0,-1.2,2,21],[-3.75,-1.2,3,46],[-.15,1.35,4,15.5]].forEach(([x,z,i,b])=>{const e=[4.2,12.05,29.05,59.05,19.05][i];put('plane',{x,y:page(x)+.18,z,s:1.15,r:i,ground:true,b,w:.8,end:[e,e+.5]})});
-    at('puff0',-5.2,2.75,-4.95,{s:1.1});at('puff0',5.7,2.2,-4.9,{flip:1,s:1.0});at('puff0',1.9,3.75,-4.98,{s:.75,b:16});
-    for(const[n,x,y,b,s,f]of[['gull',-3.9,3.55,7,1],['plane',-6.0,3.45,10,1.05],['gull',.9,3.75,14,.95,1],['plane',5.0,3.75,17,1.0,1],['gull',6.2,3.2,28,.9],['b2',-3.0,3.1,36,.55],['plane',-1.6,3.9,43,.95],['b1',4.9,2.7,58,.6],['gull',-5.4,3.9,66,.85,1],['b3',-4.6,3.2,74,.6],['plane',2.2,4.3,81,1,1],['kite',6.3,3.8,86,1],['b0',-.4,3.75,89.1,.62]])at(n,x,y,-4.9,{b,s,flip:f});
-    const walk=play?hopper(play,page):walker(PATHS,page);put('kid',{x:0,y:0,z:0,b:.6,w:.5,lift:.3,ground:true,tilt:-.06,s:upright?1.4:1.22,walk});
-    strew(put,r,page,['foam','shell','foam','star','foam'],{n:120,from:3,to:89,size:[.8,1.2],skip:(x,z)=>ISLE.some(([a,b,c,d])=>((x-a)/c)**2+((z-b)/d)**2<1.25)});
-    flurry(put,r,['planeS','plane','star','planeS'],{n:130,rise:true,size:[.9,1.5]})}
+    p.text(T,'飛行島',w/2,h*.225,1.28,'cream',.12);p.line(p.poly([[w*.3,h*.185],[w*.7,h*.185]],false),'cream',.03)}
 };
+// 長地圖沿用同一套畫稿
+export {VIEW,INK,PLACE,GHOST,house,palm,balloon};

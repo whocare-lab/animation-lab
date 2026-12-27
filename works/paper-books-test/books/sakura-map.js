@@ -2,11 +2,12 @@
 // 遠山、河、海、道路與鐵道都用「從最左邊算起的距離 X」畫成連續曲線，再分五段製作，所以看不出接縫。
 import {V,lerp,clamp,smooth,ramp,rng,blob,curve} from '../paper.js';
 import {flurry} from '../props.js';
+import {FW,FD,W5,up,sample,near,reach,front,look,WHEN,dye,plates,press,banding,strip,staging,slide,walking,regions,stops} from '../mapkit.js';
 import {cloud} from '../print.js';
 import base,{CLOUDS,TRUNKS,VIEW,INK,KRAFT,PLACE,drawCloud,drawTrunk,leaf,bg} from './sakura.js';
 import T from './sakura-type.js';
 
-const FW=8.8, FD=5.7, W5=FW*5, flat=(p,q,k,l='indigo')=>{p.fill(q,k,{reg:0});if(p.ghost)p.line(q,l);return p};
+const flat=(p,q,k,l='indigo')=>{p.fill(q,k,{reg:0});if(p.ghost)p.line(q,l);return p};
 const SEA='#5b8a9c', DEEP='#2f5a78';
 
 // ── 跨越全長的曲線 ──
@@ -20,17 +21,8 @@ const RAIL=[[-1,-1.5],[3,-1.7],[6.5,-1.2],[9.5,-1.75],[13,-1.55],[16.5,-2.5],[20
 /** 津輕海峽：由後往前穿過第三、四折之間 */
 const STRAIT=[[25.0,-5.9],[25.5,-3.6],[24.95,-1.2],[25.6,1.0],[25.2,3.2],[25.9,5.9],[29.4,5.9],[29.8,4.0],[29.0,2.5],[29.9,1.2],[29.2,-.6],[28.3,-2.4],[28.9,-4.2],[28.5,-5.9]];
 const STOP=[[3.9,4.45],[12.6,3.7],[21.6,3.2],[31.0,3.6],[40.6,3.9]];
-const up=a=>a.map(([x,z])=>[x,-z]);
-const sample=(a,n=200)=>curve(a.map(([x,z])=>V(x,0,z)),n);
-const LR=sample(RIVER),LR2=sample(RIVER2),LD=sample(ROAD),near=(L,X,z)=>{let m=99;for(const p of L)m=Math.min(m,Math.hypot(p.x-X,p.z-z));return m};
+const LR=sample(RIVER),LR2=sample(RIVER2),LD=sample(ROAD);
 const inSea=(X,z)=>{let c=false;for(let i=0,j=STRAIT.length-1;i<STRAIT.length;j=i++){const[a,b]=STRAIT[i],[d,e]=STRAIT[j];if((b>z)!==(e>z)&&X<(d-a)*(z-b)/(e-b)+a)c=!c}return c||Math.hypot((X+.4)/3.2,(z-5.4)/2.2)<1};
-/** 依題數查表，中間平滑連接 */
-const table=T=>q=>{for(let i=1;i<T.length;i++)if(q<=T[i][0]){const u=clamp((q-T[i-1][0])/(T[i][0]-T[i-1][0]));return lerp(T[i-1][1],T[i][1],u)}return T[T.length-1][1]};
-/** 小學生走到哪裡、顏色染到哪裡、鏡頭看哪裡 */
-const reach=table([[0,3.9],[8,3.9],[10,8.1],[12.5,12.6],[13,12.6],[15,16.5],[17,18.6],[19,21.7],[21,21.7],[27,31],[46,31],[53,40.4],[76,40.4],[84,42.2],[90,42.2]]);
-const front=table([[0,-1],[1,2.2],[4,6.6],[8,8.6],[10,9.6],[13,14.6],[15,18.2],[19,25.6],[20,27.2],[25,31],[29,34.6],[45,36.2],[50,39],[59,43.6],[62,47]]);
-const look=table([[0,4.3],[7,4.3],[10,5.3],[12.5,12.4],[13,12.7],[15,13.7],[19,22],[21,22.2],[27,31.2],[46,31.4],[53,39.6],[90,39.6]]);
-const roadZ=X=>LD.reduce((a,b)=>Math.abs(b.x-X)<Math.abs(a.x-X)?b:a).z;
 /** 一段的地圖印刷。亂數以整張長卷為準，只畫落在這一段的部分 */
 async function map(p,k,color,rest){const x0=k*FW,x1=x0+FW,all=bg(p,x0-.1,-FD,x1+.1,FD),r=rng(3),here=(x,m)=>x>x0-m&&x<x1+m,line=(a,n=90)=>p.open(up(a),n);
   p.fill(all,color?KRAFT:'#f5eddc',{reg:0});
@@ -63,15 +55,13 @@ async function map(p,k,color,rest){const x0=k*FW,x1=x0+FW,all=bg(p,x0-.1,-FD,x1+
 const FIELDS=[['fieldC',2.6,x=>1.95+.42*Math.sin(x*.75+.4),['pine','moss','#8f86b5','pink','moss','gold']],['fieldB',2.0,x=>1.3+.32*Math.sin(x*.95+2.2),['#6d6aa0','cream','rose','gold','pine','pink','#8f86b5']],['fieldA',1.4,x=>.8+.24*Math.sin(x*1.15+.8),['rose','#8f86b5','cream','pink','gold','moss','#6d6aa0','rose']]];
 const fields=(band,left)=>{for(const[n,h,f0,cs]of FIELDS){const f=x=>f0(x)*smooth(ramp(x,34.2,38.6))-.06;band(n,h,(p,a,b)=>{const q=[[a,-.3]];for(let x=a;x<=b+.01;x+=.1)q.push([x,f(x)]);q.push([b,-.3]);const o=p.poly(q);flat(p,o,cs[0]);if(!p.ghost||!left)p.clip(o,()=>{const vx=40.2,N=26;for(let i=-N;i<N;i++){const u=i/N,w=.5/N,s=p.poly([[vx+(u-w)*17,-.3],[vx+(u+w)*17,-.3],[vx+(u+w)*7.5,h],[vx+(u-w)*7.5,h]]);p.fill(s,cs[((i%cs.length)+cs.length)%cs.length],{reg:0});if(p.ghost)p.line(s,'indigo',.012);for(let j=0;j<9;j++){const y=j/9*h,X1=vx+u*lerp(17,7.5,j/9);p.fill(p.circle(X1,y,.05,.03),'cream',{reg:0})}}});p.tone(o,'pine',0,h*.5,0,-.2,.5);p.tone(o,'cream',0,h*.5,0,h,.25)},.7)}};
 const GHOST={paper:'#faf6ec',line:'#4a6190'};
-function arts(S){base.arts(S);const P1=(n,b,f,o)=>S.art(n,b,f,o),A=(n,b,f,o={})=>{P1(n,b,f,o);if(!/^(yaka|boatS|tag|train|ferry)/.test(n))S.art('g-'+n,b,f,{ghost:GHOST,fine:o.seam?.42:.55,seam:o.seam})},H=FW/2;for(let k=0;k<5;k++)bands(k);
- function bands(k){const x0=k*FW;
-  /** 連續長帶的其中一段：畫超出左右邊，相接處就不會有白邊 */
-  const band=(n,h,f,fine=.6)=>A(n+k,[-H,0,H,h],p=>{p.c.save();p.c.translate(-x0-H,0);f(p,x0-.4,x0+FW+.4);p.c.restore()},{th:.06,seam:true,fine});
+function arts(S){base.arts(S);const A=press(S,GHOST,/^(yaka|boatS|tag|train|ferry)/);for(let k=0;k<5;k++)bands(k);
+ function bands(k){const band=banding(A,k);
   const hill=(p,f,a,b,col,tone,lines,al=.55)=>{const q=[[a,-.3]];for(let x=a;x<=b+.01;x+=.1)q.push([x,f(x)]);q.push([b,-.3]);const o=p.poly(q);flat(p,o,col);p.tone(o,tone,0,.3,0,3.2,al);p.clip(o,()=>{for(let j=1;j<lines;j++)p.line(p.poly(q.slice(1,-1).map(([x,y])=>[x,y-j*.19]),false),'cream',.014,.28)});return o};
   band('far',4.2,(p,a,b)=>{hill(p,far,a,b,'#5f7a92','cream',10,.35);const o=p.poly([[a,-1],[b,-1],[b,4.2],[a,4.2]]);p.dots(o,'cream',[a,0,b,1.6],(x,y)=>.7*clamp(1-y/1.5),{al:.3,s:.05})});
   band('mid',2.6,(p,a,b)=>{const r=rng(k+20);for(let x=Math.ceil(a/.34)*.34;x<b;x+=.34){const h=.34+.2*Math.abs(Math.sin(x*7.3)),y=mid(x)-.06;flat(p,p.poly([[x-h*.32,y],[x,y+h],[x+h*.32,y]]),'pine')}hill(p,mid,a,b,'pine','indigo',7,.5)});
   band('low',1.7,(p,a,b)=>{for(let x=Math.ceil(a/.52)*.52;x<b;x+=.52){const s=Math.sin(x*5.1);if(s<-.35)continue;const h=.42+.22*s,y=low(x)-.05;flat(p,p.poly([[x-h*.3,y],[x,y+h],[x+h*.3,y]]),'pine')}const o=hill(p,low,a,b,'moss','pine',4,.7);p.clip(o,()=>{for(let i=0;i<140;i++){const x=lerp(a,b,(i*.618)%1),y=(i*.37)%1*.8;p.line(p.poly([[x,y],[x+.04,y+.11]],false),'cream',.012,.3)}})});
-  const edge=(a,b,f)=>{const q=[[a,-.3]];for(let x=a;x<=b+.01;x+=.05)q.push([x,f(x)]);q.push([b,-.3]);return q};
+  const edge=strip;
   band('frontA',.8,(p,a,b)=>{const o=p.poly(edge(a,b,x=>.28+.28*Math.abs(Math.sin(x*1.9+.7))+.07*Math.sin(x*.7)));flat(p,o,'pine');p.tone(o,'indigo',0,.6,0,-.1,.5)},.75);
   band('frontB',.5,(p,a,b)=>{const o=p.poly(edge(a,b,x=>.16+.15*Math.abs(Math.sin(x*3.1))+.03*Math.sin(x)));flat(p,o,'moss');p.tone(o,'pine',0,.36,0,-.05,.6);const K=['pink','cream','pink','rose'];for(let i=Math.ceil(a/.27);i*.27<b;i++)p.blossom(i*.27,.07+.08*Math.abs(Math.sin(i*2.1)),.05+.03*Math.abs(Math.sin(i*1.3)),i,K[(i%4+4)%4],null,'rose')},.85);
   if(k===4)fields(band);if(k===3)fields(band,true)}
@@ -102,35 +92,16 @@ function arts(S){base.arts(S);const P1=(n,b,f,o)=>S.art(n,b,f,o),A=(n,b,f,o={})=
       const arch=new Path2D;arch.ellipse(0,0,.52,.52,0,0,Math.PI);arch.closePath();flat(p,arch,'indigo');p.line(arch,'cream',.03);for(const[y,w,h]of[[1.7,.38,.27],[2.94,.18,.19]]){flat(p,bg(p,-w,y,w,y+h),'cream');flat(p,bg(p,-w+.04,y+h*.32,w-.04,y+h*.74),'indigo');p.line(bg(p,-w,y,w,y+h),'rose',.02)}flat(p,bg(p,-.05,3.8,.05,4.15),'cream');flat(p,bg(p,-.035,4.15,.035,4.55),'rose')},{th:.07});
   // 樹牌：直式小木牌
   PLACE.map(a=>a[0]).forEach((n,i)=>{const s=.27,h=n.length*s+.2,w=s+.2;A('tag'+i,[-w/2-.14,0,w/2+.14,h+.62],p=>{flat(p,bg(p,-.035,0,.035,.4),'gold');const o=bg(p,-w/2,.3,w/2,.3+h);flat(p,o,'cream');p.line(bg(p,-w/2+.045,.345,w/2-.045,.255+h),['rose','pine','indigo','pine','rose'][i],.018);[...n].forEach((c,j)=>p.text(T,c,0,.3+h-.1-s*(j+1)+s*.12,s*.92,'indigo'));},{m:.03,th:.05})});
-  // 木牌：地名
-  PLACE.forEach(([tree,en,zh],i)=>{const w=Math.max(1.75,zh.length*.52+.75),h=1.08;A('plate'+i,[-w/2-.12,0,w/2+.12,2.35],p=>{for(const x of[-w*.3,w*.3])flat(p,bg(p,x-.04,0,x+.04,1.4),'gold');const y=1.2,o=p.poly([[-w/2-.1,y],[w/2+.1,y],[w/2,y+h/2],[w/2+.1,y+h],[-w/2-.1,y+h],[-w/2,y+h/2]]),c=['rose','pine','indigo','pine','rose'][i];flat(p,o,'cream');for(const Y of[y+.07,y+h-.07])p.line(p.poly([[-w/2,Y],[w/2,Y]],false),c,.04);p.text(T,zh,0,y+.46,.52,'indigo',.08);p.text(T,en,0,y+.17,.175,c,.14)},{th:.05})});
+  plates(A,T,PLACE.map(([,en,zh])=>[zh,en]),['rose','pine','indigo','pine','rose']);
 }
 
 // ── 擺放 ──
-/** 五段（由左到右）的時程：開始染色、主樹立起、滿開。與答題版的成長規則一致 */
-const WHEN=[[.6,4.2,5,9.7],[10.3,12.2,13,14.7],[15.3,19.1,19.6,19.95],[20.6,29.2,30,44.6],[45.6,59.2,60,74.6]];
-/** 每一段的共用工具。u 是這一段裡的先後：0 最早、.5 主樹立起、1 滿開 */
-function stage(c){const{k,put,r,X0,has}=c,[a,b,d,e]=WHEN[k],at=u=>u<=.5?lerp(a,b,u*2):lerp(d,e,(u-.5)*2),clear=[],t={at,clear,
-    /** 立一片：線稿先站著，時間到了換成彩色並翻起。x 是距這一段中心的距離 */
-    s(n,x,z,o={}){const{u=.3,g,tab,...q}=o,B=q.b??at(u),pv=q.base||[x,q.y||0,z];if(g!==0&&has('g-'+n))put('g-'+n,{x,y:-.005,z:z-.03,...q,b:-9,end:[B+.1,B+.5]});put(n,{x,y:-.005,z,w:.7,...q,b:B,...(q.base?{}:{pivot:pv})});
-      if(tab!==0)put('tab'+(tab||'S'),{x,y:.01,z:z+.08*(o.s||1),flat:true,s:Math.min(1.6,o.s||1),...(g!==0&&has('g-'+n)?{}:{b:B})});return t},
-    /** 一棵樹：每片前後錯開，共用同一條翻起的摺線 */
-    tree(x,z,trunk,parts,sc,{b=at(.5)-.35,w=.8}={}){const pv=[x,0,z],all=[['t-'+trunk,0,-.005,0,{}],...parts];put(trunk==='mini'?'tabS':'tabL',{x,y:.01,z:z+.1,flat:true,s:trunk==='mini'?1:sc});
-      for(const[n,dx,dy,dz,q={}]of all){const p={x:x+dx*sc,y:dy*sc,z:z+dz*sc,s:sc,tilt:-.05,pivot:pv};if(!q.late&&has('g-'+n))put('g-'+n,{...p,z:p.z-.04,b:-9,end:[b+.05,b+.4]});put(n,{...p,b,w,...q});const C=CLOUDS[n];if(!C||C[0]<1.4)continue;const g=cloud(C[0],C[1],C[2]),R=rng(C[2]+5+k),B=q.b??b;
-        g.C.forEach(([a,b2,e2])=>{if(R()<.66||b2<C[1]*.3)return;const A=Math.atan2(b2-C[1]*.42,a)+R.in(-.3,.3);put('bloom'+(C[3]==='pink'?1:0),{...p,x:x+(dx+a+Math.cos(A)*e2*.78)*sc,y:(dy+b2+Math.sin(A)*e2*.78)*sc,z:p.z+.14,s:R.in(.9,1.3)*Math.sqrt(sc),tilt:R.in(-.5,.15),ry:R.in(-.45,.45),rz:R()*6,b:B+R.in(0,.25),w})})}return t},
-    small(x,z,cl,s=1,o={}){clear.push([x,z+.25,.5,.45]);return t.tree(x,z,'mini',[[cl,0,.6,.09]],s,{b:at(o.u??.7),w:.8,...o})},
-    /** 主角樹的木牌：前方一定留白 */
-    tag(i,x,z){clear.push([x,z+.75,.95,1.0]);return t.s('tag'+i,x,z,{s:1.42,u:.55,g:0})},
-    /** 地名牌：立在路的後側，小學生走在牌子前面 */
-    plate(x){const z=roadZ(X0+x)-1.0;clear.push([x,z+.2,1.5,.7]);return t.s('plate'+[0,1,4,2,3][k],x,z,{s:1.06,u:.46,tilt:-.03,tab:0}).feet(x,z)},
-    feet(x,z){for(const d of[-.5,.5])put('tabS',{x:x+d,y:.01,z:z+.09,flat:true});return t},
-    hang(n,x,y,z,o={}){const{u=.6,stick=true,...q}=o,b=q.b??at(u),B=[x,0,z];if(has('g-'+n)&&!q.late)put('g-'+n,{x,y,z:z+.02,...q,b:-9,base:B,end:[b+.1,b+.5]});put('stick',{x,y:-.02,z,sy:y,tilt:0,base:B,...(has('g-'+n)?{}:{b}),s:1});put(n,{x,y,z:z+.05,w:.8,...q,b,base:B});return t},
-    /** 花草隨機撒：避開水、路、鐵道、木牌與小學生要走的地方 */
-    flora(list,n,keep,late=0){const P=[];let g=0;keep=[...keep,...clear];while(P.length<n&&g++<n*40){const x=r.in(-FW/2+.3,FW/2-.3),z=r.in(-2.6,5.0),X=X0+x,dz=z-roadZ(X);if(X<.6||X>W5-.6||(dz>-.6&&dz<1.05)||near(LD,X,z)<.55||near(LR,X,z)<.85||near(LR2,X,z)<.75||inSea(X,z)||Math.hypot((X-19.4)/2.3,(z-.15)/.9)<1)continue;if(keep.some(([a,b,c,d=c])=>((x-a)/c)**2+((z-b)/d)**2<1)||P.some(p=>Math.hypot(p[0]-x,p[1]-z)<.45))continue;P.push([x,z]);const i=P.length;t.s(r.pick(list),x,z,{b:late&&i%3===0?r.in(76,89):at(r.in(.08,.98)),w:.8,s:r.in(1.0,1.3),flip:r()<.5,g:0})}return t}};
+const base0=staging({road:LD,clouds:CLOUDS,wet:(X,z)=>near(LR,X,z)<.85||near(LR2,X,z)<.75||inSea(X,z)||Math.hypot((X-19.4)/2.3,(z-.15)/.9)<1});
+/** 每一段都有的長帶、金線與花瓣 */
+function stage(c){const{k,put,r,X0}=c,t=base0(c),{at}=t;
   // 長帶：後方三層山、前方兩層花草
-  for(const[n,z,u]of[['far',-5.45,.40],['mid',-5.15,.28],['low',-4.8,.16]])t.s(n+k,0,z,{y:-.02,u,tilt:0,tab:0});for(const[n,z,u]of[['frontA',5.22,.06],['frontB',5.42,.1]])t.s(n+k,0,z,{y:0,u,tilt:0,tab:0});
-  // 金線：走到哪縫到哪
-  {let run=0,next=.2;for(let i=1;i<LD.length;i++){run+=LD[i].distanceTo(LD[i-1]);if(run<next)continue;next+=.40;const X=LD[i].x;if(X<X0-FW/2||X>=X0+FW/2)continue;let q=0;while(q<90&&reach(q)<X)q+=.25;const d=V().subVectors(LD[i],LD[i-1]);put('stitch',{x:X-X0,y:.012,z:LD[i].z,flat:true,s:1.5,ry:Math.atan2(-d.z,d.x),b:c.play?at(clamp(.3+.7*(X-X0+FW/2)/FW)):Math.max(.3,q),w:.25})}}
+  for(const[n,z,u]of[['far',-5.45,.40],['mid',-5.15,.28],['low',-4.8,.16]])t.s(n+k,0,z,{y:-.02,u,tilt:0,tab:0,band:true});for(const[n,z,u]of[['frontA',5.22,.06],['frontB',5.42,.1]])t.s(n+k,0,z,{y:0,u,tilt:0,tab:0,band:true});
+  t.thread();
   // 桌面與紙上的花瓣
   for(let i=0;i<14;i++)put('petal'+i%3,{x:r.in(-FW/2,FW/2),y:-.225,z:i%4?r.in(7.2,12.5):r.in(-9.5,-7),flat:true,ry:r()*6,s:r.in(1.2,2.1),b:at(r.in(.3,1)),fall:r.in(.1,1)});
   for(let i=0;i<30;i++){const late=i>17;put('petal'+[0,0,1,2][i%4],{x:r.in(-FW/2+.2,FW/2-.2),y:.014,z:r.in(-2.5,5.0),flat:true,ry:r()*6,s:r.in(.9,1.5),b:late?r.in(76,89.5):at(r.in(.5,1)),fall:r.in(.1,1)})}
@@ -138,8 +109,6 @@ function stage(c){const{k,put,r,X0,has}=c,[a,b,d,e]=WHEN[k],at=u=>u<=.5?lerp(a,b
   return t}
 /** 樹苗：這一段剛開始時冒出來，主樹立起後就換掉 */
 const sprout=(c,x,z)=>{const[a,b]=WHEN[c.k];if(!c.k)c.put('seed',{x,y:0,z,s:2.4,end:[1.4,2.4]});if(!c.k||c.play){c.put('sprout',{x,y:0,z:z-.01,s:2.6,b:c.k?a:.8,w:1.4,end:[b,b+.4]});c.put('tabM',{x,y:.012,z:z+.12,flat:true,end:[b,b+.4]})}};
-/** 沿著路滑進來的車船：from 是起點離終點多遠 */
-const slide=(c,n,x,z,s,from,[a,b],o={})=>{const X=c.X0+x;c.put(n,{x:-c.X0,y:0,z:0,s,b:a,w:.5,...o,walk:q=>[X+from*(1-smooth(ramp(q,a,b))),0,0,z]})};
 const FLORA=['daisy0','daisy1','phlox0','phlox1','phlox2','bun','bun','grass0','grass1','tulip0','tulip1','tulip2','forget0','forget1','stoneB','stoneA'];
 
 const sections=[
@@ -189,7 +158,7 @@ const sections=[
   t.s('lantern',.7,-.4,{s:1.05,u:.6});t.flora([...FLORA,'fern0','fern1','fern0','stoneA'],27,[[3.05,.1,1.1,.7],[0,-.4,.7,.5],[.75,2.05,1.35,1.1],[1.5,-1.6,3.0,.6],[-.75,1.1,.9,.45]],1)},
  c=>{const t=stage(c); // 富良野
   t.plate(-1.75);t.tag(3,-3.25,.35);sprout(c,-1.55,.9);
-  t.s('fieldC4',0,-4.35,{tab:0,y:-.01,tilt:0,u:.2}).s('fieldB4',0,-3.55,{tab:0,y:-.01,tilt:0,u:.3}).s('fieldA4',0,-2.75,{tab:0,y:0,tilt:0,u:.4});for(const[n,z,u]of[['fieldC3',-4.35,.2],['fieldB3',-3.55,.3],['fieldA3',-2.75,.4]])t.s(n,-FW,z,{tab:0,y:-.01,tilt:0,u});
+  t.s('fieldC4',0,-4.35,{tab:0,y:-.01,tilt:0,u:.2,band:true}).s('fieldB4',0,-3.55,{tab:0,y:-.01,tilt:0,u:.3,band:true}).s('fieldA4',0,-2.75,{tab:0,y:0,tilt:0,u:.4,band:true});for(const[n,z,u]of[['fieldC3',-4.35,.2],['fieldB3',-3.55,.3],['fieldA3',-2.75,.4]])t.s(n,-FW,z,{tab:0,y:-.01,tilt:0,u,band:true});
   t.s('barn',1.5,-4.45,{s:1.3,tab:0,y:1.5,u:.45}).s('poplars',3.4,-4.45,{s:1.15,tab:0,y:1.2,u:.36}).s('poplars',-2.6,-4.45,{s:1.0,tab:0,y:.9,u:.4}).s('mistA',-1.0,-5.0,{s:1.2,tab:0,y:1.7,u:.7}).s('mistB',3.1,-5.0,{s:1.1,tab:0,y:2.1,u:.75});
   t.tree(-1.55,-.35,'somei',[['yaeBack',0,1.42,-.2],['yaeL',-.62,1.28,-.09],['yaeR',.68,1.4,.1],['yaeTop',0,2.02,.2,{b:65,w:4,late:1}]],1.55);t.tree(3.2,.35,'somei',[['yaeBack',0,1.42,-.2],['yaeL',-.62,1.28,-.09],['yaeR',.68,1.4,.1]],1.0,{b:68});
   for(let i=0;i<5;i++)for(const x of[.65+i*.08,2.7+i*.05])t.s('row'+(i*3+(x>2?1:0))%4,x,-1.75+i*.42,{s:1.08,tab:0,u:.36+i*.09,g:0});
@@ -199,14 +168,10 @@ const sections=[
   t.flora(['tulip0','tulip1','tulip2','tulip0','daisy0','daisy1','bun','grass0','phlox1','phlox2','forget0'],28,[[-1.55,-.2,1.2,.7],[3.2,.5,.8,.55],[1.9,-.9,2.2,1.1]],1);
   t.hang('sky1',-3.2,5.2,-5.3,{s:1.4,u:.1}).hang('sky0',2.2,5.6,-5.3,{s:1.5,u:.15}).hang('crane',-.6,6.0,-5.2,{s:1.5,u:.8}).hang('craneGold',3.7,5.2,-5.2,{s:1.3,b:78}).hang('crane',.9,5.1,-5.2,{s:1.1,flip:true,b:88})}];
 
-/** 小學生：永遠走在路上；遊玩版直接走向剛點的地方 */
-function walker({put,play,upright}){let dist=0,lastX=null;const at=q=>{if(play){const k=play.kid;return lerp(k.a[0],k.b[0],k.u)}return reach(q)},go=dz=>q=>{const X=at(q);return[X,0,X*1.1,roadZ(X)+dz]};
-  put('kid',{x:0,y:0,z:0,s:upright?1.62:1.55,b:.6,w:.5,tilt:-.05,walk:go(.12)});put('tabS',{x:0,y:0,z:0,lift:.012,flat:true,b:.6,s:1.2,walk:q=>{const p=go(.25)(q);p[2]=0;return p}})}
-
 const {name,seed,places,lines,words,mood}=base;
-export default {name,seed,places,lines,ink:INK,arts,map,sections,walker,look,front,lean:[.42,.16],dye:WHEN.map(([a,b])=>[a,b+.8]),
+export default {name,seed,places,lines,ink:INK,arts,map,sections,walker:walking(LD),look,front,lean:[.42,.16],dye,
   words:{...words,begin:'開始旅程',cover:'整張長卷都還是白紙。按「開始旅程」，從東京出發。',first:'點地圖上的一個地方，看看會長出什麼。左右滑可以沿路走。'},
-  regions:[0,1,2,3,4].map(i=>({i})),stops:[[3.9,0],[12.6,0],[31,0],[40.4,0],[21.7,0]],
+  regions,stops,
   mood:{...mood,fog:'#14283b',lamp:{color:'#ffe6c4',power:4.6,from:[-13,17,12]},skyPower:1.5,grade:[1.0,1.0,.55]},
   /** 第 5、20、90 題的花吹雪，跟著鏡頭走 */
   wind({put,r}){flurry(put,r,['petal0','petal1','petal2'],{n:170,size:[1.2,2.1]})}

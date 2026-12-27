@@ -50,7 +50,7 @@ export class Sheet{
   constructor(ink,density,lean=0,to=90){this.to=to;this.lean=lean;this.open=1;this.ink=ink;this.S=density;this.arts={};this.items=[];this.lights=[];this.lift=null}
   /** 登錄一張畫稿。box=[左,下,右,上]；th 紙厚 */
   art(name,box,draw,{m=M,th=.05,ghost=null,flat=false,fine=1,seam=false}={}){this.arts[name]={name,id:this.arts[name]?.id??Object.keys(this.arts).length,box:[box[0]-m-.02,box[1]-m-.02,box[2]+m+.02,box[3]+m+.02],draw,m,th,ghost,flat,fine,seam};return this}
-  /** 剪一份放到書上。flat 平放；pivot+pop 為立體書機關（從平躺翻起）；b/w 為長出來的題數 */
+  /** 剪一份放到書上。flat 平放；pivot+pop 為從平躺翻起的機關；b/w 為長出來的題數 */
   put(name,o){if(!this.arts[name])throw new Error('沒有畫稿 '+name);if(o.b>this.to)return this; // 還沒長出來的紙片不印。只看 to，圖集排列才會固定，同樣題數畫面才會一樣
     const q=new Quaternion;
     if(o.flat)q.setFromEuler(new Euler(-Math.PI/2+(o.tilt||0),0,o.ry||0));else q.setFromEuler(new Euler(o.tilt??-.07,o.ry||0,o.rz||0,'YXZ'));
@@ -77,17 +77,18 @@ export class Sheet{
       g.addColorStop(0,'rgba(255,240,205,.20)');g.addColorStop(.45,'rgba(255,240,205,0)');g.addColorStop(1,a.flat?'rgba(40,24,44,.08)':'rgba(40,24,44,.30)');x.fillStyle=g;x.fillRect(0,0,a.w,a.h)}
     x.globalAlpha=a.ghost?.35:.8;x.fillStyle=x.createPattern(this.grain,'repeat');x.fillRect(0,0,a.w,a.h);x.restore()}
   /** 全部紙片合成一次繪製：每片由數層疊出厚度，最前面是印刷面，其餘是白色紙芯 */
-  mesh(fibre,night=0){const N=7,g=new BufferGeometry,p=[],ix=[];for(let k=0;k<N;k++){const o=k*4;for(const[u,v]of[[0,0],[1,0],[1,1],[0,1]])p.push(u,v,k/(N-1));ix.push(o,o+1,o+2,o,o+2,o+3)}
+  /** cut（選用）：{x:{value}, side} 只露出 x 左邊（side=1，已上色）或右邊（side=-1，線稿）的部分，邊緣像染色一樣不整齊 */
+  mesh(fibre,night=0,cut=null){const N=7,g=new BufferGeometry,p=[],ix=[];for(let k=0;k<N;k++){const o=k*4;for(const[u,v]of[[0,0],[1,0],[1,1],[0,1]])p.push(u,v,k/(N-1));ix.push(o,o+1,o+2,o,o+2,o+3)}
     g.setAttribute('position',new BufferAttribute(new Float32Array(p),3));g.setAttribute('normal',new BufferAttribute(new Float32Array(p.map((_,i)=>i%3===2?1:0)),3));g.setIndex(ix);
     const n=this.items.length,B=new Float32Array(n*4),U=new Float32Array(n*4),T=new Float32Array(n),I=new Float32Array(n),G=new Float32Array(n);this.lit=G;
     this.items.forEach((it,i)=>{const a=this.arts[it.name],b=a.box,u=[a.x/this.W,1-(a.y+a.h)/this.H,(a.x+a.w)/this.W,1-a.y/this.H];
       it.flip?(B.set([-b[2],b[1],-b[0],b[3]],i*4),U.set([u[2],u[1],u[0],u[3]],i*4)):(B.set(b,i*4),U.set(u,i*4));T[i]=it.th||a.th;I[i]=a.id});
     g.setAttribute('iB',new InstancedBufferAttribute(B,4));g.setAttribute('iU',new InstancedBufferAttribute(U,4));g.setAttribute('iG',this.litA=new InstancedBufferAttribute(G,1));g.setAttribute('iD',new InstancedBufferAttribute(I,1));g.setAttribute('iT',new InstancedBufferAttribute(T,1));
     const head='#include <common>\nattribute vec4 iB,iU;attribute float iT,iD,iG;varying float vG;varying vec2 vC;varying float vK;varying vec2 vL;varying float vP;',body='vG=iG;vP=step(iT,.0185)*step(.0175,iT);vec3 transformed=vec3(mix(iB.xy,iB.zw,position.xy),iT*position.z);vC=mix(iU.xy,iU.zw,position.xy);vK=position.z;vL=transformed.xy+iD*vec2(.37,.71);';
-    const patch=(m,frag)=>{m.onBeforeCompile=s=>{s.uniforms.uM={value:this.tex};s.uniforms.uF={value:fibre};s.vertexShader=s.vertexShader.replace('#include <common>',head).replace('#include <begin_vertex>',body);if(!frag)s.vertexShader=s.vertexShader;s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D uM,uF;varying vec2 vC;varying float vK;varying vec2 vL;varying float vP;varying float vG;');frag?.(s)};return m};
+    const patch=(m,frag)=>{m.onBeforeCompile=s=>{s.uniforms.uM={value:this.tex};s.uniforms.uF={value:fibre};if(cut){s.uniforms.uCut=cut.x;s.vertexShader=s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvX=(instanceMatrix*vec4(transformed,1.)).xy;').replace('#include <common>','#include <common>\nvarying vec2 vX;')}s.vertexShader=s.vertexShader.replace('#include <common>',head).replace('#include <begin_vertex>',body);if(!frag)s.vertexShader=s.vertexShader;s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D uM,uF;varying vec2 vC;varying float vK;varying vec2 vL;varying float vP;varying float vG;');if(cut&&frag)s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float uCut;varying vec2 vX;');frag?.(s)};m.customProgramCacheKey=()=>['紙片',night,cut?.side,!!frag].join();return m};
     const mat=patch(new MeshLambertMaterial({side:FrontSide,alphaToCoverage:true}),s=>{
       s.vertexShader=s.vertexShader.replace('#include <beginnormal_vertex>','vec3 objectNormal=position.z>.99?vec3(0.,0.,1.):normalize(vec3(-.25,.85,.5));');
-      s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>',`vec4 t=texture2D(uM,vC);float ed=clamp((t.a-.5)/max(fwidth(t.a),1e-4)+.5,0.,1.);if(ed<=0.)discard;diffuseColor.a=ed;t.a=max(t.a,.02);float fb=texture2D(uF,vL*1.7).r*1.11;
+      s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>',`${cut?`float wob=vX.x+.42*sin(vX.y*2.3+1.)+.2*sin(vX.y*5.9)+(texture2D(uF,vX*.35).r-.85)*1.6;if((wob-uCut)*${cut.side.toFixed(1)}>0.)discard;`:''}vec4 t=texture2D(uM,vC);float ed=clamp((t.a-.5)/max(fwidth(t.a),1e-4)+.5,0.,1.);if(ed<=0.)discard;diffuseColor.a=ed;t.a=max(t.a,.02);float fb=texture2D(uF,vL*1.7).r*1.11;
         vec3 ink=t.rgb/t.a;float lamp=${night?'vK>.99?smoothstep(.26,.36,ink.r)*smoothstep(.50,.56,ink.g/max(ink.r,.01))*(1.-smoothstep(.27,.36,ink.b/max(ink.r,.01))):0.':'0.'};
         diffuseColor.rgb=vK>.99?ink*mix(1.,fb,.42):vec3(.93,.88,.78);if(lamp>0.)diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.05,.07,.16),lamp*(1.-vG));`).replace('#include <emissivemap_fragment>',`totalEmissiveRadiance+=diffuseColor.rgb*vP*.42+vec3(1.,.62,.20)*lamp*vG*${night.toFixed(2)}; // 花瓣很薄，逆光也透亮；夜景的窗與燈籠自己會亮`)});
     const dep=patch(new MeshDepthMaterial({side:DoubleSide}),s=>{s.fragmentShader=s.fragmentShader.replace('#include <alphatest_fragment>','if(texture2D(uM,vC).a<.5)discard;')});

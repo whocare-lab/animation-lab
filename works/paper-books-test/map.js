@@ -5,9 +5,10 @@ import {WebGLRenderer,Scene,PerspectiveCamera,Mesh,PlaneGeometry,MeshLambertMate
 import {V,clamp,lerp,smooth,ramp,rng,Cut,fibreTexture,paperMaterial,part} from './paper.js';
 import {Press,Sheet} from './print.js';
 import {makeLens} from './lens.js';
+import {FW,FD} from './mapkit.js';
 
-/** 一段的寬、長卷的半深、段數。座標 X 從長卷最左邊算起 */
-export const FW=8.8, FD=5.7, FOLDS=5, LONG=FW*FOLDS;
+/** 段數與全長。座標 X 從長卷最左邊算起 */
+const FOLDS=5, LONG=FW*FOLDS;
 /** 由左到右五段，各自對應原本五區的成長時程（題數規則不變） */
 export const ORDER=[0,1,4,2,3];
 const SEAT=ORDER.reduce((a,r,k)=>(a[r]=k,a),[]);
@@ -34,7 +35,7 @@ export async function build(el,book,{from=0,to=90,still=false,onDone,onFrame,onL
   const mats={paper:paperMaterial(fibre,{through:0,rough:1}),cloth:paperMaterial(fibre,{edge:[-2,-1],grain:2.4,strength:.8,through:0,rough:1})};
 
   // 桌面
-  {const T=new Color(mood.table),m=new Mesh(new PlaneGeometry(900,900),new MeshLambertMaterial({color:T.clone().multiplyScalar(.5),emissive:T.clone().multiplyScalar(.5)}));m.material.onBeforeCompile=s=>{s.uniforms.uF={value:fibre};s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vT;').replace('#include <begin_vertex>','#include <begin_vertex>\nvT=position.xy;');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vT;uniform sampler2D uF;').replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb*=.74+.34*texture2D(uF,vT*.6).r;')};m.rotation.x=-Math.PI/2;m.position.set(LONG/2,-.24,0);m.receiveShadow=true;scene.add(m)}
+  {const T=new Color(mood.table),m=new Mesh(new PlaneGeometry(900,900),new MeshLambertMaterial({color:T.clone().multiplyScalar(1-(mood.lift||.5)),emissive:T.clone().multiplyScalar(mood.lift||.5)}));m.material.onBeforeCompile=s=>{s.uniforms.uF={value:fibre};s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vT;').replace('#include <begin_vertex>','#include <begin_vertex>\nvT=position.xy;');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vT;uniform sampler2D uF;').replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb*=.74+.34*texture2D(uF,vT*.6).r;')};m.rotation.x=-Math.PI/2;m.position.set(LONG/2,-.24,0);m.receiveShadow=true;scene.add(m)}
   // 裱布、紙邊與兩端的卷軸
   {const c=new Cut(),cl=new Color(mood.cover),k=[cl.r,cl.g,cl.b],dk=k.map(v=>v*.7),gd=new Color(mood.gold),g=[gd.r,gd.g,gd.b],up=V(0,1,0),slab=(a,b,d,y0,y1,top,side)=>{c.quad(V(a,y1,d),V(b,y1,d),V(b,y1,-d),V(a,y1,-d),top,1,up);for(const s of[-1,1])c.quad(V(a,y0,s*d),V(b,y0,s*d),V(b,y1,s*d),V(a,y1,s*d),side,1,V(0,0,s))};
     slab(-.1,LONG+.1,FD+.42,-.235,-.12,k,dk);slab(-.1,LONG+.1,FD+.30,-.12,-.112,g,g);slab(-.1,LONG+.1,FD+.25,-.112,-.10,k,dk);slab(0,LONG,FD,-.10,-.004,[.98,.94,.85],[1,.96,.88]);
@@ -45,11 +46,11 @@ export async function build(el,book,{from=0,to=90,still=false,onDone,onFrame,onL
 
   // 畫稿：全部共用一張圖集，再依段分開擺放
   const sheet=new Sheet(book.ink,phone?(upright?100:104):124,upright?book.lean[0]:book.lean[1],to);book.arts(sheet);await rest(1);
-  const kid={region:5},bins=[0,1,2,3,4,'kid','wind'].map(()=>[]),putter=(bin,r,X0)=>(n,o)=>{const keep=sheet.items;sheet.items=bins[bin];sheet.put(n,{r,...o,x:X0+o.x,pivot:o.pivot&&[X0+o.pivot[0],o.pivot[1],o.pivot[2]],base:o.base&&[X0+o.base[0],o.base[1],o.base[2]]});sheet.items=keep};
-  for(let k=0;k<FOLDS;k++){const X0=k*FW+FW/2;book.sections[k]({k,X0,put:putter(k,ORDER[k],X0),has:n=>!!sheet.arts[n],r:rng(book.seed*10+k),upright,play});await rest()}
+  const lamps=[0,1,2,3,4].map(()=>[]),bins=[0,1,2,3,4,'kid','wind','長帶・上色','長帶・線稿'].map(()=>[]),putter=(bin,r,X0)=>(n,o)=>{const keep=sheet.items;sheet.items=bins[o.band&&!play?(n.startsWith('g-')?8:7):bin];sheet.put(n,{r,...o,x:X0+o.x,pivot:o.pivot&&[X0+o.pivot[0],o.pivot[1],o.pivot[2]],base:o.base&&[X0+o.base[0],o.base[1],o.base[2]]});sheet.items=keep};
+  for(let k=0;k<FOLDS;k++){const X0=k*FW+FW/2;book.sections[k]({k,X0,put:putter(k,ORDER[k],X0),glow:o=>lamps[k].push({r:ORDER[k],...o,x:X0+o.x,base:o.base&&[X0+o.base[0],o.base[1],o.base[2]]}),has:n=>!!sheet.arts[n],r:rng(book.seed*10+k),upright,play});await rest()}
   book.walker({put:putter(5,5,0),play,upright});book.wind({put:putter(6,5,0),r:rng(book.seed+4)});
   sheet.items=bins.flat();const atlas=freed(await sheet.print(4096,rest));renderer.initTexture(atlas);await rest(1);
-  const seg=bins.map(items=>{const s=Object.create(sheet);s.items=items;scene.add(s.mesh(fibre));return s});
+  const edgeX={value:-9},seg=bins.map((items,i)=>{const s=Object.create(sheet);s.items=items;s.lights=[];if(!items.length){s.update=()=>{};return s}scene.add(s.mesh(fibre,mood.night||0,i>6?{x:edgeX,side:i===7?1:-1}:null));for(const o of lamps[i]||[])s.glow(o);if(s.lights.length)scene.add(s.halos(mood.glow));return s});
 
   // 紙面：白色線稿與上色後的地圖各一張，由染色範圍決定露出哪一張
   const PS=phone?92:124,boards=[],stain={value:[0,0,0,0,0]};
@@ -78,12 +79,12 @@ export async function build(el,book,{from=0,to=90,still=false,onDone,onFrame,onL
     if(!force&&Math.abs(c-winX)<1.4&&Math.abs(half-winH)<.6)return;winX=c;winH=half;const Sx=.70*half+5.6,Sy=.49*half+8.2,s=Math.max(Sx,Sy),t=2*s/SM,p=V(c,0,0),A=Math.round(p.dot(rtL)/t)*t,B=Math.round(p.dot(upL)/t)*t,O=rtL.clone().multiplyScalar(A).addScaledVector(upL,B).addScaledVector(dirL,p.dot(dirL));
     sun.target.position.copy(O);sun.target.updateMatrixWorld();sun.position.copy(O).add(SUN);Object.assign(sun.shadow.camera,{left:-s,right:s,top:s,bottom:-s,near:1,far:95});sun.shadow.camera.updateProjectionMatrix();anchor.copy(sun.position);dirty=true}
   const anchor=V();let dirty=true;
-  function cull(){const hw=reachOf();for(let k=0;k<FOLDS;k++){const on=(k+1)*FW>CX-hw&&k*FW<CX+hw;seg[k].m.visible=on;if(boards[k])boards[k].visible=on}seg[6].m.position.x=CX}
+  function cull(){const hw=reachOf();for(let k=0;k<FOLDS;k++){const on=(k+1)*FW>CX-hw&&k*FW<CX+hw;seg[k].m.visible=on;if(seg[k].hm)seg[k].hm.visible=on;if(boards[k])boards[k].visible=on}seg[6].m.position.x=CX}
 
   // ── 成長 ──
   const N=20,pose=play?{Q:play.start.slice(),open:play.open||0}:{Q:Array(6).fill(still?to:from)};let last=null;
-  function grow(Q,left=0,u=1){const all=left>0||!last||Q.some((v,i)=>v!==last[i]);if(!all)return;last=left>0?null:Q.slice();
-    for(let k=0;k<FOLDS;k++){if(left>0&&t>.05&&!seg[k].m.visible)continue;seg[k].update(Q,left,u)}seg[5].update(Q,left,u);seg[6].few=!play&&to<20;seg[6].update(Q,left,u);
+  function grow(Q,left=0,u=1){const all=left>0||!last||Q.some((v,i)=>v!==last[i]);if(!all)return;last=left>0?null:Q.slice();if(book.lift){const L=Q.slice(0,5).map((q,i)=>book.lift(i,q));for(const s of seg)s.lift=L}
+    for(let k=0;k<FOLDS;k++){if(left>0&&t>.05&&!seg[k].m.visible)continue;seg[k].update(Q,left,u)}seg[5].update(Q,left,u);seg[6].few=!play&&to<20;seg[6].update(Q,left,u);if(!play){edgeX.value=book.front(Q[5])+.3;if(left<=0||t<=.05){seg[7].update(Q);seg[8].update(Q)}}
     for(let k=0;k<FOLDS;k++)stain.value[k]=play?smooth(ramp(Q[ORDER[k]],...book.dye[k])):clamp((book.front(Q[5])-k*FW)/FW*(FW/(FW+1.6))+.02,0,1.05);dirty=true}
 
   // 時間軸：答題版一段成長；跨過 90 題時先從東京滑到富良野，再拉遠看全景
@@ -136,7 +137,7 @@ export async function build(el,book,{from=0,to=90,still=false,onDone,onFrame,onL
     picture(a,b,wide){const keep={...view},[c,x]=canvas(a,b),n=Math.ceil(a/1080),W=Math.ceil(a/n);w=a;h=b;dpr=1;frame();view.x=hold(view.x);view.o=wide?1:0;if(!wide&&keep.o>.5)view.x=hold(LONG/2);if(!wide){fitS.d*=1.16;fitS.c+=1.55}else{fitO.d*=1.04;fitO.c+=.9}
       renderer.setPixelRatio(1);renderer.setSize(W,b,false);lens.size(W,b);cam.aspect=a/b;lens.vignette(n>1?0:mood.grade[2]);winX=1e9;dirty=true;for(let k=0;k<n;k++){for(let i=0;i<N;i++)draw(i,{W:a,x:k*W});x.drawImage(cv,k*W,0)}
       lens.vignette(mood.grade[2]);Object.assign(view,keep);w=0;size();redraw();return c},
-    destroy(){dead=true;cancelAnimationFrame(raf);ro?.disconnect();io?.disconnect();tip.remove();for(const[n,f]of EV)cv.removeEventListener(n,f);scene.traverse(o=>{o.geometry?.dispose();for(const m of[o.material].flat())m?.dispose?.()});seg.forEach(s=>{s.m.customDepthMaterial.dispose();s.m.dispose()});for(const x of[fibre,atlas,sun.shadow,lens,...tex,...Object.values(mats)])x.dispose?.();renderer.dispose();renderer.forceContextLoss();cv.remove()}};
+    destroy(){dead=true;cancelAnimationFrame(raf);ro?.disconnect();io?.disconnect();tip.remove();for(const[n,f]of EV)cv.removeEventListener(n,f);scene.traverse(o=>{o.geometry?.dispose();for(const m of[o.material].flat())m?.dispose?.()});seg.forEach(s=>{s.m?.customDepthMaterial.dispose();s.m?.dispose();s.hm?.dispose()});for(const x of[fibre,atlas,sun.shadow,lens,...tex,...Object.values(mats)])x.dispose?.();renderer.dispose();renderer.forceContextLoss();cv.remove()}};
   const EV=[['pointerdown',down],['pointermove',move],['pointerup',up],['pointercancel',up],['keydown',key],['wheel',wheel],['webglcontextlost',lost]];
 
   // ── 起始畫面 ──
@@ -146,7 +147,7 @@ export async function build(el,book,{from=0,to=90,still=false,onDone,onFrame,onL
   // 先準備看得到的段落
   const near=[0,1,2,3,4].sort((a,b)=>Math.abs((a+.5)*FW-CX)-Math.abs((b+.5)*FW-CX)),first=view.o>.5?5:near.filter(k=>(k+1)*FW>CX-reachOf()&&k*FW<CX+reachOf()).length;for(const k of near.slice(0,first))await board(k);
   if(act){step();t=0}else grow(pose.Q);
-  place();cull();shade(true);seg.forEach(s=>s.m.visible=true);await rest(1);await renderer.compileAsync(scene,cam);for(const m of lens.mats){lens.qm.material=m;await renderer.compileAsync(lens.qs,lens.qc);await rest()}
+  place();cull();shade(true);seg.forEach(s=>{if(s.m)s.m.visible=true;if(s.hm)s.hm.visible=true});await rest(1);await renderer.compileAsync(scene,cam);for(const m of lens.mats){lens.qm.material=m;await renderer.compileAsync(lens.qs,lens.qc);await rest()}
   size();if(!still)draw(-1);await rest(1);
   for(const[n,f]of EV)cv.addEventListener(n,f,n==='wheel'?{passive:false}:undefined);
   ro=new ResizeObserver(()=>{if(size())redraw()});ro.observe(el);io=new IntersectionObserver(e=>{shown=e[e.length-1].isIntersecting;if(shown){prev=0;wake()}});io.observe(el);

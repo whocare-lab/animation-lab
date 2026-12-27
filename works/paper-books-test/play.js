@@ -18,18 +18,18 @@ const CSS=`.gp{--b:#08162a;--i:#f4e8d0;--c:#1b3350;--f:#28503f;--l:#f4e8d040;--h
  */
 export function mountPlay(el,{book='sakura',onDone}={}){
   const still=matchMedia('(prefers-reduced-motion:reduce)').matches,box=document.createElement('div');box.className='gp';
-  box.innerHTML=`<style>${CSS}</style><div class="gp-s"></div><div class="gp-b"><p class="gp-t" role="status"></p><div class="gp-l" role="group" aria-label="選一塊土地" hidden></div><div class="gp-r"><button class="gp-h" data-o>翻開這本書</button><button data-p hidden>存成圖片</button><button data-w hidden>存成全景</button><button data-n hidden>重新開始</button></div></div>`;
+  box.innerHTML=`<style>${CSS}</style><div class="gp-s"></div><div class="gp-b"><p class="gp-t" role="status"></p><div class="gp-l" role="group" aria-label="選一塊土地" hidden></div><div class="gp-r"><button class="gp-h" data-o>開始旅程</button><button data-p hidden>存成圖片</button><button data-w hidden>存成全景</button><button data-n hidden>重新開始</button></div></div>`;
   el.appendChild(box);const $=s=>box.querySelector(s),stage=$('.gp-s'),say=t=>$('.gp-t').textContent=t;
-  let gone=false,g=null,b=null,build=null,long=false,L,busy=false,opened=false,want=null,turn=0,pic=poster(stage,book,'cover');
+  let gone=false,g=null,b=null,build=null,L,busy=false,opened=false,want=null,turn=0,pic=poster(stage,book,'cover');
   // 每一區三個階段對應的進度；書本整體進度由總點數決定
-  const at=(i,l)=>{const G=GROWTH[i];return[G.open[0],G.rise[0]-.1,G.rise[1],90][l]},Q=()=>[...L.map((l,i)=>at(i,l)),L.reduce((a,l)=>a+l,0)*6];
+  const at=(i,l)=>{const G=GROWTH[i];return[G.open,G.rise[0]-.1,G.rise[1],90][l]},Q=()=>[...L.map((l,i)=>at(i,l)),L.reduce((a,l)=>a+l,0)*6];
   const play={start:null,kid:null,tap:i=>i===-1?(opened?null:openBook()):opened&&grow(i)};
   const chips=()=>{$('.gp-l').innerHTML=b.places.map((n,i)=>{const lock=i===4&&L.slice(0,4).some(l=>l<3);return`<button data-i="${i}" ${L[i]===3?'data-full':''} aria-disabled="${lock}" aria-label="${n}，${lock?'還沒解鎖':['還沒開始','第一階段','第二階段','完成'][L[i]]}">${n}<i aria-hidden="true">${lock?'未解鎖':'●'.repeat(L[i])+'○'.repeat(3-L[i])}</i></button>`}).join('')};
   const flat=()=>{pic.src=posterURL(stage,book,opened?Q()[5]:'cover');pic.alt=b.name};
   // 3D 還沒準備好就點了也沒關係：先記住，準備好立刻接著演
   const move=o=>{if(!g){flat();want=o;return}g.act({...o,instant:still})};
-  function reset(){L=[0,0,0,0,0];opened=false;play.start=Q();play.open=0;play.kid={a:b.stops[0],b:b.stops[0],u:1};$('.gp-l').hidden=true;$('[data-o]').hidden=false;$('[data-p]').hidden=$('[data-w]').hidden=$('[data-n]').hidden=true;$('[data-o]').textContent=b.words.begin||'翻開這本書';say(b.words.cover||'輕點封面，翻開這本書。')}
-  function openBook(){if(opened||!b)return;opened=true;$('[data-o]').hidden=true;$('.gp-l').hidden=false;$('[data-p]').hidden=false;$('[data-w]').hidden=!long;chips();move({open:1,T:2.6,tail:.2});say(b.words.first||'點一塊土地，看看會長出什麼。')}
+  function reset(){L=[0,0,0,0,0];opened=false;play.start=Q();play.open=0;play.kid={a:b.stops[0],b:b.stops[0],u:1};$('.gp-l').hidden=true;$('[data-o]').hidden=false;$('[data-p]').hidden=$('[data-w]').hidden=$('[data-n]').hidden=true;$('[data-o]').textContent=b.words.begin;say(b.words.cover)}
+  function openBook(){if(opened||!b)return;opened=true;$('[data-o]').hidden=true;$('.gp-l').hidden=false;$('[data-p]').hidden=false;$('[data-w]').hidden=false;chips();move({open:1,T:2.6,tail:.2});say(b.words.first)}
   function grow(i){if(!(i>=0))return;const four=L.slice(0,4);
     if(i===4&&four.some(l=>l<3)){say(`${b.words.lock}還差 ${four.reduce((a,l)=>a+3-l,0)} 下。`);return}
     if(L[i]===3){say(i===4?b.lines[4][2]:`${b.places[i]}${b.words.full}，點別的地方看看。`);return}
@@ -46,7 +46,7 @@ export function mountPlay(el,{book='sakura',onDone}={}){
     catch(e){console.error(e);say('圖片沒有存成功，請再按一次。')}finally{busy=false}}
   const save=f=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),8e3)};
   function start(){g?.destroy();g=null;want=null;reset();flat();if(webgl())make()}
-  async function make(){const me=++turn;try{const x=await build(stage,b,{play,alive:()=>!gone&&me===turn,onLost(){g?.destroy();g=null;flat();setTimeout(()=>{if(gone)return;play.start=Q();play.open=opened?1:0;make()},400)}});if(gone||me!==turn)return x.destroy();g=x;stage.querySelector('canvas').setAttribute('aria-label',`${b.name}，紙雕立體書`);if(want){const o=want;want=null;g.act({...o,Q:Q(),open:opened?1:0,instant:still})}}catch(e){if(e.message!=='closed'){console.error(e);flat()}}}
+  async function make(){const me=++turn;try{const x=await build(stage,b,{play,alive:()=>!gone&&me===turn,onLost(){g?.destroy();g=null;flat();setTimeout(()=>{if(gone)return;play.start=Q();play.open=opened?1:0;make()},400)}});if(gone||me!==turn)return x.destroy();g=x;stage.querySelector('canvas').setAttribute('aria-label',`${b.name}，紙雕長地圖`);if(want){const o=want;want=null;g.act({...o,Q:Q(),open:opened?1:0,instant:still})}}catch(e){if(e.message!=='closed'){console.error(e);flat()}}}
   box.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!b)return;if(t.dataset.i)grow(+t.dataset.i);else if('o'in t.dataset)openBook();else if('p'in t.dataset)picture();else if('w'in t.dataset)picture(true);else if('n'in t.dataset){if(!g)return start();reset();g.act({Q:Q(),open:0,T:1.5,tail:.1,instant:still})}});
-  loadBook(book).then(m=>{if(gone)return;b=m.book;build=m.build;long=!!m.long;const u=b.mood.ui;if(u)for(const[k,v]of[['b',u.bg],['i',u.ink],['c',u.chip],['f',u.full],['l',u.line],['h',u.hot],['d',u.dot]])box.style.setProperty('--'+k,v);start()}).catch(e=>{console.error(e);say('書打不開。請檢查網路，再重新整理。')});
+  loadBook(book).then(m=>{if(gone)return;b=m.book;build=m.build;const u=b.mood.ui;if(u)for(const[k,v]of[['b',u.bg],['i',u.ink],['c',u.chip],['f',u.full],['l',u.line],['h',u.hot],['d',u.dot]])box.style.setProperty('--'+k,v);start()}).catch(e=>{console.error(e);say('書打不開。請檢查網路，再重新整理。')});
   return{destroy(){if(gone)return;gone=true;g?.destroy();g=null;box.remove()}}}
