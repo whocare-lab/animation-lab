@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>紙雕立體書・試看</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9eff5;color:#24324a;font:17px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:0 0 40px}#g{width:100%;height:min(133vw,70vh);background:#14253a;overflow:hidden}
+.p{padding:18px 20px 0}h1{font-size:1.35rem;margin:0}.s{margin:.2rem 0 1rem;color:#4d5f7a;min-height:1.6em}
+label{display:flex;align-items:center;gap:14px;font-weight:700}output{min-width:4.2em;font-variant-numeric:tabular-nums}input{flex:1;min-width:0;height:44px;accent-color:#c8627f}
+#f{margin:10px 0 0;font-variant-numeric:tabular-nums;color:#4d5f7a;font-size:.95rem}#f b{color:#24324a;font-size:1.15rem}
+.b{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}button{flex:1 1 15%;min-height:48px;border:1px solid #24324a33;border-radius:10px;background:#fff;color:inherit;font:inherit;font-weight:700;cursor:pointer}button.h{flex:2;background:#24406f;border-color:#24406f;color:#fff}button[aria-pressed=true]{border-color:#c8627f;box-shadow:inset 0 0 0 1px #c8627f}
+@media(min-width:900px){main{padding-top:24px}#g{height:640px;border-radius:14px}}
+</style></head><body><main><div id="g"></div><div class="p"><h1 id="h"></h1><p id="k"></p><p class="s" id="s"></p><p id="f" aria-live="off"></p>
+<label><output id="o"></output><input id="r" type="range" min="0" max="90" value="20" aria-label="完成題數"></label>
+<div class="b" id="b"></div><div class="b"><button class="h" id="re">重播成長</button></div></div></main>
+<script type="module">
+import {mountGarden,STAGES} from './garden.js';
+import {BOOKS,bookOf,ahead} from './books.js';
+const $=i=>document.getElementById(i),P=new URLSearchParams(location.search),BOOK=bookOf(P.get('book')).id,el=$('g');
+let ms=[],now=+(P.get('to')??20),from=+(P.get('from')??0),g;
+if(P.has('shot')){document.body.innerHTML='';document.body.append(el);el.style.cssText='width:100vw;height:100vh;border-radius:0'}
+const say=n=>ahead(BOOK,n);
+function play(a,b,still){g?.destroy();ms=[];fps();g=mountGarden(el,{book:BOOK,from:a,to:b,still,onFrame:x=>{ms.push(x);if(ms.length%8===0)fps()},onDone:()=>{document.documentElement.dataset.done=b;fps(true)}});delete document.documentElement.dataset.done;if(P.has('shot'))return;now=b;$('r').value=b;$('o').value=b+' 題';$('s').textContent=say(b);for(const x of $('b').children)x.setAttribute('aria-pressed',x.value==b)}
+window.play=play;
+// fps：動畫中即時更新，停下後顯示整段的平均與最慢的 5%
+function fps(end){const f=$('f');if(!f)return;if(ms.length<8){f.innerHTML=end?'fps：靜止畫面，沒有動畫':'fps：準備中…';return}
+  const avg=a=>a.reduce((x,y)=>x+y,0)/a.length,sl=[...ms].sort((x,y)=>y-x).slice(0,Math.ceil(ms.length*.05));
+  f.innerHTML=end?`平均 <b>${Math.round(1000/avg(ms))}</b> fps，最慢 <b>${Math.round(1000/avg(sl))}</b> fps（已停止）`:`目前 <b>${Math.round(1000/avg(ms.slice(-20)))}</b> fps`}
+if(!P.has('shot')){for(const n of STAGES){const x=document.createElement('button');x.value=x.textContent=n;x.onclick=()=>{from=n>now?now:STAGES.filter(k=>k<n).pop()??0;play(from,n)};$('b').append(x)}
+$('r').oninput=e=>$('o').value=e.target.value+' 題';$('r').onchange=e=>{const n=+e.target.value;from=Math.min(now,n);play(from,n,n<now)};
+$('re').onclick=()=>play(from<now?from:STAGES.filter(k=>k<now).pop()??0,now)}
+if($('h')){$('h').textContent=bookOf(BOOK).name;$('k').innerHTML=BOOKS.map(b=>`<a href="?book=${b.id}">${b.name}</a>`).join('　')}
+play(from,now,P.has('still'));
+</script></body></html>
