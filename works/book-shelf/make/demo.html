@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>我家的櫻花路</title>
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;overflow:hidden}
+body{background:#17304a;color:#fbf0da;font-family:"PingFang TC","Noto Sans TC","Noto Sans CJK TC",system-ui,sans-serif;display:flex;flex-direction:column}
+#v{flex:1;min-height:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}#v::-webkit-scrollbar{display:none}#v svg{display:block;height:100%;width:auto}
+#b{padding:12px 16px max(14px,env(safe-area-inset-bottom));text-align:center;background:#10243a}#t{font-size:20px;font-weight:700;min-height:1.6em;line-height:1.6}
+.r{display:flex;gap:10px;margin:10px auto 0;max-width:460px}button{font:inherit;font-weight:700;font-size:17px;min-height:50px;border-radius:12px;border:1px solid #fbf0da55;background:#234563;color:inherit;flex:1;cursor:pointer}button:focus-visible{outline:3px solid #ffd27a}button.h{background:#c8506a;border-color:#c8506a;color:#fff}
+#c{position:fixed;inset:0;display:grid;place-items:center;background:#17304a;transition:transform .9s cubic-bezier(.6,0,.2,1),opacity .9s;transform-origin:left;z-index:5}#c.go{transform:perspective(1400px) rotateY(-100deg);opacity:0;pointer-events:none}
+.bk{width:min(76vw,360px);aspect-ratio:2/3;border-radius:6px 14px 14px 6px;background:#2f5d4a;border:2px solid #d9ab5b;box-shadow:0 24px 50px #0008,inset 14px 0 18px #0003;padding:26px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}.bk h1{font-size:38px;line-height:1.3;font-weight:900}.bk svg{width:78%}.bk button{flex:none;width:100%}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="v"></div><div id="b"><p id="t" role="status">點一點風景，看它長大</p><div class="r"><button id="s" class="h" hidden>存成圖片</button><button id="z">重新開始</button></div></div>
+<div id="c"><div class="bk"><h1>我家的<br>櫻花路</h1><svg viewBox="-110 -110 220 200"><circle r="86" fill="#e9a45b"/><path d="M-10 86Q4 30-6-6L10-6Q14 40 22 86Z" fill="#5b3b46"/><g fill="#f2a9b8"><circle cx="-34" cy="-18" r="34"/><circle cx="32" cy="-24" r="38"/><circle cy="-48" r="36"/></g></svg><button class="h" id="o">翻開</button></div></div>
+<script>
+const NAME='我家的櫻花路',P=['我家門口','學校','公園','河邊','小山丘'],SAY=['門口的樹開花了','鐘聲響了','風箏飛起來了','小船出發了','整座山都是春天'];
+const W=620,H=1000,N=5,KEY='paper-book-1';let L=[0,0,0,0,0];try{L=JSON.parse(localStorage.getItem(KEY))||L}catch{}
+let sd=7;const R=()=>(sd=(sd*16807)%2147483647)/2147483647,r=(a,b)=>a+(b-a)*R();
+// 一張紙：k 站、s 第幾下上色、d 外形、c 顏色
+const p=(k,s,d,c,e='')=>`<path class="p" data-k="${k}" data-s="${s}" d="${d}" style="--c:${c}" ${e}/>`;
+const g=(x,y,s,t,e='')=>`<g transform="translate(${x} ${y}) scale(${s})" ${e}>${t}</g>`;
+const cir=(x,y,q)=>`M${x-q} ${y}a${q} ${q} 0 1 0 ${2*q} 0a${q} ${q} 0 1 0 ${-2*q} 0Z`,box=(x,y,w,h)=>`M${x} ${y}h${w}v${h}h${-w}Z`;
+const blob=(x,y,w,h,n=9)=>{let d='',q=[];for(let i=0;i<n;i++){const a=i/n*6.283;q.push([x+Math.cos(a)*w,y+Math.sin(a)*h])}d=`M${q[0]}`;for(let i=0;i<n;i++){const b=q[(i+1)%n],l=Math.hypot(b[0]-q[i][0],b[1]-q[i][1])*.58;d+=`A${l} ${l} 0 0 1 ${b}`}return d+'Z'};
+const flower=(k,x,y,q,c='#fff3ea')=>{let d='';for(let i=0;i<5;i++){const a=i*1.2566-1.57;d+=cir(x+Math.cos(a)*q,y+Math.sin(a)*q,q*.62)}return p(k,3,d,c,'data-n')};
+const tree=(k,x,y,s,c='#f0a3b4',c2='#d9607c')=>g(x,y,s,p(k,2,'M-16 0Q4-90-14-170L-70-230L-58-240L-6-196L0-260H14L16-190L70-236L82-224L26-160Q18-80 30 0Z','#5b3b46')+p(k,3,blob(-6,-300,120,62,10),c2)+p(k,3,blob(-72,-246,84,54),c)+p(k,3,blob(70,-250,92,58),c)+p(k,3,blob(4,-312,88,50),c)+[[-96,-250],[-52,-230],[-8,-322],[44,-300],[64,-240],[112,-256],[-30,-280]].map(q=>flower(k,...q,9)).join(''));
+const bush=(k,x,y,s,c)=>g(x,y,s,p(k,1,blob(0,-22,52,26,8),c)),tulip=(k,x,y,c)=>g(x,y,1,p(k,1,'M-3 0V-34H3V0Z','#4d7a4e')+p(k,1,'M-13-54L-6-44L0-58L6-44L13-54Q16-30 0-28Q-16-30-13-54Z',c));
+const house=(k,x,y,s,wall,roof)=>g(x,y,s,p(k,2,box(-100,-130,200,130),wall)+p(k,2,'M-128-126L-84-212H84L128-126Z',roof)+p(k,2,box(-24,-82,48,82),'#7a4b3a')+[-76,44].map(a=>p(k,2,box(a,-96,34,40),'#ffd98a')).join('')+p(k,2,box(54,-236,24,50),'#a65a4a'));
+const sign=(k,x,y)=>`<g transform="translate(${x} ${y})">${p(k,1,'M-52 0V70H-42V0ZM42 0V70H52V0Z','#8a5a3c')}<path class="b" d="M-92-52H92L84-24L92 4H-92L-84-24Z"/><text y="-13">${P[k]}</text></g>`;
+let far='',mid='',near='';const X=k=>k*W+W/2;
+for(let k=0;k<N;k++){const x=X(k);
+ far+=p(k,1,`M${x-W/2-90} 560Q${x-170} ${r(330,400)} ${x-20} 500Q${x+120} ${r(300,370)} ${x+W/2+90} 560V640H${x-W/2-90}Z`,['#8fb3a5','#7fa7b5','#9cb98f','#83a9bd','#a9b98c'][k]);
+ far+=g(x-150+k%2*240,r(190,240),1,p(k,1,'M-60 16Q-84 14-74-8Q-58-24-40-14Q-24-44 8-28Q34-38 40-10Q72-12 66 14Z','#fffaf0'));
+ mid+=p(k,1,`M${x-W/2-2} 600Q${x-120} ${r(560,580)} ${x} 604T${x+W/2+2} 600V1010H${x-W/2-2}Z`,['#9dba7c','#c8bf86','#88b178','#a9c08a','#93b574'][k],'data-f')}
+mid+=`<path id="road" d="M-20 812${P.map((_,k)=>`Q${k*W+W*.25} ${k%2?850:770} ${X(k)} 806T${(k+1)*W} 812`).join('')}"/>`;
+// 五站的主角景物，各不相同
+mid+=house(0,210,668,1.12,'#f3dcae','#b9524a')+tree(0,470,690,.98)+bush(0,66,700,1,'#5f8f5c')+bush(0,350,712,.8,'#79a564');
+mid+=g(W+300,676,1,p(1,2,box(-190,-150,380,150),'#f1e3c4')+p(1,2,'M-206-146L-186-178H186L206-146Z','#3f6f86')+p(1,2,box(-46,-262,92,112),'#e9cfa0')+p(1,2,'M-62-258L0-322L62-258Z','#b9524a')+p(1,2,cir(0,-208,27),'#fffaf0')+p(1,2,'M-3-226H3V-206H16V-200H-3Z','#33506e')+[-164,-112,68,120].map(a=>p(1,2,box(a,-116,40,50),'#8fc3d6')).join('')+p(1,2,box(-30,-86,60,86),'#7a4b3a'))+tree(1,W+556,706,.66,'#f5bcc6');
+mid+=g(2*W+170,690,1,p(2,2,'M-96 0L-62-190H-48L-14 0H-28L-55-150L-82 0Z','#c98a3f')+p(2,2,'M-52-184L104-22Q124-6 146-8V8Q112 8 94-8L-60-172Z','#d9605a')+p(2,2,box(-76,-206,44,18),'#33506e'))+tree(2,2*W+430,704,1.12,'#f7b4c0','#c94f72')+g(2*W+150,330,1,p(2,3,'M0-64L42 0L0 74L-42 0Z','#e8933f')+p(2,3,'M0-64L42 0H0Z','#d9524f')+p(2,3,'M-2 74Q26 110 0 140T8 200L2 201Q-16 160-6 138T-6 76Z','#33506e'));
+mid+=p(3,1,`M${3*W+10} 690Q${3*W+190} 650 ${3*W+350} 688T${4*W-12} 676V772Q${3*W+430} 748 ${3*W+280} 772T${3*W+10} 770Z`,'#5fa3b8')+g(3*W+250,668,1,p(3,2,'M-190 26Q0-120 190 26V46H160Q0-70-160 46H-190Z','#b9524a')+[-120,-60,0,60,120].map(a=>p(3,2,box(a-5,-88+Math.abs(a)*.42,10,46),'#8c3b36')).join(''))+g(3*W+350,744,1,p(3,3,'M-80-8H80L54 26H-54Z','#c98a3f')+p(3,3,'M-6-10V-124H2V-10Z','#5b3b46')+p(3,3,'M8-122Q70-70 60-20H8Z','#fffaf0'))+tree(3,3*W+540,690,.8);
+mid+=p(4,2,`M${4*W+20} 700Q${4*W+300} 380 ${5*W-10} 700V730H${4*W+20}Z`,'#93b574','data-f')+tree(4,4*W+310,560,1.02,'#f5a9ba','#cf4f70')+tree(4,4*W+110,694,.6,'#f7c4cc')+tree(4,4*W+530,694,.62,'#f7c4cc')+g(4*W+500,236,1,p(4,3,cir(0,0,56),'#efa04c'));
+for(let k=0;k<N;k++){const a=k*W;mid+=sign(k,a+[330,120,300,120,310][k],758);for(let i=0;i<9;i++){const x=a+r(20,W-20);near+=tulip(k,x,r(900,945),['#d9524f','#f0b44c','#e58aa0','#fffaf0'][i%4])}near+=bush(k,a+r(40,140),968,1.3,'#4f7f55')+bush(k,a+r(420,560),974,1.5,'#5f8f5c')}
+near+=`<path class="g" d="M-400 960${'q31-26 62 0'.repeat(66)}V1010H-400Z"/>`;
+const kid=`<g id="kid"><g><path class="w" d="M-15-26H-3V0H-15ZM3-26H15V0H3Z" fill="#33506e"/><path class="w" d="M-24-74H24L32-22H-32Z" fill="#c8506a"/><path class="w" d="M-18-76H18V-38Q0-28-18-38Z" fill="#f0b44c"/><circle class="w" cy="-98" r="25" fill="#3a2b33"/><path class="w" d="M-22-100Q0-134 22-100Z" fill="#f0b44c"/></g></g>`;
+const css=`.p{fill:#f5ead3;stroke:#4a5f86;stroke-width:2.2;stroke-linejoin:round;transition:fill .9s,stroke .9s}.p.on{fill:var(--c);stroke:#fffaf0;stroke-width:3.4}.p[data-n]{stroke-width:1.4}.p[data-n].on{stroke-width:0}.p[data-f],.p[data-f].on{stroke-width:0}.b{fill:#fbf0da;stroke:#33506e;stroke-width:3}.w{stroke:#fffaf0;stroke-width:3}.g{fill:#2f5d4a;stroke:#fffaf0;stroke-width:3}text{font:900 34px "PingFang TC","Noto Sans TC","Noto Sans CJK TC",sans-serif;fill:#263d5a;text-anchor:middle}#road{fill:none;stroke:#fbf0da;stroke-width:44;stroke-linecap:round}#kid{transition:transform 1.4s ease-in-out}.f{fill:#f5b3c1}`;
+const v=document.getElementById('v'),$=i=>document.getElementById(i),TW=N*W;
+v.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${TW} ${H}"><style>${css}</style><defs><linearGradient id="q" x2="0" y2="1"><stop stop-color="#bfdbe2"/><stop offset=".6" stop-color="#fbe6cf"/></linearGradient><filter id="d" x="-2%" y="-5%" width="104%" height="112%"><feDropShadow dx="5" dy="7" stdDeviation="4" flood-color="#1b2c44" flood-opacity=".32"/></filter></defs><rect width="${TW}" height="${H}" fill="url(#q)"/><g id="F" filter="url(#d)">${far}</g><g filter="url(#d)">${mid}</g>${kid}<g id="E" filter="url(#d)">${near}</g><g id="A"></g></svg>`;
+const svg=v.firstChild,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const paint=()=>{svg.querySelectorAll('.p').forEach(e=>e.classList.toggle('on',L[e.dataset.k]>=+e.dataset.s));$('s').hidden=!L.every(l=>l>2);try{localStorage.setItem(KEY,JSON.stringify(L))}catch{}};
+const walk=k=>$('kid').style.transform=`translate(${k*W+[180,340,140,560,150][k]}px,846px)`;
+const par=()=>{const s=v.scrollLeft/(svg.clientHeight/H);$('F').setAttribute('transform',`translate(${s*.12-60} 0)`);$('E').setAttribute('transform',`translate(${-s*.1+60} 0)`)};
+function petals(k){if(still)return;for(let i=0;i<34;i++){const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('class','f');e.setAttribute('d','M0-9Q9-3 0 9Q-9-3 0-9Z');$('A').append(e);const x=X(k)+Math.random()*560-280,y=300+Math.random()*160;e.animate([{transform:`translate(${x}px,${y}px)`,opacity:0},{opacity:1,offset:.15},{transform:`translate(${x+Math.random()*180-60}px,${y+520}px) rotate(${Math.random()*700}deg)`,opacity:0}],{duration:2600+Math.random()*2000,delay:Math.random()*700,fill:'both'}).onfinish=()=>e.remove()}}
+let sx=0;v.onpointerdown=e=>sx=e.clientX;
+v.onclick=e=>{if(Math.abs(e.clientX-sx)>10)return;const k=Math.min(N-1,Math.max(0,Math.floor((e.clientX-svg.getBoundingClientRect().left)/(svg.clientHeight/H)/W)));walk(k);if(L[k]<3){L[k]++;paint();if(L[k]===3){petals(k);$('t').textContent=SAY[k];if(L.every(l=>l>2))setTimeout(()=>{$('t').textContent='書完成了，謝謝你陪它長大';for(let i=0;i<N;i++)petals(i)},2200)}else $('t').textContent=`${P[k]}，再點 ${3-L[k]} 下`}else $('t').textContent=SAY[k]};
+v.onscroll=par;onresize=par;$('z').onclick=()=>{L=[0,0,0,0,0];paint();walk(0);v.scrollTo({left:0,behavior:'smooth'});$('t').textContent='點一點風景，看它長大'};$('o').onclick=()=>$('c').classList.add('go');
+$('s').onclick=()=>{const c=svg.cloneNode(true);c.setAttribute('width',TW);c.setAttribute('height',H);const i=new Image;i.onload=()=>{const q=document.createElement('canvas');q.width=TW;q.height=H;q.getContext('2d').drawImage(i,0,0);q.toBlob(b=>{const f=new File([b],NAME+'.png',{type:'image/png'});if(navigator.canShare?.({files:[f]}))navigator.share({files:[f]}).catch(()=>{});else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=NAME+'.png';a.click()}})};i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(c))};
+paint();walk(0);par();
+</script></body></html>
