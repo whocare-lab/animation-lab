@@ -1,14 +1,31 @@
-# 產生本資料夾的 index.html 與 README.md。改內容只改這個檔，再執行 python3 build.py
+# 產生 works/packaging/ 與 works/asic/ 的 index.html 與 README.md。改內容只改這個檔，再執行 python3 build.py
 import json,os,re
 D=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC={
+'under':('美國專利 US7262079：覆晶底部填膠','https://patents.google.com/patent/US7262079'),
+'ball1':('美國專利 US8993378：先植球的 FCBGA 流程','https://patentimages.storage.googleapis.com/3a/f5/9e/10ec3a3d90e6ab/US8993378.pdf'),
+'ball2':('美國專利 US6255143：填膠後再植球','https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6255143'),
+'mtia':('Meta MTIA 2i 論文，ISCA 2025','https://aisystemcodesign.github.io/papers/MTIA-ISCA25.pdf'),
+'nre':('Chiplet Cloud 論文，arXiv 2307.02666','https://arxiv.org/pdf/2307.02666'),
 'syn':('Synopsys：什麼是矽中介層（繁中）','https://www.synopsys.com/zh-tw/glossary/what-is-a-silicon-interposer.html'),
 'hexa':('HexaMesh 論文，arXiv 2211.13989','https://arxiv.org/pdf/2211.13989'),
 'ectc':('覆晶封裝翹曲研究，ECTC 2015','https://www.lamar.edu/engineering/_files/documents/mechanical/dr.-fan-publications/2015/ECTC%202015%20SHen.pdf'),
 'epoch':('Epoch AI：AI 晶片零組件估算方法','https://epoch.ai/data/ai-chip-components-documentation/methodology')}
 BIO='元智 DBA博士生｜教育部部定講師\n27年半導體品管副處｜元智大學業師｜明新科大講師'
 TERM=[('裸晶','裸片、裸芯片','Die'),('覆晶','倒装、倒装芯片','Flip chip'),('特定應用積體電路','专用集成电路','ASIC'),('先進封裝','先进封装','Advanced packaging'),('矽中介層','硅中介层、硅转接板','Silicon interposer'),('矽穿孔','硅通孔','TSV'),('重佈線層','重布线层、再布线层','RDL'),('高頻寬記憶體','高带宽内存','HBM'),('凸塊','凸点、凸块','Bump'),('微凸塊','微凸点','Micro bump'),('封裝基板、載板','封装基板','Substrate'),('焊球','焊球','Solder ball / BGA'),('底部填膠','底部填充胶','Underfill'),('導熱材料','热界面材料','TIM'),('散熱蓋','散热盖','Lid / IHS'),('翹曲','翘曲','Warpage'),('光罩','光罩、掩模版','Reticle / Mask'),('良率','良率','Yield')]
-B=dict(dir='packaging',vid='packaging.mp4',title='一顆晶片，其實是一棟樓',tab='先進封裝：一顆晶片，其實是一棟樓',desc='59 秒 3D 動畫與專業說明，看電力與資料怎麼流過一顆 IC。',h1=['一顆晶片，','其實是一棟樓'],aria='先進封裝逐層組裝的 3D 動畫，有配樂',extra=('../take-apart/','換你親手拆開看'),
+CMP=('兩支影片差在哪',['','一顆 ASIC 的誕生','先進封裝'],[['主題','ASIC 是什麼、怎麼裝起來','多顆晶片怎麼放進同一個封裝'],['晶片','單顆裸晶','邏輯晶片、DRAM、4 組 HBM'],['封裝','覆晶封裝 FCBGA，沒有中介層','2.5D 並排，加上中央 3D 疊合'],['裸晶下面接什麼','凸塊直接接封裝基板','微凸塊接矽中介層，再接基板'],['上蓋印記','ASIC／YZU DBA_Stone','無']])
+A=dict(dir='asic',vid='asic.mp4',title='晶片，不必什麼都會',tab='一顆 ASIC 的誕生：晶片，不必什麼都會',desc='42 秒 3D 動畫與專業說明，看一顆 ASIC 從分開的零件，到通電、加蓋，合成一顆 IC。',h1=['晶片，','不必什麼都會'],other=('../packaging/','看另一支：先進封裝'),aria='一顆 ASIC 從分開到組合的 3D 動畫，有配樂',
+foot='結構與流動皆為示意，亮度、速度與路徑經誇張處理，播放順序不代表實際製程，也不是任何廠商的產品。上蓋的 YZU DBA_Stone 是石頭哥的個人作品記號，不代表元智大學的產品。配樂預設靜音，按影片上的喇叭就能聽。',
+intro='CPU 什麼都能做，所以什麼都要準備。ASIC（特定應用積體電路）反過來，只為一種用途設計，把用不到的功能拿掉，換來更快、更省電。',
+sec=[
+('p','ASIC 是什麼',[('看用途，不看封裝','只要晶片是為特定用途設計，就是 ASIC。覆晶封裝、CoWoS 說的是怎麼把晶片裝起來，兩件事可以自由搭配。',[]),('專做一件事的好處','電路只留需要的部分，同樣的工作通常比通用晶片更省電，大量生產時單顆成本也更低。',[]),('代價是彈性和開發費','功能在設計時就定下來，需求變了很難改。開發費要先付：一篇 2023 年的論文估計，7 奈米的語言模型 ASIC 約需 3,500 萬美元。',['nre'])]),
+('l','結構，由上到下',[('散熱蓋','Lid','#d6e2f0','保護裸晶、把熱帶到外面，也能抑制基板翹曲。',['ectc']),('導熱材料','TIM','#cca8ff','填滿裸晶和散熱蓋之間的微小空隙，讓熱傳得出去。',[]),('ASIC 裸晶','ASIC die','#6eceff','電路面朝下，朝上的是平滑的矽背面。影片裡的電路分成專用運算陣列、SRAM 記憶體和 I/O，是示意配置。',[]),('底部填膠','Underfill','#ff9654','填滿凸塊之間的縫隙，分散熱脹冷縮造成的應力，保護接點。',['under']),('封裝基板','Substrate','#5cdeaa','把裸晶的細密接點，轉成電路板能接的間距。',[]),('焊球','BGA ball','#ffca70','把整顆封裝焊到電路板上，電力和對外訊號都從這裡進出。',[])]),
+('p','為什麼要「覆」晶',[('把晶片翻過來','早期多用打線：電路面朝上，用細金屬線從晶片邊緣接出來。覆晶把電路面翻過來朝下，用凸塊直接接到基板。',[]),('整面都能接線','凸塊可以鋪滿整個晶片，不只在邊緣，所以接點更多、路徑更短，供電也更穩。',[]),('散熱也比較好走','電路面朝下，矽背面就朝上，正好直接貼著導熱材料和散熱蓋。',[])]),
+('p','通電之後，三條路',[('電力（橘色）','焊球 → 基板 → 凸塊 → 裸晶，由下往上送。',[]),('資料（藍色）','在裸晶內部，SRAM 記憶體和運算陣列之間來回。離得近，就省時間也省電。',[]),('對外訊號（綠色）','裸晶 → 凸塊 → 基板 → 焊球，通往外面的電路板。',[])]),
+('p','技術人員和投資人，可以看什麼',[('翹曲與可靠度','矽的熱膨脹係數約 2.6 ppm/°C，有機基板約 15 ppm/°C，伸縮不同步會造成翹曲與凸塊開裂。填膠和散熱蓋都和這個問題有關。',['ectc']),('數量夠不夠大','ASIC 要靠出貨量攤掉開發費。用途太小或規格常變，就不一定划算。',[]),('不一定要先進封裝','不是每顆 AI 晶片都要 HBM。Meta 的 MTIA 2i 用大容量 SRAM 搭配 LPDDR，適合推薦系統的推論；但論文也說明，它的記憶體頻寬不適合大型語言模型。',['mtia']),('什麼時候要換先進封裝','當單顆裸晶不夠大，或記憶體頻寬跟不上，就會走向中介層加 HBM，也就是另一支影片的主題。',[])]),
+('n','影片簡化了什麼',['開場分解圖裡，裸晶的電路面和凸塊朝下，是組裝時的方向。中段先讓電路面朝上，是為了給您看電路，之後再翻回去接合。','尺寸、層數、凸塊數量和電路區塊都簡化過，也沒有畫出電路板。','影片先把焊球和基板合在一起。實際上，植球在前或在後，有不同做法。'],['ball1','ball2'])],
+chap=[(0,'整體分解','Exploded view','由上到下：散熱蓋、導熱材料、裸晶、基板、焊球。裸晶的電路面朝下。','#dfe7f0'),(5.4,'基板與焊球','Substrate + BGA','基板負責走線與支撐，底部焊球接到電路板。','#5cdeaa'),(9.6,'ASIC 裸晶','ASIC die','先看電路面：電路只為一種用途設計，用不到的功能就不放。','#6eceff'),(15.2,'覆晶接合','Flip chip','翻面讓電路朝下，用整片凸塊直接接上基板。','#ffca70'),(19.6,'底部填膠','Underfill','膠從一側流進縫隙，保護凸塊、分散應力。','#ff9654'),(23.2,'通電','Power on','電力往上送進裸晶，資料在記憶體與陣列間跑。','#ffbe54'),(30.2,'導熱材料','TIM','填滿裸晶與散熱蓋的縫隙，讓熱傳得出去。','#cca8ff'),(33.4,'散熱蓋','Lid','蓋上後保護裸晶，也把熱帶到外面。','#d6e2f0'),(36.6,'完成','ASIC','六個部分合成一顆，只為一種用途而生。','#dfe7f0')],dur=42)
+B=dict(other=('../asic/','看另一支：一顆 ASIC 的誕生'),dir='packaging',vid='packaging.mp4',title='一顆晶片，其實是一棟樓',tab='先進封裝：一顆晶片，其實是一棟樓',desc='59 秒 3D 動畫與專業說明，看電力與資料怎麼流過一顆 IC。',h1=['一顆晶片，','其實是一棟樓'],aria='先進封裝逐層組裝的 3D 動畫，有配樂',extra=('../take-apart/','換你親手拆開看'),
 foot='結構與流動皆為示意，亮度、速度與路徑經誇張處理，播放順序不代表實際製程，也不是任何廠商的產品。配樂預設靜音，按影片上的喇叭就能聽。',
 intro='過去一個封裝裡，通常只有一顆晶片。先進封裝把邏輯晶片、記憶體和中介層放進同一個封裝，讓它們像住在同一棟樓裡，走樓梯就能送資料，不必開車出門。',
 sec=[
@@ -31,7 +48,7 @@ def guide(P):
     used=[];h='';m=''
     def mc(ks):
         return ''.join(f' [[{used.index(k)+1}]]({SRC[k][1]})' for k in ks)
-    for s in P['sec']+[('t2','用語對照',['台灣','中國大陸','English'],TERM)]:
+    for s in P['sec']+[('t',*CMP,'',[]),('t2','用語對照',['台灣','中國大陸','English'],TERM)]:
         k,t=s[0],s[1];h+=f'<section><h2>{e(t)}</h2><div>';m+=f'\n## {t}\n\n'
         if k=='p':
             for a,b,c in s[2]:h+=f'<h3>{e(a)}</h3><p>{e(b)}{cite(c,used)}</p>';m+=f'- **{a}**：{b}{mc(c)}\n'
@@ -52,11 +69,11 @@ def page(P,script):
     g,m=guide(P);u=f'https://whocare-lab.github.io/animation-lab/works/{P["dir"]}/';ex=P.get('extra')
     html=f'''<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{P['tab']}｜石頭哥工具箱</title>
 <meta name="description" content="{P['desc']}"><meta name="author" content="石頭哥 DBA Stone"><meta name="theme-color" content="#07090d"><meta property="og:title" content="{P['title']}"><meta property="og:description" content="{P['desc']}"><meta property="og:image" content="{u}cover.jpg"><link rel="canonical" href="{u}">
-<link rel="icon" href="../../toolbox/icon.png"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="guide.css"></head><body><div class="w">
+<link rel="icon" href="../../toolbox/icon.png"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="../packaging/guide.css"></head><body><div class="w">
 <nav><a href="../../toolbox/play/">‹ 娛樂</a><a href="#guide">專業說明</a></nav>
 <video id="v" src="{P['vid']}" poster="cover.jpg" controls muted playsinline preload="metadata" aria-label="{P['aria']}"></video>
 <div class="ch" id="ch" role="group" aria-label="跳到段落"></div>
-<div class="tx"><div><h1>{''.join(f'<span>{x}</span>' for x in P['h1'])}</h1><div class="gos">{f'<a class="go" href="{ex[0]}">{ex[1]}</a>' if ex else ''}</div></div>
+<div class="tx"><div><h1>{''.join(f'<span>{x}</span>' for x in P['h1'])}</h1><div class="gos">{f'<a class="go" href="{ex[0]}">{ex[1]}</a>' if ex else ''}<a class="{'go2' if ex else 'go'}" href="{P['other'][0]}">{P['other'][1]}</a></div></div>
 <div class="now"><h2><span id="t"></span><small id="e" lang="en"></small></h2><p id="d"></p></div></div>
 <main id="guide"><p class="lead">{e(P['intro'])}</p>{g}</main>
 <footer><p>{P['foot']}</p><p><b>石頭哥</b><br><span>元智 DBA博士生</span>｜<wbr><span>教育部部定講師</span><br><span>27年半導體品管副處</span>｜<wbr><span>元智大學業師</span>｜<wbr><span>明新科大講師</span><br><a href="https://vocus.cc/salon/iiStone">方格子文章</a>　<a href="https://www.threads.net/@iistone_1">Threads</a>　<a href="https://github.com/whocare-lab/animation-lab/tree/main/works/{P['dir']}">GitHub 說明</a></p></footer></div>
@@ -65,9 +82,9 @@ def page(P,script):
 </script></body></html>
 '''
     open(f"{D}/{P['dir']}/index.html",'w').write(html)
-    open(f"{D}/{P['dir']}/README.md",'w').write(f"# {P['tab']}\n\n{P['desc']}\n\n**▶ 觀看影片與說明：<{u}>**\n\n[![影片封面](cover.jpg)]({u})\n\n{P['intro']}\n{m}\n## 使用說明\n\n{P['foot']}\n\n## 作者\n\n**石頭哥**（DBA Stone）\n\n{BIO.replace(chr(10),'  '+chr(10))}\n\n[方格子](https://vocus.cc/salon/iiStone)．[Threads](https://www.threads.net/@iistone_1)．[石頭哥工具箱](https://whocare-lab.github.io/animation-lab/toolbox/)\n")
+    open(f"{D}/{P['dir']}/README.md",'w').write(f"# {P['tab']}\n\n{P['desc']}\n\n**▶ 觀看影片與說明：<{u}>**\n\n[![影片封面](cover.jpg)]({u})\n\n{P['intro']}\n{m}\n## 使用說明\n\n{P['foot']}\n\n[{P['other'][1]}]({P['other'][0]})\n\n## 作者\n\n**石頭哥**（DBA Stone）\n\n{BIO.replace(chr(10),'  '+chr(10))}\n\n[方格子](https://vocus.cc/salon/iiStone)．[Threads](https://www.threads.net/@iistone_1)．[石頭哥工具箱](https://whocare-lab.github.io/animation-lab/toolbox/)\n")
 old=open(f'{D}/packaging/player.js').read()
 B['chap']=json.loads(re.search(r'const S=(\[\[.*?\]\]);',old).group(1).replace("'",'"'))
-for P in(B,):
+for P in(A,B):
     s=re.sub(r'const S=\[\[.*?\]\];',lambda _:'const S='+json.dumps(P['chap'],ensure_ascii=False)+';',old).replace('59.17',str(P['dur']));page(P,s)
 print('完成')

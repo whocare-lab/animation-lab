@@ -8,6 +8,7 @@ export const CATS=[
  {t:'八字五行',one:'輸入生辰，排出四柱八個字，看五行各占多少。',how:['選出生日期與時間','看五種顏色慢慢停下來','點開「怎麼算出來的」核對'],note:'生日只在你的手機計算，不上傳。',url:'../../works/wuxing-mirror/',img:'wuxing',vid:1,src:'',home:1}]},
 {id:'play',tab:'娛樂',name:'娛樂',bg:'#0d0b09',ink:'#f6efe4',hot:'#e0a24a',line:'拆解結構、觀察機械，搭電車看夕陽',tools:[
  {t:'先進封裝 3D 動畫',one:'一顆晶片，其實是一棟樓。看它疊起來、通上電，再合成一顆 IC。',how:['打開就會自動播放','點段落名稱，直接跳到那一層','按右上「專業說明」看原理，再到「拆給你看」親手拆'],note:'結構與流動皆為示意，經誇張處理。配樂預設靜音，可按喇叭打開。',url:'../../works/packaging/',img:'packaging',vid:1,src:''},
+ {t:'一顆 ASIC 的誕生 3D 動畫',one:'晶片，不必什麼都會。看一顆只專做一件事的 ASIC 怎麼合起來。',how:['打開就會自動播放','點段落名稱，直接跳到那一步','按右上「專業說明」，看 ASIC 和覆晶封裝的原理'],note:'結構與流動皆為示意，不是任何廠商的產品。配樂預設靜音，可按喇叭打開。',url:'../../works/asic/',img:'asic',vid:1,src:''},
  {t:'機械蜻蜓',one:'會拍翅膀的機械昆蟲，可以整隻展開來看。',how:['拖曳旋轉，雙指放大','按「打開胸腔」看傳動','按「展開零件」看結構'],url:'../../works/mechanical-dragonfly/',img:'dragonfly',vid:1,src:G+'mechanical-dragonfly'},
  {t:'石頭哥立體書架',one:'六本可以走進去的立體書，櫻花會開、燈會亮、島會飛。你想先翻開哪一本？',how:['想動手：選「會長大的書」，點土地看風景長大','想放鬆：選「跟著旅人走的書」，看他走完五站','長好了，按「存成圖片」分享給朋友'],url:'../../works/book-shelf/',img:'books',vid:1,src:G+'stone-exams/tree/main/garden'},
  {t:'拆給你看',one:'任何東西，都能一層一層拆成 3D 給人看，還能存成影片。',how:['選珍珠奶茶、漢堡、手機或晶片','拉動滑桿拆開，或按「從頭組裝」','到「自己做」換成你想拆的東西'],url:'../../works/take-apart/',img:'take-apart',vid:1,src:G+'animation-lab/tree/main/works/take-apart'},
