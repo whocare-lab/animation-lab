@@ -1,0 +1,8 @@
+const S=[[0,'整體分解','Exploded view','散熱蓋掀開，裡面是一層一層疊起來的晶片與基板。','#dfe7f0'],[5.3,'封裝基板','Substrate','基板支撐整個封裝，透過底部的焊球連接電路板。','#62dba3'],[9.8,'矽中介層','Silicon Interposer','矽中介層提供高密度線路，讓運算與記憶體晶片互連。','#a9bdf0'],[14.1,'高頻寬記憶體','HBM × 4','每組 HBM 內已有多層 DRAM，四組依序放到中介層兩側。','#f5b957'],[22.6,'記憶體晶片','DRAM Chip','中央另放一片 DRAM，示範記憶體與邏輯晶片垂直堆疊。','#b48af2'],[27.1,'邏輯晶片','Logic Chip','邏輯晶片落在中央 DRAM 上，最後整組展開，看清上下關係。','#63bdf5'],[35.8,'電力','Power','電力從焊球進來，穿過基板與矽中介層，送進每一顆晶片。','#ffbe54'],[40.2,'資料','Data','資料從 HBM 垂直往下，橫越中介層的細線路，再往上進邏輯晶片。','#60d6ff'],[44.5,'全速運轉','Power + Data + I/O','電力與資料同時流動，還有一路訊號通往封裝外面。','#78f5b4'],[48.9,'合成一顆 IC','Package','各層合攏，蓋上散熱蓋，就是一顆完整的 IC。','#dfe7f0']];
+const $=i=>document.getElementById(i),v=$('v'),ch=$('ch');let cur=-1;
+ch.innerHTML=S.map((s,i)=>`<button data-i="${i}" style="--k:${s[4]}">${s[1]}</button>`).join('');const B=[...ch.children];
+const at=()=>{const x=v.currentTime,D=v.duration||59.17;let k=0;S.forEach((s,i)=>{if(x>=s[0]-.06)k=i});B.forEach((b,i)=>{const e=i<S.length-1?S[i+1][0]:D;b.style.setProperty('--p',Math.max(0,Math.min(1,(x-S[i][0])/(e-S[i][0]))))});
+ if(k!==cur){cur=k;const s=S[k];$('t').textContent=s[1];$('e').textContent=s[2];$('d').textContent=s[3];document.documentElement.style.setProperty('--c',s[4]);B.forEach((b,i)=>b.setAttribute('aria-current',i===k))}};
+ch.onclick=e=>{const b=e.target.closest('button');if(b){v.currentTime=S[b.dataset.i][0];v.play().catch(()=>{})}};
+const tick=()=>{at();if(!v.paused)requestAnimationFrame(tick)};v.onplay=tick;v.onseeked=v.ontimeupdate=at;at();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)v.play().catch(()=>{});
