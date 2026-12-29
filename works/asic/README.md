@@ -56,7 +56,7 @@ CPU 什麼都能做，所以什麼都要準備。ASIC（特定應用積體電路
 | 晶片 | 單顆裸晶 | 邏輯晶片、DRAM、4 組 HBM |
 | 封裝 | 覆晶封裝 FCBGA，沒有中介層 | 2.5D 並排，加上中央 3D 疊合 |
 | 裸晶下面接什麼 | 凸塊直接接封裝基板 | 微凸塊接矽中介層，再接基板 |
-| 上蓋印記 | ASIC／YUAN ZE UNIVERSITY DBA_STONE | 無 |
+| 上蓋印記 | ASIC／YUAN ZE UNIVERSITY DBA_STONE | ADVANCED PACKAGING／YUAN ZE UNIVERSITY DBA_STONE |
 
 ## 用語對照
 
