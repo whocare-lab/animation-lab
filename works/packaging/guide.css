@@ -28,3 +28,4 @@ main ul,main ol{margin:0;padding-left:1.3em}main li{margin:.5rem 0}.src li{paddi
 .r{display:inline-block;min-width:1.5em;margin-left:.2em;padding:0 .3em;font-size:.78rem;line-height:1.5em;text-align:center;vertical-align:.25em;color:#9fd4ff;border:1px solid #9fd4ff66;border-radius:4px;text-decoration:none}
 .src li:target a{color:#ffd48a}
 @media(max-width:899px){main{margin-top:3rem}.lead{margin-bottom:2.4rem}main section{display:block;padding:2rem 0}main h2{margin-bottom:1rem}dl div{grid-template-columns:1fr}th,td{padding-right:.7rem}}
+tbody th{min-width:3.4em}
