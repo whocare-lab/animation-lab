@@ -7,6 +7,7 @@ export const CATS=[
  {t:'寶寶命名',one:'筆畫、五格先算好，再用七個問題替孩子把關。',how:['填姓氏和想到的名字','核對筆畫與五格','逐項回答七個問題'],note:'姓名只在你的手機計算，不上傳。',url:'../../works/wuxing-mirror/#name',img:'naming',vid:1,src:'',home:1},
  {t:'八字五行',one:'輸入生辰，排出四柱八個字，看五行各占多少。',how:['選出生日期與時間','看五種顏色慢慢停下來','點開「怎麼算出來的」核對'],note:'生日只在你的手機計算，不上傳。',url:'../../works/wuxing-mirror/',img:'wuxing',vid:1,src:'',home:1}]},
 {id:'play',tab:'娛樂',name:'娛樂',bg:'#0d0b09',ink:'#f6efe4',hot:'#e0a24a',line:'拆解結構、觀察機械，搭電車看夕陽',tools:[
+ {t:'枕著光飛翔 3D 展覽',one:'跟著一隻貓走進九份的山裡，四十件作品在洞窟和長廊裡發光。',how:['按「推門入山」，拖曳看四周，點地板就會走','點作品靠近看，再按「開啟鑑賞」','按「換貓」，選一隻貓陪你逛'],url:'https://todo168.org/light/',img:'light',vid:1,src:''},
  {t:'先進封裝 3D 動畫',one:'一顆晶片，其實是一棟樓。看它疊起來、通上電，再合成一顆 IC。',how:['打開就會自動播放','點段落名稱，直接跳到那一層','按右上「專業說明」看原理，再到「拆給你看」親手拆'],note:'結構與流動皆為示意，經誇張處理。配樂預設靜音，可按喇叭打開。',url:'../../works/packaging/',img:'packaging',vid:1,src:''},
  {t:'一顆 ASIC 的誕生 3D 動畫',one:'晶片，不必什麼都會。看一顆只專做一件事的 ASIC 怎麼合起來。',how:['打開就會自動播放','點段落名稱，直接跳到那一步','按右上「專業說明」，看 ASIC 和覆晶封裝的原理'],note:'結構與流動皆為示意，不是任何廠商的產品。配樂預設靜音，可按喇叭打開。',url:'../../works/asic/',img:'asic',vid:1,src:''},
  {t:'AI 加速器 ASIC 3D 動畫',one:'先進製程，還不夠。看運算裸晶和 8 組 HBM 怎麼拼成一顆 AI 晶片。',how:['打開就會自動播放','點段落名稱，直接跳到那一層','按右上「專業說明」，看 2.5D 封裝、HBM 和資料來源'],note:'結構與流動皆為示意，不是任何廠商的產品。配樂預設靜音，可按喇叭打開。',url:'../../works/ai-asic/',img:'ai-asic',vid:1,src:''},
@@ -44,7 +45,6 @@ export const CATS=[
  {t:'職涯六站地圖',one:'27 年品管路上的轉折，整理成六站職涯文章。',how:['選一個你現在的情境', '展開文章，先看一句摘要', '點標題讀原文'],url:P+'half_book_true_story/',img:'halfbook',vid:1,src:G+'half_book_true_story'},
  {t:'來料品質迴歸分析',one:'供應商的料為什麼不良特別多？從五個原因裡，找出最該先改善的那一個。',how:['先看 3D 圖，找出影響最大的原因', '拉動滑桿，看異常率怎麼變', '複製提示詞貼給 AI，做成報告、圖表或簡報'],url:P+'quality-regression-index.html/',img:'regression',vid:1,src:G+'quality-regression-index.html'},
  {t:'台積電財務圖解',one:'台積電的錢流到哪裡去了？每 100 元營收，看它像水一樣分流。',how:['先看 3D 水流，知道錢分去哪裡','選主題和年份','點水流，看金額和占比'],note:'資料為 2023 到 2025 年，不是投資建議。',url:P+'tsmc-finance/',img:'tsmc',vid:1,src:G+'tsmc-finance'},
- {t:'Claude Duet 進階用法',one:'跟著七個步驟做，讓 AI 助理一週後懂你怎麼工作。',how:['從第 1 步開始，做完按下一步', '提示詞直接複製貼上', '上手後，再搜尋 12 個進階模組'],note:'個人整理，不是 Anthropic 官方文件。',url:P+'claude-duet-advanced-framework/',img:'duet',vid:1,src:G+'claude-duet-advanced-framework'},
  {t:'ChatGPT Pro 的 100 美元 API 額度',one:'符合資格的 Pro 100 訂戶，怎麼領每月 API 額度，又能拿來做什麼。',how:['先確認 ChatGPT 帳務頁面的資格與點數福利','依影片操作建立專屬 API Key','查看 API 平台用量與到期規則'],note:'限符合資格的訂戶；Plus、Go 不包含此每月贈送額度。',url:'../../works/api-pro100/',img:'api-pro100',src:''},
  {t:'AI 雷達',one:'每週自動整理 GitHub 上實用的 AI 專案。',how:['看五個分類','從長青熱門開始挑','每週一更新'],url:P+'ai-radar/',img:'airadar',vid:1,src:G+'ai-radar'}]}];
 export const COUNT=CATS.reduce((n,c)=>n+c.tools.length,0);
