@@ -45,7 +45,7 @@ export const CATS=[
  {t:'擴容：48 張卡片',one:'把職場裡撐不住的時刻，慢慢變成承接的力量。',how:['先選「我現在遇到什麼狀況」', '左右滑動，挑一篇故事', '想讀更多就點進文章'],url:P+'growth-mind/',img:'kuorong',vid:1,src:G+'growth-mind'},
  {t:'職涯六站地圖',one:'27 年品管路上的轉折，整理成六站職涯文章。',how:['選一個你現在的情境', '展開文章，先看一句摘要', '點標題讀原文'],url:P+'half_book_true_story/',img:'halfbook',vid:1,src:G+'half_book_true_story'},
  {t:'來料品質迴歸分析',one:'供應商的料為什麼不良特別多？從五個原因裡，找出最該先改善的那一個。',how:['先看 3D 圖，找出影響最大的原因', '拉動滑桿，看異常率怎麼變', '複製提示詞貼給 AI，做成報告、圖表或簡報'],url:P+'quality-regression-index.html/',img:'regression',vid:1,src:G+'quality-regression-index.html'},
- {t:'台積電財務圖解',one:'台積電的錢流到哪裡去了？每 100 元營收，看它像水一樣分流。',how:['先看 3D 水流，知道錢分去哪裡','選主題和年份','點水流，看金額和占比'],note:'資料為 2023 到 2025 年，不是投資建議。',url:P+'tsmc-finance/',img:'tsmc',vid:1,src:G+'tsmc-finance'},
+ {t:'台積電財務圖解',one:'台積電的錢流到哪裡去了？每 100 元營收，順著流動的線條看去向。',how:['先看流動線條，知道錢分去哪裡','選主題和年份','點線條，看金額和占比'],note:'資料為 2023 到 2025 年，不是投資建議。',url:P+'tsmc-finance/',img:'tsmc',vid:1,src:G+'tsmc-finance'},
  {t:'ChatGPT Pro 的 100 美元 API 額度',one:'符合資格的 Pro 100 訂戶，怎麼領每月 API 額度，又能拿來做什麼。',how:['先確認 ChatGPT 帳務頁面的資格與點數福利','依影片操作建立專屬 API Key','查看 API 平台用量與到期規則'],note:'限符合資格的訂戶；Plus、Go 不包含此每月贈送額度。',url:'../../works/api-pro100/',img:'api-pro100',src:''},
  {t:'AI 雷達',one:'每週自動整理 GitHub 上實用的 AI 專案。',how:['看五個分類','從長青熱門開始挑','每週一更新'],url:P+'ai-radar/',img:'airadar',vid:1,src:G+'ai-radar'}]}];
 export const COUNT=CATS.reduce((n,c)=>n+c.tools.length,0);

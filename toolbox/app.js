@@ -94,11 +94,11 @@ else{// 隨機，但不和上次打開時相同
 if(own)pb.hidden=true;else{pb.onclick=()=>auto?stop():(scrollTo({top:0,behavior:still?'auto':'smooth'}),start());requestAnimationFrame(beat);
  rail.addEventListener('pointerdown',stop);rail.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))stop()},{passive:true});rail.addEventListener('focusin',stop);$('q').addEventListener('focus',stop);$('pv').addEventListener('click',stop);$('nx').addEventListener('click',stop);if(matchMedia('(hover:hover)').matches){rail.onpointerenter=()=>hov=true;rail.onpointerleave=()=>hov=false}
  $('dio').addEventListener('pointerdown',()=>hov=true);for(const e of['pointerup','pointercancel'])addEventListener(e,()=>{if(!rail.matches(':hover'))hov=false})}
-// 首頁小聲播放石頭哥寫的歌：音檔本身已調小（iPhone 不能用程式調音量）。瀏覽器不准一打開就出聲，所以第一次點畫面時才開始；按過關閉就記住
-if(!own){const SG=[['sunset','牽妳看每一場日落'],['cape','海角邊的微笑'],['water','半杯溫水']],b=$('sg'),g=$('sn'),au=new Audio();au.preload='none';let i=Math.random()*SG.length|0,off=false;try{off=localStorage.getItem('box-song')==='off'}catch{}
- const set=()=>{au.src=`${root}../works/cinema/${SG[i][0]}-soft.m4a`;g.textContent=SG[i][1];g.href=`${root}../works/cinema/#${SG[i][0]}`},ui=()=>{const y=!au.paused;b.textContent=y?'♪ 關閉':'♪ 聽我寫的歌';b.setAttribute('aria-label',y?'關閉歌曲':'小聲播放石頭哥寫的歌');b.classList.toggle('on',y);g.hidden=!y};
- const keep=x=>{off=x;try{localStorage.setItem('box-song',x?'off':'on')}catch{}},play=()=>au.play().catch(()=>{});set();ui();au.onplay=au.onpause=ui;au.onended=()=>{i=(i+1)%SG.length;set();play()};
+// 首頁小聲播放石頭哥寫的歌：音檔本身已調小（iPhone 不能用程式調音量）。瀏覽器不准一打開就出聲，所以第一次點畫面時才開始；一打開先試播，被擋就等第一次點；按過關閉，這次瀏覽就不再響
+if(!own){const SG=[['fly','枕著光飛翔',1],['lamp','萬家燈火不及妳',1],['sunset','牽妳看每一場日落'],['cape','海角邊的微笑'],['water','半杯溫水']],b=$('sg'),g=$('sn'),au=new Audio();au.preload='none';let i=0,off=false;try{off=sessionStorage.getItem('box-song')==='off'}catch{}
+ const set=()=>{au.src=`${root}../works/cinema/${SG[i][0]}-soft.m4a`;g.textContent=SG[i][1];SG[i][2]?g.removeAttribute('href'):g.href=`${root}../works/cinema/#${SG[i][0]}`},ui=()=>{const y=!au.paused;b.textContent=y?'♪ 關閉':'♪ 聽我寫的歌';b.setAttribute('aria-label',y?'關閉歌曲':'小聲播放石頭哥寫的歌');b.classList.toggle('on',y);g.hidden=!y};
+ const keep=x=>{off=x;try{sessionStorage.setItem('box-song',x?'off':'on')}catch{}},play=()=>au.play().catch(()=>{});set();ui();au.onplay=au.onpause=ui;au.onended=()=>{i=(i+1)%SG.length;set();play()};
  b.onclick=()=>{if(au.paused){keep(false);play()}else{keep(true);au.pause()}};
  const first=e=>{if(off||!au.paused){if(!au.paused)rm();return}if(e.target.closest?.('#sg,a,[data-lock],dialog,input'))return;play().then(()=>{if(!au.paused)rm()})},rm=()=>{for(const t of['click','keydown'])removeEventListener(t,first,true)};
- if(!navigator.connection?.saveData)for(const t of['click','keydown'])addEventListener(t,first,true);
+ if(!navigator.connection?.saveData){for(const t of['click','keydown'])addEventListener(t,first,true);if(!off)play()}
  let was=false;document.addEventListener('visibilitychange',()=>{if(document.hidden){was=!au.paused;au.pause()}else if(was&&!off)play()});addEventListener('pagehide',()=>au.pause())}
