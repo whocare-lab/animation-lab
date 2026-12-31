@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>晶片怎麼組起來？｜石頭哥工具箱</title>
+<meta name="description" content="從單顆裸晶、記憶體堆疊到 AI 加速器，用三支 3D 動畫看懂封裝的差異。">
+<link rel="icon" href="../icon.png">
+<style>
+*{box-sizing:border-box}
+body{background:#100e0d;color:#faf6ef;font:clamp(17px,1.15vw,22px)/1.65 system-ui,sans-serif;margin:0}
+main{width:min(92%,1640px);margin:auto}
+a{color:#edc091;display:inline-flex;align-items:center;min-height:48px;text-underline-offset:.25em}
+header,footer{display:flex;justify-content:space-between;align-items:center;padding:14px 0;flex-wrap:wrap;color:#ddc9b2}
+header{border-bottom:1px solid #534639}
+h1{font-size:clamp(32px,4.3vw,82px);line-height:1.2;letter-spacing:.03em;margin:.72em 0 .28em}
+p{margin:0 0 1.4em;color:#d5c9bf}
+section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw}
+article{display:flex;flex-direction:column}
+article>a{display:block;text-decoration:none;color:inherit}
+img,video{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:#070605;border-radius:6px}
+h2{font-size:clamp(24px,1.7vw,34px);margin:.5em 0 .1em}
+small{display:block;font-size:1em;color:#efbf85;margin-top:.65em}
+dl{margin:auto 0 1em}
+dl div{display:flex;border-top:1px solid #494038;padding:.45em 0}
+dt{min-width:3em;color:#d6bda2}
+dd{margin:0}
+b{display:inline-block;color:#140e09;background:#e6b780;padding:.55em 1em;border-radius:5px}
+a:hover b{background:#ffdaaf}
+a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+footer{margin:2em 0;border-top:1px solid #534639}
+@media(max-width:920px){section{grid-template-columns:1fr;gap:44px}main{width:min(90%,600px)}}
+</style>
+</head>
+<body><main>
+<header><a href="../play/">回石頭哥工具箱</a><span>半導體教室</span></header>
+<h1>晶片怎麼組起來？</h1>
+<p>先看單顆裸晶怎麼接上基板，再看記憶體如何堆疊，最後看 AI 加速器怎麼搬運資料。</p>
+<section aria-label="晶片封裝動畫">
+<article>
+<a href="../../works/asic/"><video poster="../img/asic.webp" aria-hidden="true" muted loop playsinline preload="none" data-video="../img/asic.mp4"></video>
+<small>01　／　42 秒</small><h2>一顆 ASIC 的誕生</h2><p>看單顆裸晶怎麼翻面，讓凸塊對準基板。</p></a>
+<dl><div><dt>主題</dt><dd>ASIC 是什麼、怎麼裝起來</dd></div><div><dt>晶片</dt><dd>單顆裸晶</dd></div><div><dt>封裝</dt><dd>覆晶封裝 FCBGA，沒有中介層</dd></div><div><dt>接點</dt><dd>凸塊直接接封裝基板</dd></div><div><dt>適合</dt><dd>想先弄懂 ASIC</dd></div></dl><a href="../../works/asic/" aria-label="觀看一顆 ASIC 的誕生"><b>觀看動畫　→</b></a>
+</article>
+<article>
+<a href="../../works/packaging/"><video poster="../img/packaging.webp" aria-hidden="true" muted loop playsinline preload="none" data-video="../img/packaging.mp4"></video>
+<small>02　／　59 秒</small><h2>先進封裝</h2><p>看晶片左右並排，以及上下疊合的差別。</p></a>
+<dl><div><dt>主題</dt><dd>多顆晶片怎麼放進同一個封裝</dd></div><div><dt>晶片</dt><dd>邏輯晶片、DRAM、4 組 HBM</dd></div><div><dt>封裝</dt><dd>2.5D 並排，加上中央 3D 疊合</dd></div><div><dt>接點</dt><dd>微凸塊接矽中介層，再接基板</dd></div><div><dt>適合</dt><dd>想看晶片內部怎麼堆疊</dd></div></dl><a href="../../works/packaging/" aria-label="觀看先進封裝"><b>觀看動畫　→</b></a>
+</article>
+<article>
+<a href="../../works/ai-asic/"><video poster="../img/ai-asic.webp" aria-hidden="true" muted loop playsinline preload="none" data-video="../img/ai-asic.mp4"></video>
+<small>03　／　60 秒</small><h2>AI 加速器 ASIC</h2><p>看運算裸晶與八組記憶體如何交換資料。</p></a>
+<dl><div><dt>主題</dt><dd>AI 晶片為什麼需要先進封裝</dd></div><div><dt>晶片</dt><dd>單顆大型運算裸晶、8 組 HBM</dd></div><div><dt>封裝</dt><dd>2.5D 並排，CoWoS 類架構</dd></div><div><dt>接點</dt><dd>微凸塊接矽中介層，再接基板</dd></div><div><dt>適合</dt><dd>關心 AI 算力與先進製程</dd></div></dl><a href="../../works/ai-asic/" aria-label="觀看AI 加速器 ASIC"><b>觀看動畫　→</b></a>
+</article>
+</section>
+<footer><a href="https://vocus.cc/user/@iiStone">創作者：石頭哥/元智DBA博士生</a><span>教學示意，比例與組裝順序經過簡化。</span></footer>
+</main>
+<script>
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData && 'IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{
+   for(const {target:v,isIntersecting} of entries){
+     if(!isIntersecting||document.hidden){v.pause();continue}
+     if(!v.src)v.src=v.dataset.video
+     v.play().catch(()=>{})
+   }
+ })
+ const clips=document.querySelectorAll('video')
+ clips.forEach(v=>observer.observe(v))
+ document.addEventListener('visibilitychange',()=>{
+   for(const v of clips){if(document.hidden){v.pause();observer.unobserve(v)}else observer.observe(v)}
+ })
+}
+</script>
+</body></html>

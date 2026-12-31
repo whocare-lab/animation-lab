@@ -140,3 +140,4 @@ body{transition:background-color .6s,color .45s}
 @media(max-width:365px){
  body:has(#c-luck[aria-selected=true]) h1{font-size:2.1rem}
 }
+#tools .nt .ic-guide{color:var(--hot);display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
