@@ -41,7 +41,7 @@ def page(P,script):
     html=f'''<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{P['tab']}｜石頭哥工具箱</title>
 <meta name="description" content="{P['desc']}"><meta name="author" content="石頭哥 DBA Stone"><meta name="theme-color" content="#07090d"><meta property="og:title" content="{P['title']}"><meta property="og:description" content="{P['desc']}"><meta property="og:image" content="{u}cover.jpg"><link rel="canonical" href="{u}">
 <link rel="icon" href="icon.png"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="guide.css"></head><body><div class="w">
-<nav><a href="../../toolbox/play/">‹ 娛樂</a><a href="#guide">專業說明</a></nav>
+<nav><a href="https://www.todo168.org/">‹ 枕著光飛翔</a><a href="#guide">專業說明</a></nav>
 <video id="v" src="{P['vid']}" poster="cover.jpg" controls muted playsinline preload="metadata" aria-label="{P['aria']}"></video>
 <div class="ch" id="ch" role="group" aria-label="跳到段落"></div>
 <div class="tx"><div><h1>{''.join(f'<span>{x}</span>' for x in P['h1'])}</h1><div class="gos">{''.join(f'<a class="go2" href="{a}">{b}</a>' for a,b in P['links'])}</div></div>
