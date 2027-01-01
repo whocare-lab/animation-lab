@@ -42,4 +42,5 @@ const show=k=>{i=k;const u=U[k],vid=!!u.v;[...$('tabs').children].forEach((b,j)=
 $('tabs').innerHTML=U.map((u,k)=>`<button role="tab" id="t${k}" aria-controls="pn">${u.n}</button>`).join('');$('tabs').onclick=e=>{const b=e.target.closest('button');b&&show(+b.id.slice(1))};$('tabs').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();show((i+d+6)%6);$('t'+i).focus()}};$('f').oninput=fill;$('f').onsubmit=e=>e.preventDefault();
 document.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const p=$(b.dataset.k),t=p.textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy')}b.textContent=ok?'已複製':'請長按複製';$('sr').textContent=ok?'提示詞已複製':'無法自動複製，文字已選取';clearTimeout(b.t);b.t=setTimeout(()=>b.textContent='複製',1800)});
 show(Math.min(5,Math.max(0,(parseInt(location.hash.slice(1))||1)-1)));window.__app={C,show,P};
-</script></body></html>
+</script><script>/* 嵌在〈枕著光飛翔〉展覽裡時，外部連結改開新分頁：有些網站不允許被嵌入 */if(self!==top)document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&/^http/.test(a.href)&&a.host!==location.host&&!/\.zip$/.test(a.pathname)){a.target="_blank";a.rel="noopener"}},true)</script>
+</body></html>

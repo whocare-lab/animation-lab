@@ -92,4 +92,5 @@ let slow=true,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,th=.9,i
 $('cut').onclick=()=>{cutT=cutT?0:1;ui()};$('ex').onclick=()=>{exT=exT?0:1;ui()};$('slow').onclick=()=>{slow=!slow;ui()};$('run').onclick=()=>{run=!run;ui()};$('home').onclick=()=>{v={...H0};exT=0;ui()};addEventListener('resize',view);ui();
 let last=performance.now();const draw=()=>{pose(th);view();rd.render(sc,cam);labels()};window.__app={draw,set:o=>{if('th'in o)th=o.th;if('cut'in o)cutK=cutT=o.cut;if('ex'in o)exK=exT=o.ex;if(o.v)v={...v,...o.v};ui();draw()},cv,check:()=>{const R=[1e9,-1e9];err0=0;for(let i=0;i<360;i++){pose(i/57.29578);wings.forEach(w=>{if(w.sd>0&&w.k===0){R[0]=Math.min(R[0],w.r);R[1]=Math.max(R[1],w.r)}})}return[err0,R[0]*57.3,R[1]*57.3]}};
 if(!window.__still)(function loop(n){requestAnimationFrame(loop);const d=Math.min(.05,(n-last)/1000);last=n;if(document.hidden)return;if(run){th+=d*(slow?2.6:13);idleT+=d;if(idleT>0)v.t+=d*.1}cutK+=(cutT-cutK)*Math.min(1,d*5);exK+=(exT-exK)*Math.min(1,d*3);draw()})(last)})();
-</script></body></html>
+</script><script>/* 嵌在〈枕著光飛翔〉展覽裡時，外部連結改開新分頁：有些網站不允許被嵌入 */if(self!==top)document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&/^http/.test(a.href)&&a.host!==location.host&&!/\.zip$/.test(a.pathname)){a.target="_blank";a.rel="noopener"}},true)</script>
+</body></html>

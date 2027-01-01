@@ -106,4 +106,5 @@ let cut=true,slow=true,run=!matchMedia('(prefers-reduced-motion:reduce)').matche
 $('cut').onclick=()=>{cut=!cut;ui()};$('slow').onclick=()=>{slow=!slow;ui()};$('run').onclick=()=>{run=!run;ui()};$('home').onclick=()=>{v={...H0};view()};addEventListener('resize',view);ui();view();
 let last=performance.now();const draw=()=>{pose(th);rd.render(sc,cam)};window.__v8={draw,set:(o)=>{if('th'in o)th=o.th;if('cut'in o){cut=o.cut;ui()}if(o.v)v={...v,...o.v};view();draw()},cyl,R,L};
 if(!window.__still)(function loop(n){requestAnimationFrame(loop);const d=Math.min(.05,(n-last)/1000);last=n;if(run)th+=d*(slow?1.6:9);draw()})(last)})();
-</script></body></html>
+</script><script>/* 嵌在〈枕著光飛翔〉展覽裡時，外部連結改開新分頁：有些網站不允許被嵌入 */if(self!==top)document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&/^http/.test(a.href)&&a.host!==location.host&&!/\.zip$/.test(a.pathname)){a.target="_blank";a.rel="noopener"}},true)</script>
+</body></html>

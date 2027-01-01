@@ -26,5 +26,6 @@
   <body>
     <div id="root"></div>
     <dialog aria-label="手札預覽"><form method="dialog"><strong>手札預覽</strong><button>關閉</button></form><p>點選單頁下載，也可以長按圖片儲存。</p><section></section></dialog>
-  </body>
+  <script>/* 嵌在〈枕著光飛翔〉展覽裡時，外部連結改開新分頁：有些網站不允許被嵌入 */if(self!==top)document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&/^http/.test(a.href)&&a.host!==location.host&&!/\.zip$/.test(a.pathname)){a.target="_blank";a.rel="noopener"}},true)</script>
+</body>
 </html>

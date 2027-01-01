@@ -92,4 +92,5 @@ $('sv').onclick=async()=>{await document.fonts.ready;const c=document.createElem
  t('創作者：石頭哥/元智DBA博士生　傳統文化體驗，僅供自我提問',80,1285,28,'#c6b9a3',400,'"Noto Sans TC",sans-serif');
  c.toBlob(async b=>{const f=new File([b],'易經卜卦.png',{type:'image/png'});if(/iphone|ipad|android/i.test(navigator.userAgent)&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)})};
 window.__app={cast,GUA,show,see:i=>see(i),V:()=>V};
-</script></body></html>
+</script><script>/* 嵌在〈枕著光飛翔〉展覽裡時，外部連結改開新分頁：有些網站不允許被嵌入 */if(self!==top)document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&/^http/.test(a.href)&&a.host!==location.host&&!/\.zip$/.test(a.pathname)){a.target="_blank";a.rel="noopener"}},true)</script>
+</body></html>
