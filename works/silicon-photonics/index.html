@@ -70,4 +70,5 @@ nav.onchange=()=>{
 v.onloadedmetadata=()=>{if(pending!==null){v.currentTime=pending;pending=null}}
 v.ontimeupdate=()=>select(steps.filter(s=>s[0]<=v.currentTime+.001).length-1);select(0)
 document.getElementById('copy').onclick=async e=>{const b=e.currentTarget,p=document.getElementById('prompt');try{await navigator.clipboard.writeText(p.textContent);b.textContent='已複製'}catch{window.getSelection().selectAllChildren(p);b.textContent='請複製選取的文字'}}
-</script></body></html>
+</script><script>/* 嵌在〈枕著光飛翔〉展覽裡時，外部連結改開新分頁：有些網站不允許被嵌入 */if(self!==top)document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&/^http/.test(a.href)&&a.host!==location.host&&!/\.zip$/.test(a.pathname)){a.target="_blank";a.rel="noopener"}},true)</script>
+</body></html>
