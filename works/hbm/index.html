@@ -21,7 +21,7 @@ button{cursor:pointer}button[aria-current="true"],button[aria-pressed="true"]{co
 <main>
 <header><a href="https://www.todo168.org/">‹ 枕著光飛翔</a></header>
 <h1>獨立 HBM IC｜八層堆疊與模封</h1>
-<video id="film" aria-label="獨立 HBM 八層 IC 四幕封裝動畫" controls autoplay playsinline muted loop preload="metadata" poster="cover.jpg" src="hbm-complete-lesson.mp4"></video>
+<video id="film" aria-label="獨立 HBM 八層 IC 四幕封裝動畫" controls autoplay playsinline muted loop preload="metadata" poster="cover.jpg" src="hbm-complete-lesson.mp4?v=music1"></video>
 <nav class="steps" aria-label="四幕跳播">
 <button type="button" data-start="0">01 完整外觀</button>
 <button type="button" data-start="4">02 模封透明化</button>
@@ -29,8 +29,9 @@ button{cursor:pointer}button[aria-current="true"],button[aria-pressed="true"]{co
 <button type="button" data-start="26.833333">04 接合與模封</button>
 </nav>
 <div class="actions">
+<button type="button" id="sound">開啟配樂</button>
 <button type="button" id="loop" aria-pressed="true">循環播放</button>
-<a id="download" href="hbm-complete-lesson.mp4" download="hbm-complete-lesson.mp4">下載 MP4</a>
+<a id="download" href="hbm-complete-lesson.mp4?v=music1" download="hbm-complete-lesson.mp4">下載 MP4</a>
 <a href="scenes.jpg">查看教學截圖</a>
 <a href="../../toolbox/ic/">半導體科普教室</a></div>
 <p id="summary" class="notes"></p>
@@ -46,6 +47,22 @@ const descriptions = [
 ]
 const summary = document.querySelector('#summary')
 const loop = document.querySelector('#loop')
+const sound = document.querySelector('#sound')
+function updateSoundLabel() {
+  sound.textContent = video.muted || video.volume === 0 ? '開啟配樂' : '關閉配樂'
+}
+sound.addEventListener('click', () => {
+  if (video.muted || video.volume === 0) {
+    if (video.volume === 0) video.volume = 1
+    video.muted = false
+    video.play().catch(() => {})
+  } else {
+    video.muted = true
+  }
+  updateSoundLabel()
+})
+video.addEventListener('volumechange', updateSoundLabel)
+updateSoundLabel()
 const download = document.querySelector('#download')
 if (video.src.startsWith('data:')) {
   download.addEventListener('click', async (event) => {
