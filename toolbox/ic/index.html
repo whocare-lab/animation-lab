@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>半導體科普教室</title>
-<meta name="description" content="從單顆裸晶、記憶體堆疊到 AI 加速器與矽光子，用四支 3D 動畫看懂封裝的差異。">
+<meta name="description" content="從單顆裸晶、記憶體堆疊到 AI 加速器與矽光子，用五支 3D 動畫看懂封裝的差異。">
 <link rel="icon" href="../icon.png">
 <style>
 *{box-sizing:border-box}
@@ -35,7 +35,7 @@ footer{margin:2em 0;border-top:1px solid #534639}
 <body><main>
 <header><a href="https://www.todo168.org/">‹ 枕著光飛翔</a><span>半導體科普教室</span></header>
 <h1>晶片怎麼組起來？</h1>
-<p>先看單顆裸晶怎麼接上基板，再看記憶體如何堆疊，再從 AI 加速器看到矽光子接收器，追蹤資料如何在光與電之間轉換。</p>
+<p>從 ASIC 與先進封裝出發，看 AI 加速器如何連接記憶體、矽光子接收器如何把光轉成電，以及獨立 HBM 如何從八層裸晶封裝成形。</p>
 <section aria-label="晶片封裝動畫">
 <article>
 <a href="../../works/asic/"><video poster="../img/asic.webp" aria-hidden="true" muted loop playsinline preload="none" data-video="../img/asic.mp4"></video>
@@ -53,9 +53,15 @@ footer{margin:2em 0;border-top:1px solid #534639}
 <dl><div><dt>主題</dt><dd>AI 晶片為什麼需要先進封裝</dd></div><div><dt>晶片</dt><dd>單顆大型運算裸晶、8 組 HBM</dd></div><div><dt>封裝</dt><dd>2.5D 並排，CoWoS 類架構</dd></div><div><dt>接點</dt><dd>微凸塊接矽中介層，再接基板</dd></div><div><dt>適合</dt><dd>關心 AI 算力與先進製程</dd></div></dl><a href="../../works/ai-asic/" aria-label="觀看AI 加速器 ASIC"><b>觀看動畫　→</b></a>
 </article>
 <article>
-<a href="../../works/silicon-photonics/"><video poster="../../works/silicon-photonics/cover.jpg" aria-hidden="true" muted loop playsinline preload="none" data-video="../../works/silicon-photonics/preview-v3.mp4"></video>
-<small>04　／　45 秒</small><h2>矽光子接收器</h2><p>為什麼底填膠要流進接點之間，卻要避開光纖接口？</p></a>
+<a href="../../works/silicon-photonics/"><video poster="../../works/silicon-photonics/cover-v4.jpg" aria-hidden="true" muted loop playsinline preload="none" data-video="../../works/silicon-photonics/preview-v4.mp4"></video>
+<small>04　／　45 秒</small><h2>矽光子接收器</h2><p>從側向入纖到差動電訊號輸出，看完整接收引擎如何封裝與散熱。</p></a>
 <dl><div><dt>主題</dt><dd>接收器封裝與光電轉換</dd></div><div><dt>晶片</dt><dd>光子晶片與電子晶片</dd></div><div><dt>封裝</dt><dd>覆晶堆疊，光纖從側邊接入</dd></div><div><dt>接點</dt><dd>微凸塊接合，底填膠保護接點</dd></div><div><dt>適合</dt><dd>想了解光通訊與散熱設計</dd></div></dl><a href="../../works/silicon-photonics/" aria-label="觀看矽光子接收器"><b>觀看動畫　→</b></a>
+</article>
+<article>
+<a href="../../works/hbm/"><video poster="../../works/hbm/cover.jpg" aria-hidden="true" muted loop playsinline preload="none" data-video="../../works/hbm/preview.mp4"></video>
+<small>05　／　約 41 秒</small><h2>獨立 HBM IC</h2><p>拆開八層 DRAM，追蹤供電、資料與熱，再看裸晶如何封裝成形。</p></a>
+<dl><div><dt>主題</dt><dd>HBM 堆疊、模封與傳輸路徑</dd></div><div><dt>晶片</dt><dd>八層 DRAM 與基底裸晶</dd></div><div><dt>封裝</dt><dd>模封型底填示意</dd></div><div><dt>接點</dt><dd>TSV、層間微凸塊與底部對外接點</dd></div></dl>
+<a href="../../works/hbm/" aria-label="觀看獨立 HBM IC"><b>觀看動畫　→</b></a>
 </article>
 </section>
 <footer><a href="https://vocus.cc/user/@iiStone">創作者：石頭哥/元智DBA博士生</a><span>教學示意，比例與組裝順序經過簡化。</span></footer>

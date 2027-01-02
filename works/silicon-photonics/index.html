@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="zh-Hant-TW"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>矽光子接收器｜七步看懂光電封裝 · 石頭哥工具箱</title>
-<meta name="description" content="45 秒 3D 動畫。從電子晶片覆晶接合、樹脂毛細填充與固化，到散熱、對光與訊號輸出。">
-<meta property="og:image" content="https://whocare-lab.github.io/animation-lab/works/silicon-photonics/cover.jpg">
+<title>矽光子接收器｜六幕看懂光接收引擎 · 石頭哥工具箱</title>
+<meta name="description" content="45 秒 3D 動畫。看完整接收引擎、側向入纖、光電轉換、封裝保護與散熱。">
+<meta property="og:image" content="https://whocare-lab.github.io/animation-lab/works/silicon-photonics/cover-v4.jpg">
 <link rel="icon" href="../../toolbox/icon.png">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#f6f5f1;background:radial-gradient(ellipse at 75% 0,#152331,transparent 56%) #070b10;font:clamp(20px,1.16vw,25px)/1.65 system-ui,sans-serif}
@@ -19,24 +19,20 @@ label{margin-right:.5em}#topic{font-size:clamp(26px,2.6vw,42px)}#note{font-size:
 </style></head>
 <body><main>
 <header><a href="https://www.todo168.org/">‹ 枕著光飛翔</a><small>半導體科普教室　／　04</small></header>
-<div class="bar"><h1>矽光子接收器</h1><b>3D　／　45 秒</b></div>
+<div class="bar"><h1>矽光子接收器</h1><b>V4　／　45 秒</b></div>
 <article><div>
-<video id="film" controls autoplay muted playsinline preload="metadata" poster="cover.jpg" aria-label="矽光子接收器七步組裝示意，含配樂及畫面文字">
-<source src="receiver-v3.mp4" type="video/mp4"><track kind="captions" srclang="zh-TW" label="繁體中文" src="zh.vtt">
+<video id="film" controls autoplay muted playsinline preload="metadata" poster="cover-v4.jpg" aria-label="矽光子接收器 V4 六幕封裝示意，含配樂及畫面文字">
+<source src="optical-receiver-v4.mp4" type="video/mp4"><track kind="captions" srclang="zh-TW" label="繁體中文" src="zh-v4.vtt">
 </video>
-<div class="links"><a download href="receiver-v3.mp4">下載配樂版 MP4</a><a href="layers.png">查看分解圖</a><a href="#guide">專業說明 ↓</a></div>
+<div class="links"><a download href="optical-receiver-v4.mp4">下載配樂版 MP4</a><a href="scenes-v4.jpg">查看六幕截圖</a><a href="#guide">專業說明 ↓</a></div>
 </div><div><label for="chapter">跳至段落</label> <select id="chapter"></select>
-<section id="explain"><h2 id="topic">光在哪裡變成電？</h2><p id="note">從左側的光纖開始，找到光子晶片上的鍺光偵測器。選取段落即可從該處播放。</p></section></div></article>
-<details id="guide" open><summary>底填膠該流到哪裡？</summary>
-<p>看第 2 步的橘色樹脂。電子晶片完成覆晶接合後，從一側點入底填膠，靠毛細作用讓樹脂流入微凸塊之間，再依材料條件固化。固化後的樹脂能分散熱膨脹差異造成的應力。</p>
-<p>光子晶片左邊留給光纖對準。製程要控制點膠量、流動邊界及溢膠，避免底填膠污染光學端面。本例採局部底填，不做整顆模封。光纖固定時可另用符合光學設計的膠材。</p>
-</details>
-<details><summary>為什麼還要導熱介面、金屬蓋和散熱片？</summary>
-<p>淺藍色導熱介面材料（TIM）塗在電子晶片背面，填補與金屬蓋之間的微小空隙。金屬蓋把熱擴散到較大面積，散熱片則以鰭片增加空氣接觸面。兩者間的第二層熱介面簡化成薄層。</p></details>
-<details><summary>三條路徑與示意限制</summary>
-<p>粉紅色代表電源與回流，藍色代表光纖及矽波導中的光，金色代表偵測器產生的光電流和轉阻放大器（TIA）輸出的電壓訊號。分段隱藏路徑時仍持續供電。</p>
-<p>本片選用電子晶片覆晶於光子晶片的接收端示例，電子晶片朝上是素面矽背，電路朝下。此例的輸出經微凸塊、光子晶片的垂直導通孔、背面配線及封裝基板到達焊球。供電由焊球送入，接地提供回流路徑。開頭分解圖用來辨識結構，底部焊球已畫出，不表示植球時點。半透明效果用來展示內部結構，固化變色是示意。</p>
-<p>晶片外觀、尺寸、光色、速度及配線經簡化。影片省略製程條件、檢測、光纖固定與返修細節。這是綜合公開原理的教學模型，實際順序依材料和產品設計而異。</p></details>
+<section id="explain"><h2 id="topic">光在哪裡變成電？</h2><p id="note">從完整封裝外觀開始。選取段落即可跳播。</p></section></div></article>
+<details id="guide" open><summary>側邊光纖如何接到光子晶片？</summary>
+<p>光纖穿過側壁的開口，由固定座與應力釋放套維持對準。輸入光在 PIC 端面耦合進入矽波導。局部底填可保護微凸塊，光學耦合區須保持淨空。</p></details>
+<details><summary>鍺光偵測器與 TIA 怎麼分工？</summary>
+<p>波導將光送入鍺光偵測器，偵測器將光轉為電流。EIC 內的轉阻放大器（TIA）將電流轉為電壓，經垂直互連和基板輸出。</p></details>
+<details><summary>上蓋如何保護與散熱？</summary>
+<p>金屬上蓋封合保護腔的周界。導熱材料填補 EIC 矽背與上蓋間的微小空隙，讓熱傳至金屬蓋與鰭片。本片採用簡化的單通道直檢接收模型，尺寸、配線、熱流和光色均為示意。</p></details>
 <details><summary>影片練習｜複製入門提示詞</summary><pre id="prompt">製作十秒橫式 3D 教學動畫，鏡頭斜俯拍。呈現電子晶片覆晶接合在光子晶片上，從右側點入琥珀色底填膠。讓上層晶片暫時透明，看見樹脂沿微凸塊間隙流動、固化。左側光纖耦合區保持淨空，收尾切回完整組件。深色攝影棚，柔和金屬反射。</pre><button id="copy">複製練習提示詞</button><p>供短片練習，生成後請核對元件方向和膠體位置。</p></details>
 <details><summary>資料來源與延伸閱讀</summary><ol>
 <li><a href="https://www.imec-int.com/en/imec-magazine/imec-magazine-december-2019/silicon-photonics-technology-for-next-generation-datacenter-interconnect">imec｜矽光子、邊緣耦合與覆晶整合</a></li>
@@ -48,18 +44,47 @@ label{margin-right:.5em}#topic{font-size:clamp(26px,2.6vw,42px)}#note{font-size:
 <footer><a href="https://vocus.cc/user/@iiStone">創作者：石頭哥/元智DBA博士生</a><a href="../../toolbox/ic/">半導體科普教室</a></footer></main>
 <script>
 const steps=[
-[0,'拆開看結構','光在哪裡變成電？','先找左側的光纖，再找光子晶片上的鍺光偵測器。點選步驟可跳到對應畫面。'],
-[6.5,'覆晶接合','接點朝哪邊？','電子晶片的接點朝下，讓微凸塊與光子晶片的焊墊對準並接合。'],
-[9.5,'底部填膠','樹脂沿間隙流動','從右側點膠，觀察毛細流動及固化。左側的光學耦合區保持淨空。'],
-[14.5,'接合基板','晶片組一起移動','將接合完成的光電晶片組放上基板，連接底部配線。'],
-[17.5,'導熱介面','熱從哪裡出去？','導熱介面材料填補電子晶片背面與金屬蓋之間的空隙。'],
-[21.5,'金屬散熱蓋','金屬蓋向下接合','金屬散熱蓋接觸導熱材料，將熱擴散到更大的面積。'],
-[25.5,'散熱與對光','保留光纖接口','安裝散熱片，再將光纖從側邊對準耦合器。'],
-[29,'通電與收光','從光到電','粉紅色表示供電，藍色是光路，金色是電訊號。光在鍺光偵測器轉成電流。']]
+  [
+    0,
+    "完整外觀",
+    "光接收引擎長什麼樣？",
+    "從 360 度環繞看金屬上蓋、散熱鰭片、側邊光纖入口與底部電氣接點。"
+  ],
+  [
+    8,
+    "透明腔體",
+    "光纖如何定位？",
+    "外殼透明後可看到光纖固定座和應力釋放套。光學端面維持淨空。"
+  ],
+  [
+    13,
+    "元件拆解",
+    "PIC 和 EIC 分別做什麼？",
+    "PIC 承載波導與鍺光偵測器，EIC 以覆晶接點連接 PIC，內含轉阻放大器。"
+  ],
+  [
+    22.4,
+    "光電轉換",
+    "光如何變成電訊號？",
+    "粉紅顯示供電與回流，藍色是入射光，金色接續顯示光電流與 TIA 的差動輸出。"
+  ],
+  [
+    34,
+    "重組與散熱",
+    "如何保護光學介面？",
+    "光纖護套復位，周界封合。上蓋就位後，熱經導熱介面傳到金屬蓋與鰭片。"
+  ],
+  [
+    42.65,
+    "回到完整外觀",
+    "側面收光，底部送出電訊號",
+    "回到開場的完整引擎與鏡位。"
+  ]
+]
 const v=document.getElementById('film'),nav=document.getElementById('chapter')
 let active=-1,pending=null
 function select(i){if(i===active)return;active=i;nav.selectedIndex=i;document.getElementById('topic').textContent=steps[i][2];document.getElementById('note').textContent=steps[i][3]}
-steps.forEach(([time,name],i)=>nav.add(new Option('0'+i+'　'+name+'　'+time+' 秒',i)))
+steps.forEach(([time,name],i)=>nav.add(new Option('0'+(i+1)+'　'+name+'　'+time+' 秒',i)))
 nav.onchange=()=>{
  const i=nav.selectedIndex,time=steps[i][0]
  select(i)

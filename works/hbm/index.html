@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>獨立 HBM IC｜八層堆疊與模封</title>
+<style>
+:root{color-scheme:dark;background:#090e15;color:#f0f4f7;font:16px/1.65 system-ui,sans-serif}
+*{box-sizing:border-box}main{width:min(1100px,94vw);margin:20px auto 40px}
+a{color:#8bdcf9;text-underline-offset:4px}header{border-bottom:1px solid #334250;padding-bottom:.65rem}
+h1{font-size:clamp(24px,5vw,36px);line-height:1.2;margin:1rem 0}
+video{display:block;width:100%;aspect-ratio:16/9;background:#060a11;border:1px solid #334250}
+.actions,.steps{display:flex;flex-wrap:wrap;gap:10px;margin:.8rem 0}
+button,.actions a{color:#e9f3f8;background:#18232e;border:1px solid #435469;border-radius:6px;font:inherit;padding:.55rem .8rem;min-height:44px}
+button{cursor:pointer}button[aria-current="true"],button[aria-pressed="true"]{color:#9be9f9;border-color:#71cde6;background:#11333e}
+:focus-visible{outline:3px solid #f8bc7c;outline-offset:3px}.notes{color:#aab9c6}
+@media(max-width:480px){.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="https://www.todo168.org/">‹ 枕著光飛翔</a></header>
+<h1>獨立 HBM IC｜八層堆疊與模封</h1>
+<video id="film" aria-label="獨立 HBM 八層 IC 四幕封裝動畫" controls autoplay playsinline muted loop preload="metadata" poster="cover.jpg" src="hbm-complete-lesson.mp4"></video>
+<nav class="steps" aria-label="四幕跳播">
+<button type="button" data-start="0">01 完整外觀</button>
+<button type="button" data-start="4">02 模封透明化</button>
+<button type="button" data-start="9">03 拆解與原理</button>
+<button type="button" data-start="26.833333">04 接合與模封</button>
+</nav>
+<div class="actions">
+<button type="button" id="loop" aria-pressed="true">循環播放</button>
+<a id="download" href="hbm-complete-lesson.mp4" download="hbm-complete-lesson.mp4">下載 MP4</a>
+<a href="scenes.jpg">查看教學截圖</a>
+<a href="../../toolbox/ic/">半導體科普教室</a></div>
+<p id="summary" class="notes"></p>
+</main>
+<script>
+const video = document.querySelector('#film')
+const chapters = [...document.querySelectorAll('[data-start]')]
+const descriptions = [
+  '八層 DRAM 與一層基底裸晶組成獨立 HBM。外圍的模封材料固化後形成完整外觀。',
+  '模封透明化後可看到堆疊。底面的微凸塊是 HBM 的對外互連接點。',
+  'TSV 穿過裸晶，微凸塊接通相鄰層。粉紅表示供電與回流，藍色表示資料，橘色表示熱流方向。',
+  '逐層對準後批次回焊。模封型底填材料填入層間與外圍，固化後露出底部接點。'
+]
+const summary = document.querySelector('#summary')
+const loop = document.querySelector('#loop')
+const download = document.querySelector('#download')
+if (video.src.startsWith('data:')) {
+  download.addEventListener('click', async (event) => {
+    event.preventDefault()
+    const blob = await (await fetch(video.src)).blob()
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = 'hbm-complete-lesson.mp4'
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(url), 30000)
+  })
+}
+for (const button of chapters) {
+  button.addEventListener('click', () => {
+    video.currentTime = Number(button.dataset.start)
+    video.play().catch(() => {})
+  })
+}
+function highlightChapter() {
+  const time = video.currentTime >= 37.833333 ? 0 : video.currentTime
+  let active = chapters[0]
+  for (const button of chapters) {
+    if (time >= Number(button.dataset.start)) active = button
+  }
+  for (const button of chapters) button.setAttribute('aria-current', button === active)
+  const description = descriptions[chapters.indexOf(active)]
+  if (summary.textContent !== description) summary.textContent = description
+}
+video.addEventListener('timeupdate', highlightChapter)
+video.addEventListener('seeked', highlightChapter)
+loop.addEventListener('click', () => {
+  video.loop = !video.loop
+  loop.setAttribute('aria-pressed', video.loop)
+})
+highlightChapter()
+if (self !== top) document.addEventListener('click', event => {
+  const link = event.target.closest('a[href]')
+  if (link && link.origin !== location.origin) {
+    link.target = '_blank'
+    link.rel = 'noopener'
+  }
+}, true)
+</script>
+</body>
+</html>
