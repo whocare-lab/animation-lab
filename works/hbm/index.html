@@ -4,109 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>獨立 HBM IC｜八層堆疊與模封</title>
-<style>
-:root{color-scheme:dark;background:#090e15;color:#f0f4f7;font:16px/1.65 system-ui,sans-serif}
-*{box-sizing:border-box}main{width:min(1100px,94vw);margin:20px auto 40px}
-a{color:#8bdcf9;text-underline-offset:4px}header{border-bottom:1px solid #334250;padding-bottom:.65rem}
-h1{font-size:clamp(24px,5vw,36px);line-height:1.2;margin:1rem 0}
-video{display:block;width:100%;aspect-ratio:16/9;background:#060a11;border:1px solid #334250}
-.actions,.steps{display:flex;flex-wrap:wrap;gap:10px;margin:.8rem 0}
-button,.actions a{color:#e9f3f8;background:#18232e;border:1px solid #435469;border-radius:6px;font:inherit;padding:.55rem .8rem;min-height:44px}
-button{cursor:pointer}button[aria-current="true"],button[aria-pressed="true"]{color:#9be9f9;border-color:#71cde6;background:#11333e}
-:focus-visible{outline:3px solid #f8bc7c;outline-offset:3px}.notes{color:#aab9c6}
-@media(max-width:480px){.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-</head>
-<body>
-<main>
-<header><a href="https://www.todo168.org/">‹ 枕著光飛翔</a></header>
-<h1>獨立 HBM IC｜八層堆疊與模封</h1>
-<video id="film" aria-label="獨立 HBM 八層 IC 四幕封裝動畫" controls autoplay playsinline muted loop preload="metadata" poster="cover.jpg" src="hbm-complete-lesson.mp4?v=music1"></video>
-<nav class="steps" aria-label="四幕跳播">
-<button type="button" data-start="0">01 完整外觀</button>
-<button type="button" data-start="4">02 模封透明化</button>
-<button type="button" data-start="9">03 拆解與原理</button>
-<button type="button" data-start="26.833333">04 接合與模封</button>
-</nav>
-<div class="actions">
-<button type="button" id="sound">開啟配樂</button>
-<button type="button" id="loop" aria-pressed="true">循環播放</button>
-<a id="download" href="hbm-complete-lesson.mp4?v=music1" download="hbm-complete-lesson.mp4">下載 MP4</a>
-<a href="scenes.jpg">查看教學截圖</a>
-<a href="../../toolbox/ic/">半導體科普教室</a></div>
-<p id="summary" class="notes"></p>
-</main>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="../ic-guide/guide.css"></head><body><div class="w">
+<nav><a href="https://www.todo168.org/">‹ 枕著光飛翔</a><a href="#guide">專業說明</a></nav>
+<video id="v" aria-label="獨立 HBM 八層 IC 四幕封裝動畫" controls playsinline muted loop preload="metadata" poster="cover.jpg" src="hbm-complete-lesson.mp4?v=music1"></video>
+<div class="ch" id="ch" role="group" aria-label="跳到段落"></div>
+<div class="tx"><div><h1>獨立 HBM IC｜八層堆疊與模封</h1><div class="gos"><button class="go2" id="sound">開啟配樂</button><button class="go2" id="loop" aria-pressed="true">循環播放</button><a class="go2" download href="hbm-complete-lesson.mp4?v=music1">下載配樂版 MP4</a><a class="go2" href="scenes.jpg">查看教學截圖</a><a class="go2" href="../../toolbox/ic/">半導體科普教室</a></div></div>
+<div class="now"><h2><span id="t"></span><small id="e" lang="en"></small></h2><p id="d"></p></div></div>
+<main id="guide"><p class="lead">八層 DRAM 如何共享一組對外接點？從底面往上看，先找到基底裸晶，再沿著垂直互連追蹤資料。</p><section><h2>底部接點接到哪裡？</h2><div><p>底面的微凸塊連接外部電路。基底裸晶負責銜接外部介面與上方記憶體。影片只呈現獨立 HBM，保留底部接點。</p></div></section><section><h2>電力、資料與熱怎麼走？</h2><div><p>供電與接地形成回路。矽穿孔（TSV）貫穿矽，微凸塊接通相鄰裸晶。以讀取為例，資料沿垂直互連抵達基底，再經底部接點送出。熱則經矽與接合材料向外傳導，實際方向取決於散熱條件。</p></div></section><section><h2>如何固定八層裸晶？</h2><div><p>本片採用批次回焊與模封型底填（MR-MUF）示意。先逐層對準，再回焊接合。樹脂同時填入層間空隙並包覆堆疊外圍，固化後保護接點。透明化與拆解是觀察內部的動畫效果。</p></div></section></main>
+<footer><p>結構與流動皆為示意，亮度、速度與路徑經誇張處理，播放順序不代表實際製程，也不是任何廠商的產品。金色刻印是石頭哥（元智大學 DBA 博士生）的個人作品記號，不代表元智大學的產品。配樂預設靜音，按影片上的喇叭就能聽。</p><p><b>石頭哥</b><br><span>元智 DBA博士生</span>｜<wbr><span>教育部部定講師</span><br><span>27年半導體品管副處</span>｜<wbr><span>元智大學業師</span>｜<wbr><span>明新科大講師</span><br><a href="https://vocus.cc/salon/iiStone">方格子文章</a>　<a href="https://www.threads.net/@iistone_1">Threads</a>　<a href="https://github.com/whocare-lab/animation-lab/tree/main/works/hbm">GitHub 說明</a></p></footer></div>
 <script>
-const video = document.querySelector('#film')
-const chapters = [...document.querySelectorAll('[data-start]')]
-const descriptions = [
-  '八層 DRAM 與一層基底裸晶組成獨立 HBM。外圍的模封材料固化後形成完整外觀。',
-  '模封透明化後可看到堆疊。底面的微凸塊是 HBM 的對外互連接點。',
-  'TSV 穿過裸晶，微凸塊接通相鄰層。粉紅表示供電與回流，藍色表示資料，橘色表示熱流方向。',
-  '逐層對準後批次回焊。模封型底填材料填入層間與外圍，固化後露出底部接點。'
-]
-const summary = document.querySelector('#summary')
-const loop = document.querySelector('#loop')
-const sound = document.querySelector('#sound')
-function updateSoundLabel() {
-  sound.textContent = video.muted || video.volume === 0 ? '開啟配樂' : '關閉配樂'
-}
-sound.addEventListener('click', () => {
-  if (video.muted || video.volume === 0) {
-    if (video.volume === 0) video.volume = 1
-    video.muted = false
-    video.play().catch(() => {})
-  } else {
-    video.muted = true
-  }
-  updateSoundLabel()
-})
-video.addEventListener('volumechange', updateSoundLabel)
-updateSoundLabel()
-const download = document.querySelector('#download')
-if (video.src.startsWith('data:')) {
-  download.addEventListener('click', async (event) => {
-    event.preventDefault()
-    const blob = await (await fetch(video.src)).blob()
-    const url = URL.createObjectURL(blob)
-    const link = document.createElement('a')
-    link.href = url
-    link.download = 'hbm-complete-lesson.mp4'
-    link.click()
-    setTimeout(() => URL.revokeObjectURL(url), 30000)
-  })
-}
-for (const button of chapters) {
-  button.addEventListener('click', () => {
-    video.currentTime = Number(button.dataset.start)
-    video.play().catch(() => {})
-  })
-}
-function highlightChapter() {
-  const time = video.currentTime >= 37.833333 ? 0 : video.currentTime
-  let active = chapters[0]
-  for (const button of chapters) {
-    if (time >= Number(button.dataset.start)) active = button
-  }
-  for (const button of chapters) button.setAttribute('aria-current', button === active)
-  const description = descriptions[chapters.indexOf(active)]
-  if (summary.textContent !== description) summary.textContent = description
-}
-video.addEventListener('timeupdate', highlightChapter)
-video.addEventListener('seeked', highlightChapter)
-loop.addEventListener('click', () => {
-  video.loop = !video.loop
-  loop.setAttribute('aria-pressed', video.loop)
-})
-highlightChapter()
-if (self !== top) document.addEventListener('click', event => {
-  const link = event.target.closest('a[href]')
-  if (link && link.origin !== location.origin) {
-    link.target = '_blank'
-    link.rel = 'noopener'
-  }
-}, true)
-</script>
-<script>/* 嵌在〈枕著光飛翔〉展覽裡時，外部連結改開新分頁：有些網站不允許被嵌入 */if(self!==top)document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&/^http/.test(a.href)&&a.host!==location.host&&!/\.zip$/.test(a.pathname)){a.target="_blank";a.rel="noopener"}},true)</script>
-</body>
-</html>
+const S=[
+  [
+    0,
+    "完整外觀",
+    "HBM stack",
+    "八層 DRAM 與一層基底裸晶組成獨立 HBM。外圍的模封材料固化後形成完整外觀。",
+    "#dfe7f0"
+  ],
+  [
+    4,
+    "模封透明化",
+    "Transparent view",
+    "模封透明化後可看到堆疊。底面的微凸塊是 HBM 的對外互連接點。",
+    "#5cdeaa"
+  ],
+  [
+    9,
+    "拆解與原理",
+    "Stack operation",
+    "TSV 穿過裸晶，微凸塊接通相鄰層。粉紅表示供電與回流，藍色表示資料，橘色表示熱流方向。",
+    "#6eceff"
+  ],
+  [
+    26.833333,
+    "接合與模封",
+    "Bonding and molding",
+    "逐層對準後批次回焊。模封型底填材料填入層間與外圍，固化後露出底部接點。",
+    "#ffca70"
+  ]
+];
+
+</script><script src="../ic-guide/player.js"></script><script>/* 嵌在〈枕著光飛翔〉展覽裡時，外部連結改開新分頁：有些網站不允許被嵌入 */if(self!==top)document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&/^http/.test(a.href)&&a.host!==location.host&&!/\.zip$/.test(a.pathname)){a.target="_blank";a.rel="noopener"}},true)</script>
+</body></html>

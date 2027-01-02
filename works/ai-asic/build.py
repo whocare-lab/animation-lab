@@ -40,7 +40,7 @@ def page(P,script):
     g,m=guide(P);u=P['url']
     html=f'''<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{P['tab']}｜石頭哥工具箱</title>
 <meta name="description" content="{P['desc']}"><meta name="author" content="石頭哥 DBA Stone"><meta name="theme-color" content="#07090d"><meta property="og:title" content="{P['title']}"><meta property="og:description" content="{P['desc']}"><meta property="og:image" content="{u}cover.jpg"><link rel="canonical" href="{u}">
-<link rel="icon" href="icon.png"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="guide.css"></head><body><div class="w">
+<link rel="icon" href="icon.png"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="../ic-guide/guide.css"></head><body><div class="w">
 <nav><a href="https://www.todo168.org/">‹ 枕著光飛翔</a><a href="#guide">專業說明</a></nav>
 <video id="v" src="{P['vid']}" poster="cover.jpg" controls muted playsinline preload="metadata" aria-label="{P['aria']}"></video>
 <div class="ch" id="ch" role="group" aria-label="跳到段落"></div>
@@ -50,7 +50,7 @@ def page(P,script):
 <footer><p>{P['foot']}</p><p><b>石頭哥</b><br><span>元智 DBA博士生</span>｜<wbr><span>教育部部定講師</span><br><span>27年半導體品管副處</span>｜<wbr><span>元智大學業師</span>｜<wbr><span>明新科大講師</span><br><a href="https://vocus.cc/salon/iiStone">方格子文章</a>　<a href="https://www.threads.net/@iistone_1">Threads</a>　<a href="{P['github']}">GitHub 說明</a></p></footer></div>
 <script>
 {script}
-</script><script src="player.js"></script></body></html>
+</script><script src="../ic-guide/player.js"></script></body></html>
 '''
     open(f"{D}/index.html",'w',encoding='utf-8').write(html)
     open(f"{D}/README.md",'w',encoding='utf-8').write(f"# {P['tab']}\n\n{P['desc']}\n\n**▶ 觀看影片與說明：<{u}>**\n\n[![影片封面](cover.jpg)]({u})\n\n{P['intro']}\n{m}\n## 使用說明\n\n{P['foot']}\n\n## 自行執行與更新\n\n直接開啟 index.html 或執行 `python3 -m http.server 8000`。修改 content.json 後執行 `python3 build.py` 更新網頁和本說明。影片為原始作品的 MP4 成片，本程式產生播放器頁面，未提供 3D 建模工程檔。\n\n{'、'.join(f'[{b}]({a})' for a,b in P['links'])}\n\n## 作者\n\n**石頭哥**（DBA Stone）\n\n{BIO.replace(chr(10),'  '+chr(10))}\n\n[方格子](https://vocus.cc/salon/iiStone)．[Threads](https://www.threads.net/@iistone_1)．[石頭哥工具箱](https://whocare-lab.github.io/animation-lab/toolbox/)\n")

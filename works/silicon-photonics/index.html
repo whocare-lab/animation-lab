@@ -5,95 +5,71 @@
 <meta name="description" content="45 秒 3D 動畫。看完整接收引擎、側向入纖、光電轉換、封裝保護與散熱。">
 <meta property="og:image" content="https://whocare-lab.github.io/animation-lab/works/silicon-photonics/cover-v4.jpg">
 <link rel="icon" href="../../toolbox/icon.png">
-<style>
-*{box-sizing:border-box}body{margin:0;color:#f6f5f1;background:radial-gradient(ellipse at 75% 0,#152331,transparent 56%) #070b10;font:clamp(20px,1.16vw,25px)/1.65 system-ui,sans-serif}
-main{width:min(93%,1920px);margin:auto}header,footer,.links,.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.65em}a{color:#f2ca8d;text-underline-offset:5px;display:inline-flex;align-items:center;min-height:44px}header,footer{padding:14px 0;border-bottom:1px solid #36424f}h1,h2,p{margin:0}h1{font-size:clamp(34px,3vw,70px);margin:.45em 0}h2{font-size:1.48em;line-height:1.4}b,small{color:#85d9ec;font-size:.92em;letter-spacing:.08em}
-article{max-width:1440px;margin:auto}video{background:#080d13;display:block;width:100%;aspect-ratio:16/9}button{font:inherit;text-align:left;color:inherit;background:transparent;border:0;border-bottom:1px solid #354250;padding:.42em .6em;min-height:48px;cursor:pointer;display:flex;align-items:center;gap:1em}button span{font: .88em monospace;color:#8edcf0}button[aria-current=true]{box-shadow:inset 4px 0 #f3c585;background:#27313c;color:#ffce8c}button:hover{background:#1d3442}
-:focus-visible{outline:3px solid #f3c585}:focus:not(:focus-visible){outline:none}
-#explain{padding-top:1em}p,li{color:#c0ccd8}#explain p,details p{margin:.6em 0}details{border-top:1px solid #38404c;padding:.7em 0}summary{cursor:pointer;font-weight:bold;min-height:44px}details p,ol{max-width:41em}li{margin-bottom:.5em}footer{padding:1.5em 0}.links{padding:.6em 0}pre{white-space:pre-wrap;font:inherit;max-width:41em;color:#c0ccd8}
-@media(max-width:940px){body{font-size:16px}header{padding:4px 0}article{display:block}button{padding:.38em;gap:.42em;font-size:16px}h1{font-size:30px}header small{font-size:14px}#explain{padding:.8em 0}h2{font-size:1.3em}.links{padding:0}.links a{font-size:16px}}
-@media(max-width:378px){button{flex-wrap:wrap;gap:.2em}button span{font-size:12px}}
-select{font:inherit;color:#ffda9b;background:#12202c;border:1px solid #526579;padding:8px;border-radius:6px;min-height:46px;max-width:100%}
-label{margin-right:.5em}#topic{font-size:clamp(26px,2.6vw,42px)}#note{font-size:clamp(19px,1.65vw,28px)}
-@media(max-width:540px){video{width:100vw;margin-inline:calc(50% - 50vw)}.links{gap:4px}.links a{font-size:15px}}
-</style></head>
-<body><main>
-<header><a href="https://www.todo168.org/">‹ 枕著光飛翔</a><small>半導體科普教室　／　04</small></header>
-<div class="bar"><h1>矽光子接收器</h1><b>V4　／　45 秒</b></div>
-<article><div>
-<video id="film" controls autoplay muted playsinline preload="metadata" poster="cover-v4.jpg" aria-label="矽光子接收器 V4 六幕封裝示意，含配樂及畫面文字">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="../ic-guide/guide.css"></head><body><div class="w">
+<nav><a href="https://www.todo168.org/">‹ 枕著光飛翔</a><a href="#guide">專業說明</a></nav>
+<video id="v" controls muted playsinline preload="metadata" poster="cover-v4.jpg" aria-label="矽光子接收器 V4 六幕封裝示意，含配樂及畫面文字">
 <source src="optical-receiver-v4.mp4" type="video/mp4"><track kind="captions" srclang="zh-TW" label="繁體中文" src="zh-v4.vtt">
 </video>
-<div class="links"><a download href="optical-receiver-v4.mp4">下載配樂版 MP4</a><a href="scenes-v4.jpg">查看六幕截圖</a><a href="#guide">專業說明 ↓</a></div>
-</div><div><label for="chapter">跳至段落</label> <select id="chapter"></select>
-<section id="explain"><h2 id="topic">光在哪裡變成電？</h2><p id="note">從完整封裝外觀開始。選取段落即可跳播。</p></section></div></article>
-<details id="guide" open><summary>側邊光纖如何接到光子晶片？</summary>
-<p>光纖穿過側壁的開口，由固定座與應力釋放套維持對準。輸入光在 PIC 端面耦合進入矽波導。局部底填可保護微凸塊，光學耦合區須保持淨空。</p></details>
-<details><summary>鍺光偵測器與 TIA 怎麼分工？</summary>
-<p>波導將光送入鍺光偵測器，偵測器將光轉為電流。EIC 內的轉阻放大器（TIA）將電流轉為電壓，經垂直互連和基板輸出。</p></details>
-<details><summary>上蓋如何保護與散熱？</summary>
-<p>金屬上蓋封合保護腔的周界。導熱材料填補 EIC 矽背與上蓋間的微小空隙，讓熱傳至金屬蓋與鰭片。本片採用簡化的單通道直檢接收模型，尺寸、配線、熱流和光色均為示意。</p></details>
-<details><summary>影片練習｜複製入門提示詞</summary><pre id="prompt">製作十秒橫式 3D 教學動畫，鏡頭斜俯拍。呈現電子晶片覆晶接合在光子晶片上，從右側點入琥珀色底填膠。讓上層晶片暫時透明，看見樹脂沿微凸塊間隙流動、固化。左側光纖耦合區保持淨空，收尾切回完整組件。深色攝影棚，柔和金屬反射。</pre><button id="copy">複製練習提示詞</button><p>供短片練習，生成後請核對元件方向和膠體位置。</p></details>
-<details><summary>資料來源與延伸閱讀</summary><ol>
+<div class="ch" id="ch" role="group" aria-label="跳到段落"></div>
+<div class="tx"><div><h1>矽光子接收器 V4｜光如何變成電訊號？</h1><div class="gos"><button class="go2" id="sound">開啟配樂</button><a class="go2" download href="optical-receiver-v4.mp4">下載配樂版 MP4</a><a class="go2" href="scenes-v4.jpg">查看教學截圖</a><a class="go2" href="../../toolbox/ic/">半導體科普教室</a></div></div>
+<div class="now"><h2><span id="t"></span><small id="e" lang="en"></small></h2><p id="d"></p></div></div>
+<main id="guide"><p class="lead">矽光子接收器從側邊收光，從底部送出電訊號。沿著光纖往內看，就能找到負責轉換的鍺光偵測器。</p><section><h2>側邊光纖如何接到光子晶片？</h2><div>
+<p>光纖穿過側壁的開口，由固定座與應力釋放套維持對準。輸入光在 PIC 端面耦合進入矽波導。局部底填可保護微凸塊，光學耦合區須保持淨空。</p></div></section><section><h2>鍺光偵測器與 TIA 怎麼分工？</h2><div>
+<p>波導將光送入鍺光偵測器，偵測器將光轉為電流。EIC 內的轉阻放大器（TIA）將電流轉為電壓，經垂直互連和基板輸出。</p></div></section><section><h2>上蓋如何保護與散熱？</h2><div>
+<p>金屬上蓋封合保護腔的周界。導熱材料填補 EIC 矽背與上蓋間的微小空隙，讓熱傳至金屬蓋與鰭片。本片採用簡化的單通道直檢接收模型，尺寸、配線、熱流和光色均為示意。</p></div></section><section><h2>影片練習｜複製入門提示詞</h2><div><pre id="prompt">製作十秒橫式 3D 教學動畫，鏡頭斜俯拍。呈現電子晶片覆晶接合在光子晶片上，從右側點入琥珀色底填膠。讓上層晶片暫時透明，看見樹脂沿微凸塊間隙流動、固化。左側光纖耦合區保持淨空，收尾切回完整組件。深色攝影棚，柔和金屬反射。</pre><button class="go" id="copy">複製練習提示詞</button><p>供短片練習，生成後請核對元件方向和膠體位置。</p></div></section><section><h2>資料來源與延伸閱讀</h2><div><ol>
 <li><a href="https://www.imec-int.com/en/imec-magazine/imec-magazine-december-2019/silicon-photonics-technology-for-next-generation-datacenter-interconnect">imec｜矽光子、邊緣耦合與覆晶整合</a></li>
 <li><a href="https://imec-publications.be/server/api/core/bitstreams/94eeda21-2a25-4dee-a46c-0d2fa5ab1314/content#page=3">PIXAPP｜電子晶片覆晶組裝案例</a></li>
 <li><a href="https://next.henkel-adhesives.com/us/en/products.html/producttype_2.3.5.4.8.9.html">Henkel｜毛細底填與固化</a></li>
 <li><a href="https://www.intel.com/content/www/us/en/support/articles/000037209/processors.html">Intel｜散熱蓋與散熱器的熱介面</a></li>
 <li><a href="https://www.ti.com/lit/ta/ssztbc4/ssztbc4.pdf">Texas Instruments｜轉阻放大器</a></li>
-</ol></details>
-<footer><a href="https://vocus.cc/user/@iiStone">創作者：石頭哥/元智DBA博士生</a><a href="../../toolbox/ic/">半導體科普教室</a></footer></main>
+</ol></div></section></main>
+<footer><p>結構與流動皆為示意，亮度、速度與路徑經誇張處理，播放順序不代表實際製程，也不是任何廠商的產品。金色刻印是石頭哥（元智大學 DBA 博士生）的個人作品記號，不代表元智大學的產品。配樂預設靜音，按影片上的喇叭就能聽。</p><p><b>石頭哥</b><br><span>元智 DBA博士生</span>｜<wbr><span>教育部部定講師</span><br><span>27年半導體品管副處</span>｜<wbr><span>元智大學業師</span>｜<wbr><span>明新科大講師</span><br><a href="https://vocus.cc/salon/iiStone">方格子文章</a>　<a href="https://www.threads.net/@iistone_1">Threads</a>　<a href="https://github.com/whocare-lab/animation-lab/tree/main/works/silicon-photonics">GitHub 說明</a></p></footer></div>
 <script>
-const steps=[
+const S=[
   [
     0,
     "完整外觀",
-    "光接收引擎長什麼樣？",
-    "從 360 度環繞看金屬上蓋、散熱鰭片、側邊光纖入口與底部電氣接點。"
+    "Optical receiver",
+    "從 360 度環繞看金屬上蓋、散熱鰭片、側邊光纖入口與底部電氣接點。",
+    "#dfe7f0"
   ],
   [
     8,
     "透明腔體",
-    "光纖如何定位？",
-    "外殼透明後可看到光纖固定座和應力釋放套。光學端面維持淨空。"
+    "Cutaway",
+    "外殼透明後可看到光纖固定座和應力釋放套。光學端面維持淨空。",
+    "#5cdeaa"
   ],
   [
     13,
     "元件拆解",
-    "PIC 和 EIC 分別做什麼？",
-    "PIC 承載波導與鍺光偵測器，EIC 以覆晶接點連接 PIC，內含轉阻放大器。"
+    "Exploded view",
+    "PIC 承載波導與鍺光偵測器，EIC 以覆晶接點連接 PIC，內含轉阻放大器。",
+    "#6eceff"
   ],
   [
     22.4,
     "光電轉換",
-    "光如何變成電訊號？",
-    "粉紅顯示供電與回流，藍色是入射光，金色接續顯示光電流與 TIA 的差動輸出。"
+    "Photodetection",
+    "粉紅顯示供電與回流，藍色是入射光，金色接續顯示光電流與 TIA 的差動輸出。",
+    "#ffca70"
   ],
   [
     34,
     "重組與散熱",
-    "如何保護光學介面？",
-    "光纖護套復位，周界封合。上蓋就位後，熱經導熱介面傳到金屬蓋與鰭片。"
+    "Thermal path",
+    "光纖護套復位，周界封合。上蓋就位後，熱經導熱介面傳到金屬蓋與鰭片。",
+    "#ff9654"
   ],
   [
     42.65,
     "回到完整外觀",
-    "側面收光，底部送出電訊號",
-    "回到開場的完整引擎與鏡位。"
+    "Assembly",
+    "回到開場的完整引擎與鏡位。",
+    "#dfe7f0"
   ]
-]
-const v=document.getElementById('film'),nav=document.getElementById('chapter')
-let active=-1,pending=null
-function select(i){if(i===active)return;active=i;nav.selectedIndex=i;document.getElementById('topic').textContent=steps[i][2];document.getElementById('note').textContent=steps[i][3]}
-steps.forEach(([time,name],i)=>nav.add(new Option('0'+(i+1)+'　'+name+'　'+time+' 秒',i)))
-nav.onchange=()=>{
- const i=nav.selectedIndex,time=steps[i][0]
- select(i)
- if(v.readyState>=1)v.currentTime=time
- else pending=time
- v.play().catch(()=>{document.getElementById('note').textContent='請按影片的播放鍵，或使用下載連結開啟影片。'})
-}
-v.onloadedmetadata=()=>{if(pending!==null){v.currentTime=pending;pending=null}}
-v.ontimeupdate=()=>select(steps.filter(s=>s[0]<=v.currentTime+.001).length-1);select(0)
+];
 document.getElementById('copy').onclick=async e=>{const b=e.currentTarget,p=document.getElementById('prompt');try{await navigator.clipboard.writeText(p.textContent);b.textContent='已複製'}catch{window.getSelection().selectAllChildren(p);b.textContent='請複製選取的文字'}}
-</script><script>/* 嵌在〈枕著光飛翔〉展覽裡時，外部連結改開新分頁：有些網站不允許被嵌入 */if(self!==top)document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&/^http/.test(a.href)&&a.host!==location.host&&!/\.zip$/.test(a.pathname)){a.target="_blank";a.rel="noopener"}},true)</script>
+
+</script><script src="../ic-guide/player.js"></script><script>/* 嵌在〈枕著光飛翔〉展覽裡時，外部連結改開新分頁：有些網站不允許被嵌入 */if(self!==top)document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&/^http/.test(a.href)&&a.host!==location.host&&!/\.zip$/.test(a.pathname)){a.target="_blank";a.rel="noopener"}},true)</script>
 </body></html>
