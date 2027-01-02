@@ -65,3 +65,5 @@ Settings → Pages → Source 選 **Deploy from a branch** → Branch 選 `main`
 方格子：[vocus.cc/user/@iiStone](https://vocus.cc/user/@iiStone)．Threads：[@iistone_1](https://www.threads.net/@iistone_1)
 
 想做有旁白的教學影片，請開啟[用程式碼拍動畫](https://whocare-lab.github.io/code-to-video/)。
+
+知識值得分享，創作值得尊重。 [著作權與使用說明](https://todo168.org/copyright/)

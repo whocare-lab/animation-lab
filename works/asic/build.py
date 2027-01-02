@@ -47,7 +47,7 @@ def page(P,script):
 <div class="tx"><div><h1>{''.join(f'<span>{x}</span>' for x in P['h1'])}</h1><div class="gos">{''.join(f'<a class="go2" href="{a}">{b}</a>' for a,b in P['links'])}</div></div>
 <div class="now"><h2><span id="t"></span><small id="e" lang="en"></small></h2><p id="d"></p></div></div>
 <main id="guide"><p class="lead">{e(P['intro'])}</p>{g}</main>
-<footer><p>{P['foot']}</p><p><b>石頭哥</b><br><span>元智 DBA博士生</span>｜<wbr><span>教育部部定講師</span><br><span>27年半導體品管副處</span>｜<wbr><span>元智大學業師</span>｜<wbr><span>明新科大講師</span><br><a href="https://vocus.cc/salon/iiStone">方格子文章</a>　<a href="https://www.threads.net/@iistone_1">Threads</a>　<a href="{P['github']}">GitHub 說明</a></p></footer></div>
+<footer><p>{P['foot']}</p><p><b>石頭哥</b><br><span>元智 DBA博士生</span>｜<wbr><span>教育部部定講師</span><br><span>27年半導體品管副處</span>｜<wbr><span>元智大學業師</span>｜<wbr><span>明新科大講師</span><br><a href="https://vocus.cc/salon/iiStone">方格子文章</a>　<a href="https://www.threads.net/@iistone_1">Threads</a>　<a href="{P['github']}">GitHub 說明</a></p><div style="width:100%;margin:1em auto;text-align:center;font-size:15px;line-height:1.8;color:#ddd">知識值得分享，創作值得尊重。<br>歡迎學習與分享原始連結，請保留署名。<br>© 2027 石頭哥 · <a style="color:#f0c890;text-decoration:underline" href="https://todo168.org/copyright/">著作權與使用說明</a></div></footer></div>
 <script>
 {script}
 </script><script src="../ic-guide/player.js"></script></body></html>
